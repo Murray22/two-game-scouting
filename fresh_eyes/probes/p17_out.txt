@@ -1,0 +1,140 @@
+shots 1459
+label counts:
+ label
+NONE        422
+PNR         395
+DRV_SELF    222
+OBS          89
+NO_TOUCH     81
+POST         66
+DRV_KICK     65
+ISO          65
+HAND         54
+
+(1) ambiguity: distinct families among qualifying events per shot (excluding closeouts)
+  shots with >=1 qualifying event: 956 | 1 family: 433 | 2: 368 | 3+: 155
+  shots where the latest frame is shared by events of >1 family (tie-break needed): 20
+  qualifying events per labelled shot:  {1: 396, 2: 336, 3: 163, 4: 51, 5: 9, 6: 1}
+  label family vs the number of families that qualify (share of label with exactly one family):
+            n  single
+label                
+DRV_KICK   65   0.292
+DRV_SELF  222   0.198
+HAND       54   0.704
+ISO        65   0.369
+OBS        89   0.652
+PNR       395   0.506
+POST       66   0.758
+
+(2) where the labelled event sits (hop 0 = shooter's own touch, hop 1 = the passer's touch)
+hop         0    1
+fam               
+DRV_KICK    0   65
+DRV_SELF  222    0
+HAND       29   25
+ISO        54   11
+OBS        75   14
+PNR       209  186
+POST       55   11
+
+(3) group sizes per game (rows = label)
+gid       114086  114099  114169  114234  114243  178442  179612  184439  188630  191313  total
+label                                                                                          
+DRV_KICK      12       5       4       8       8       6       9       5       7       1     65
+DRV_SELF      30      15      23      24      26      21      20      20      17      26    222
+HAND           8       3       6       4       7       8       3       7       5       3     54
+ISO            5       8       9       6       4       4       8       2       8      11     65
+NONE          40      55      37      45      44      37      47      32      33      52    422
+NO_TOUCH       7       6       9      10      14       5       7       9       8       6     81
+OBS            7      14      11       8      10      12       6       9       5       7     89
+PNR           24      38      44      36      37      56      42      53      32      33    395
+POST           6       6       5       3       9       9       3       5      18       2     66
+
+(4) group sizes by two/three and by shotType
+three     three  two
+label               
+DRV_KICK     35   30
+DRV_SELF      1  221
+HAND         32   22
+ISO          36   29
+NONE        182  240
+NO_TOUCH      8   73
+OBS          66   23
+PNR         168  227
+POST          7   59
+shotType  floater  heave  jumper  layup  post
+label                                        
+DRV_KICK        4      0      37     20     3
+DRV_SELF       32      0      53    124    13
+HAND            4      0      39      8     2
+ISO             0      0      51      8     3
+NONE            4      8     192    193    16
+NO_TOUCH        5      1      13     51     5
+OBS             0      0      70     15     2
+PNR            20      0     226    132    14
+POST            2      0      10     26    27
+
+    by complexShotType
+complexShotType  catchAndShoot  dribblePullUp  dunk  floater  heave  hook  layup  leaner  lob  missing  offMove  postFadeaway  shakeAndRaise  stepback  tip
+label                                                                                                                                                      
+DRV_KICK                    29              3     1        4      0     3     17       0    2        1        5             0              0         0    0
+DRV_SELF                     0             48     3       32      0     7    121       0    0        0        0             6              0         5    0
+HAND                        13             14     1        4      0     2      7       0    0        1       10             0              1         1    0
+ISO                          7             36     0        0      0     3      8       1    0        3        0             0              1         6    0
+NONE                        92             42    21        4      8    14    161       1    5        9       51             2              4         2    6
+NO_TOUCH                     0             12     0        5      1     5     20       1    0        6        0             0              0         0   31
+OBS                         20              6     1        0      0     0     13       0    1        2       42             2              0         2    0
+PNR                         63            113    15       20      0    11    113       0    3        3       32             3              4        14    1
+POST                         6              3     0        2      0    24     26       0    0        1        1             3              0         0    0
+
+(5) the NONE group (touch exists, no qualifying event): chance context
+transition  half-court  transition
+label                             
+DRV_KICK            64           1
+DRV_SELF           211          11
+HAND                52           2
+ISO                 64           1
+NONE               244         178
+NO_TOUCH            75           6
+OBS                 89           0
+PNR                386           9
+POST                64           2
+startType  DEFOB  FGDRB  FGM  FGORB  FTDRB  FTM  FTORB  JMP  TO
+label                                                          
+DRV_KICK      20     19   12      2      3    6      0    0   3
+DRV_SELF      60     50   64     10      9   24      0    0   5
+HAND          13      8   20      1      2    7      0    0   3
+ISO           21     17   15      5      2    3      0    1   1
+NONE          85    111   61     58      8   23      2    0  74
+NO_TOUCH      20      6    9     39      1    3      1    0   2
+OBS           40      7   23      1      5   10      0    1   2
+PNR          120     76  131     13      3   40      0    3   9
+POST          17     19   13      8      0    8      0    0   1
+  catchAndShoot by label (a shot-type descriptor, not an outcome):
+catchAndShoot  False  True 
+label                      
+DRV_KICK           8     57
+DRV_SELF         222      0
+HAND              23     31
+ISO               55     10
+NONE             148    272
+NO_TOUCH           2      6
+OBS               15     74
+PNR              243    152
+POST              53     13
+
+(6) pick-and-roll labelled shots: defensive coverage on the ball handler of the labelled pick (bhrDefType)
+bhrDefType
+over      291
+switch     52
+under      48
+ice         3
+blitz       1
+  ... and by screener coverage: {'soft': 179, 'show': 159, 'switch': 52, 'ice': 3, 'blitz': 1, 'none': 1}
+
+(7) proposed primary groups (defined from the labels only)
+  group A (off-ball screen or drive-and-kick): 154 | group B (isolation, post, own drive): 353 | reference (all other): 952
+  games with A>=5 and B>=5: 10 of 10
+  A per game: {'114086': 19, '114099': 19, '114169': 15, '114234': 16, '114243': 18, '178442': 18, '179612': 15, '184439': 14, '188630': 12, '191313': 8}
+  B per game: {'114086': 41, '114099': 29, '114169': 37, '114234': 33, '114243': 39, '178442': 34, '179612': 31, '184439': 27, '188630': 43, '191313': 39}
+  A by three: {False: 53, True: 101} | B by three: {False: 309, True: 44}

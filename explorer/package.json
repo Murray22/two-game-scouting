@@ -1,0 +1,31 @@
+{
+  "name": "scouting-report-explorer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Two-game scouting report explorer for the PySport x SkillCorner Analytics Cup basketball entry",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "check": "node checks/dom_check.mjs && node checks/layers_check.mjs && node checks/evidence_check.mjs",
+    "shots": "node checks/screenshots.mjs",
+    "check:types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.7.0",
+    "playwright-core": "1.63.0",
+    "typescript": "5.9.3",
+    "vite": "5.4.21",
+    "vitest": "2.1.9"
+  }
+}

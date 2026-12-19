@@ -1,0 +1,10 @@
+(a) make rate by label that is partly or wholly post-release:
+  contestLevel=='blocked': 51 shots, made = 0
+  blocked==True: 51 shots, made = 0
+  fouled==True: 143 shots, made = 32 (and-ones) ; make rate of fouled 0.224 vs not fouled 0.436
+  assisted==True make rate 1.0 vs not 0.251 (assisted is only possible on a made shot by the box-score definition? assisted&missed count = 0 )
+  shotType dunk/tip make rates: {'dunk': {'size': 42, 'mean': 0.833}, 'tip': {'size': 38, 'mean': 0.526}}
+  distance max for 'heave': 67.43950185203627
+
+(b) detected players of the 10 at the release frame
+  shots 1458 | all 10 detected: 0.655 | >=8 detected: 0.947 | median detected: 10 | >=6: 0.981

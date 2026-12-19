@@ -1,0 +1,68 @@
+=== SAMPLE CHAIN (shots) ===
+all shots: 1459
+touchId present: 1378
+shotQuality/location/complexShotType non-null: 1358
+half-court (transition false): 1159
+not second chance (final): 1060
+T0 exists 1378; T-1 exists 1243
+games: [114086, 114099, 114169, 114234, 114243, 178442, 179612, 184439, 188630, 191313]
+=== GROUPS (final sample) ===
+PNR: 370
+OBS: 86
+HAND: 50
+DRV_KICK: 61
+DRV_SELF: 201
+ISO: 56
+POST: 55
+NONE: 181
+ACT 567 NONE 181 OTHER 312
+NONE per game: [10, 29, 15, 14, 18, 15, 24, 13, 16, 27] min 10 max 29 games with >=5: 10 >=10: 10
+positivity share (ACT shots in cells with >=10 NONE): 0.7637
+thresholds: ACT>=300 True NONE>=100 True NONE>=5 in >=8 games True
+=== PRIMARY ===
+gamma_ACT: -1.23 [-4.14, +1.65] SE 1.49 MDE 4.18 p 0.4190 failed draws 0
+gamma_OTHER: -6.54 [-9.70, -3.59] SE 1.55 MDE 4.33 p 0.0005
+=== S1 per family (failed draws 0) ===
+PNR (n=370): -2.07 [-5.26, +1.06] SE 1.62 MDE 4.53 p 0.2090
+OBS (n=86): -0.63 [-3.84, +3.05] SE 1.75 MDE 4.90 p 0.7550
+HAND (n=50): -1.48 [-4.79, +1.75] SE 1.65 MDE 4.62 p 0.3730
+DRV_KICK (n=61): +1.48 [-1.18, +4.33] SE 1.39 MDE 3.89 p 0.2540
+DRV_SELF (n=201): -9.14 [-12.13, -6.13] SE 1.52 MDE 4.27 p 0.0005
+ISO (n=56): -2.71 [-7.34, +1.17] SE 2.15 MDE 6.01 p 0.1660
+POST (n=55): -3.65 [-8.53, -0.14] SE 2.15 MDE 6.02 p 0.0390
+S2: transition (non-second-chance) shots 199, half-court NONE 181, all transition in s3 199
+=== S2 transition vs half-court NONE === +3.01 [+0.25, +5.70] SE 1.40 MDE 3.92 p 0.0290 failed 0
+=== S3 D = gamma(BASE) - gamma(BASE+closestDefDist) === -0.03 [-0.49, +0.45] SE 0.24 MDE 0.69 p 0.9100 failed 0
+   gamma(BASE+closestDefDist): -1.20 [-4.01, +1.71] SE 1.48 MDE 4.14 p 0.4280 ; gamma(BASE): -1.23 [-4.14, +1.65] SE 1.49 MDE 4.18 p 0.4190
+   share D/gamma: 0.0240831804560687
+=== S4 logistic made ~ BASE + ACT + OTHER === log-odds -0.119 [-0.474, +0.250] SE 0.184 MDE 0.516 p 0.5383; OR 0.887 [0.623, 1.284]; MDE log-odds 0.516 -> OR 1.675; failed 1
+=== S5 PNR over vs other === n over 272, other 98
+  diff: -0.98 [-3.19, +1.31] SE 1.14 MDE 3.20 p 0.3630 failed 0
+  coef PNR_over: -2.33 [-5.58, +1.18] SE 1.73 MDE 4.84 p 0.1890  coef PNR_other: -1.34 [-4.45, +1.56] SE 1.57 MDE 4.39 p 0.4360
+S6 realised closeout count: 329 of 1060
+=== S6 closeout overlay === coef CLOSEOUT -1.64 [-3.22, +0.27] SE 0.89 MDE 2.49 p 0.0940 failed 0 | gamma_ACT with overlay -1.20 [-4.08, +1.63] SE 1.47 MDE 4.12 p 0.4290
+=== BH (q=0.05) over 12 tests ===
+S1_PNR: raw p 0.2090, BH-adjusted 0.4180, not rejected
+S1_OBS: raw p 0.7550, BH-adjusted 0.8236, not rejected
+S1_HAND: raw p 0.3730, BH-adjusted 0.4973, not rejected
+S1_DRV_KICK: raw p 0.2540, BH-adjusted 0.4354, not rejected
+S1_DRV_SELF: raw p 0.0005, BH-adjusted 0.0060, REJECT
+S1_ISO: raw p 0.1660, BH-adjusted 0.3984, not rejected
+S1_POST: raw p 0.0390, BH-adjusted 0.1560, not rejected
+S2: raw p 0.0290, BH-adjusted 0.1560, not rejected
+S3: raw p 0.9100, BH-adjusted 0.9100, not rejected
+S4: raw p 0.5383, BH-adjusted 0.6459, not rejected
+S5: raw p 0.3630, BH-adjusted 0.4973, not rejected
+S6: raw p 0.0940, BH-adjusted 0.2820, not rejected
+=== ROBUSTNESS (gamma_ACT) ===
+R1 location only: -2.20 [-5.39, +0.83] SE 1.59 MDE 4.46 p 0.1640 failed 0
+R2 sample: ACT 293, NONE 181, OTHER 94
+R2 unambiguous: +0.03 [-2.49, +3.07] SE 1.40 MDE 3.93 p 0.9450 failed 0
+R3 cells ['CS|1', 'LAYUP|0', 'OFFMOVE|1', 'PULLUP|1', 'RIMOTHER|0']; sample n 754: ACT 433, NONE 151, OTHER 170
+R3 common support: -2.04 [-5.60, +1.43] SE 1.85 MDE 5.17 p 0.2870 failed 0
+R4 window 150: n 1060 counts chain [1459, 1378, 1358, 1159, 1060]; ACT 562, NONE 192, OTHER 306
+R4 150 frames: -1.01 [-3.58, +1.59] SE 1.34 MDE 3.76 p 0.4670 failed 0
+R4 window 250: n 1060 counts chain [1459, 1378, 1358, 1159, 1060]; ACT 567, NONE 181, OTHER 312
+R4 250 frames: -1.23 [-4.14, +1.65] SE 1.49 MDE 4.18 p 0.4190 failed 0
+R5 T-2 included: n 1060; ACT 643, NONE 102, OTHER 315; {'PNR': 432, 'DRV_SELF': 201, 'NONE': 102, 'OBS': 86, 'DRV_KICK': 70, 'POST': 58, 'ISO': 56, 'HAND': 55}
+R5 hops 0,1,2: -0.56 [-3.59, +2.07] SE 1.41 MDE 3.96 p 0.7120 failed 0

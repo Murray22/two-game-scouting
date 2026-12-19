@@ -1,0 +1,94 @@
+(1) coverage of the outcome and baseline columns (1,459 shots)
+  shotQuality      non-null  1433  (0.982)
+  location         non-null  1433  (0.982)
+  region           non-null  1433  (0.982)
+  distance         non-null  1433  (0.982)
+  complexShotType  non-null  1433  (0.982)
+  shotType         non-null  1433  (0.982)
+  three            non-null  1459  (1.000)
+  closestDefDist   non-null  1433  (0.982)
+  catchAndShoot    non-null  1384  (0.949)
+  shotQuality null: 26 | of those also missing location: 26 | missing complexShotType: 26
+  location null but shotQuality present: 0
+  distance == sqrt((x+40.75)^2+y^2): max abs diff 0.0
+  collapsed shot-type levels (all shots): {'LAYUP': 486, 'PULLUP': 277, 'CS': 230, 'OFFMOVE': 141, 'POSTMISC': 97, 'RIMOTHER': 91, 'FLOATER': 71, 'SIDESTEP': 40, nan: 26}
+
+(2) sample chain for the proposed primary (counts only)
+  all shots 1459 | with a shot touch 1378 | with shotQuality, location and shot type 1358 | half-court (chance.transition false) 1159 | not a second chance (startType not FGORB/FTORB) 1060
+  transition shots in s2: 199 | second-chance among half-court: 99
+  label counts in the final sample: {'PNR': 370, 'DRV_SELF': 201, 'NONE': 181, 'OBS': 86, 'DRV_KICK': 61, 'ISO': 56, 'POST': 55, 'HAND': 50}
+  groups: {'ACT': 567, 'OTHER': 312, 'NONE': 181}
+  per game ACT / NONE / OTHER: {'114086': {'ACT': 48, 'NONE': 10, 'OTHER': 34}, '114099': {'ACT': 56, 'NONE': 29, 'OTHER': 25}, '114169': {'ACT': 65, 'NONE': 15, 'OTHER': 34}, '114234': {'ACT': 51, 'NONE': 14, 'OTHER': 27}, '114243': {'ACT': 57, 'NONE': 18, 'OTHER': 34}, '178442': {'ACT': 77, 'NONE': 15, 'OTHER': 32}, '179612': {'ACT': 53, 'NONE': 24, 'OTHER': 28}, '184439': {'ACT': 71, 'NONE': 13, 'OTHER': 25}, '188630': {'ACT': 47, 'NONE': 16, 'OTHER': 40}, '191313': {'ACT': 42, 'NONE': 27, 'OTHER': 33}}
+
+(3) overlap: cells = collapsed shot type x two/three. Share of each group's shots whose cell holds >= 10 NONE shots
+  ACT       n  567 | share in cells with >=10 NONE shots 0.764 | shots in cells with zero NONE 6
+  PNR       n  370 | share in cells with >=10 NONE shots 0.727 | shots in cells with zero NONE 5
+  OBS       n   86 | share in cells with >=10 NONE shots 0.907 | shots in cells with zero NONE 0
+  HAND      n   50 | share in cells with >=10 NONE shots 0.700 | shots in cells with zero NONE 1
+  DRV_KICK  n   61 | share in cells with >=10 NONE shots 0.836 | shots in cells with zero NONE 0
+  ISO       n   56 | share in cells with >=10 NONE shots 0.554 | shots in cells with zero NONE 0
+  POST      n   55 | share in cells with >=10 NONE shots 0.527 | shots in cells with zero NONE 0
+  DRV_SELF  n  201 | share in cells with >=10 NONE shots 0.547 | shots in cells with zero NONE 3
+  (the first idea, A = OBS+DRV_KICK vs B = ISO+POST+DRV_SELF): n_A 147, n_B 312; share of A in cells with >=10 B shots 0.633; share of B in cells with >=10 A shots 0.474
+  cell table (label groups x cell), counts:
+grp         ACT  NONE  OTHER
+cell                        
+CS_2         11     2      1
+CS_3        112    68     10
+FLOATER_2    28     2     34
+LAYUP_2     138    42    137
+OFFMOVE_2    14     6      0
+OFFMOVE_3    73    18      1
+POSTMISC_2   18     7     36
+POSTMISC_3    0     2      0
+PULLUP_2     44     7     61
+PULLUP_3     88    13     19
+RIMOTHER_2   22    10      3
+SIDESTEP_2    6     0      3
+SIDESTEP_3   13     4      7
+
+(4) residual spread of shotQuality given the baseline (NO action variable in the model)
+  sample s2 (n=1358): SD of shotQuality 19.03 | baseline (distance, distance^2, angle, three, shot type) R^2 0.345, residual SD 15.47
+  distance only (+square): R^2 0.225, residual SD 16.77
+  location only (shot type set constant): R^2 0.254
+  baseline + closestDefDist (the secondary's covariate): R^2 0.439, residual SD 14.31
+  final sample (n=1060: half-court, not second-chance, touch present): baseline R^2 0.316, residual SD 13.75
+
+(5) game-level clustering of the baseline residual (one-way ANOVA ICC, 10 games)
+  ICC(1) of residual shotQuality by game: 0.0024 (mean cluster size 136); design effect for within-game-balanced contrasts is smaller than 1 + (m-1) ICC = 1.33; planning uses it as an upper bound
+
+(6) minimum detectable differences implied by group sizes (planning approximations: MDE = 2.8 x SE; SE = residual SD x sqrt(1/nA + 1/nB) x sqrt(design effect))
+  residual SD used 13.75 (final sample; the wider 1,358-shot sample gives 15.47), design effect used 1.33
+  primary ACT (567) vs NONE (181): MDE 3.79 shotQuality points (d = 0.28)
+  PNR       (370) vs NONE (181): MDE 4.03 points
+  OBS       ( 86) vs NONE (181): MDE 5.81 points
+  HAND      ( 50) vs NONE (181): MDE 7.09 points
+  DRV_KICK  ( 61) vs NONE (181): MDE 6.57 points
+  ISO       ( 56) vs NONE (181): MDE 6.79 points
+  POST      ( 55) vs NONE (181): MDE 6.83 points
+  DRV_SELF  (201) vs NONE (181): MDE 4.55 points
+  make/miss, ACT vs NONE (log-odds scale, unadjusted approximation at overall make rate 0.415): SE-based MDE 0.559 = OR 1.75; in percentage points about 13.6
+  (review 2.4: shotQuality is close to a calibrated make probability, mean 43.2 vs FG 41.7; if so a difference of a few shotQuality points is a few points of make rate, far below the make/miss MDE above)
+
+(7) family sizes in the final sample: per game, and by two/three
+gid       114086  114099  114169  114234  114243  178442  179612  184439  188630  191313  total
+label                                                                                          
+DRV_KICK      12       4       4       7       7       6       8       5       7       1     61
+DRV_SELF      24      14      23      22      24      20      17      19      17      21    201
+HAND           8       2       6       3       7       8       3       7       4       2     50
+ISO            5       5       8       3       3       4       8       2       8      10     56
+NONE          10      29      15      14      18      15      24      13      16      27    181
+OBS            6      13      11       8      10      11       6       9       5       7     86
+PNR           22      37      44      33      33      52      36      50      31      32    370
+POST           5       6       3       2       7       8       3       4      15       2     55
+three     three  two
+label               
+DRV_KICK     32   29
+DRV_SELF      1  200
+HAND         29   21
+ISO          31   25
+NONE        105   76
+OBS          64   22
+PNR         161  209
+POST          5   50
+  games with at least 5 NONE shots: 10 of 10; smallest NONE per game: 10

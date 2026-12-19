@@ -1,0 +1,17 @@
+teams 17 games per team: {1: 14, 2: 3} {'Casademont Zaragoza': 2, 'Leche Rio Breogan': 2, 'Dreamland Gran Canaria': 2}
+rostered players 208 appearing in 1 game: 182 in 2: 26
+roster size per team-game: Counter({12: 8, 11: 2})
+on-court minutes (sum of chance durations, wall-clock) per player-game: n 230 {'count': 230.0, 'mean': 17.9, 'std': 7.8, 'min': 0.1, '25%': 13.7, '50%': 18.5, '75%': 22.5, 'max': 40.4}
+per player across games: n 205 min>=20: 95 min>=30: 26
+shots (326, 308) distinct players 316 teams 18 total rows 5
+drives (301, 71) distinct players 291 teams 18 total rows 5
+picks (319, 684) distinct players 309 teams 18 total rows 5
+games_played: max 34 median 24.0  teams' max games_played: {'count': 18.0, 'mean': 32.5, 'std': 1.0, 'min': 31.0, '25%': 32.0, '50%': 33.0, '75%': 33.0, 'max': 34.0}
+shots aggregate attempts per player-row:  {'count': 321.0, 'mean': 118.5, 'std': 91.9, 'min': 0.0, '25%': 39.0, '50%': 115.0, '75%': 182.0, 'max': 415.0}
+rows with attempts>=100: 176 >=300: 16 >=500: 0  sum attempts 38029
+shots agg columns: 308
+[]
+distinct sets in aggregates cols w/ 'def' : []
+players in events with no aggregates row: 0 ; events>agg count (should be rare, fouled shots excluded in agg): 1 of 191
+share of a player's season attempts that the 10 games cover: mean 0.077 median 0.046
+implied games in aggregates: sum over teams of max games_played / 2 = 292.5

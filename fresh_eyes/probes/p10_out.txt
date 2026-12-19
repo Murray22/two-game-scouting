@@ -1,0 +1,53 @@
+(a) game clock covered by tracked frames (10 players present, game clock running) vs expected seconds of running clock
+  114243 clock-running video s=2400  of which with players tracked s=2364 (0.985);  clock span in running frames 2400s; tracked-and-running = 39.4 min
+  114234 clock-running video s=2400  of which with players tracked s=2308 (0.961);  clock span in running frames 2400s; tracked-and-running = 38.5 min
+  114169 clock-running video s=2400  of which with players tracked s=2376 (0.990);  clock span in running frames 2400s; tracked-and-running = 39.6 min
+  114099 clock-running video s=2400  of which with players tracked s=2350 (0.979);  clock span in running frames 2400s; tracked-and-running = 39.2 min
+  114086 clock-running video s=2400  of which with players tracked s=2370 (0.988);  clock span in running frames 2400s; tracked-and-running = 39.5 min
+  178442 clock-running video s=2720  of which with players tracked s=2655 (0.976);  clock span in running frames 2612s; tracked-and-running = 44.3 min
+  179612 clock-running video s=2509  of which with players tracked s=2432 (0.970);  clock span in running frames 2397s; tracked-and-running = 40.5 min
+  184439 clock-running video s=2478  of which with players tracked s=2401 (0.969);  clock span in running frames 2385s; tracked-and-running = 40.0 min
+  188630 clock-running video s=2484  of which with players tracked s=2416 (0.973);  clock span in running frames 2389s; tracked-and-running = 40.3 min
+  191313 clock-running video s=2481  of which with players tracked s=2380 (0.959);  clock span in running frames 2374s; tracked-and-running = 39.7 min
+
+(b) per-player counts in the 10 games (event tables)
+   keys drives ['ballhandlerDefId', 'ballhandlerId', 'bhrOutcomes', 'blowby', 'category', 'chanceId', 'defTeamId', 'direct', 'direction', 'dribbleThrough', 'endFrame', 'endGameClock', 'endLoc', 'endType', 'endWallClock', 'gameId', 'id', 'location', 'offTeamId', 'period', 'possessionId', 'region', 'season', 'shotClock', 'startFrame', 'startGameClock', 'startWallClock', 'touchId']
+   keys picks ['ballhandlerDefId', 'ballhandlerId', 'bhrDefType', 'bhrOutcomes', 'chanceId', 'defTeamId', 'direct', 'frame', 'gameClock', 'gameId', 'handoffPick', 'id', 'location', 'locationType', 'offTeamId', 'period', 'possessionId', 'region', 'scrDefType', 'scrOutcomes', 'screenerDefId', 'screenerId', 'season', 'shotClock', 'touchId', 'wallClock']
+   keys closeouts ['ballhandlerDefId', 'ballhandlerId', 'bhrAction', 'bhrOutcomes', 'chanceId', 'defTeamId', 'direct', 'endDistance', 'endFrame', 'endGameClock', 'endLoc', 'endWallClock', 'gameId', 'id', 'location', 'offTeamId', 'period', 'possessionId', 'region', 'season', 'startDistance', 'startFrame', 'startGameClock', 'startLoc', 'startWallClock', 'touchDistance', 'touchFrame', 'touchGameClock', 'touchId', 'touchLoc', 'touchWallClock']
+   keys free_throws ['chanceId', 'defTeamId', 'foulId', 'frame', 'gameClock', 'gameId', 'id', 'offTeamId', 'outcome', 'period', 'possessionId', 'season', 'shooterId', 'shotId', 'wallClock']
+  drives          players=138 median=3 p90=11 max=27  players>=10: 19  >=20: 3  >=30: 0
+  picks_handler   players=124 median=10 p90=29 max=73  players>=10: 62  >=20: 22  >=30: 13
+  picks_screener  players=140 median=5 p90=29 max=64  players>=10: 46  >=20: 31  >=30: 14
+  closeouts       players=156 median=3 p90=7 max=13  players>=10: 7  >=20: 0  >=30: 0
+  touches         players=203 median=30 p90=61 max=122  players>=10: 176  >=20: 143  >=30: 106
+  passes          players=202 median=20 p90=46 max=94  players>=10: 168  >=20: 109  >=30: 56
+  free_throws     players=118 median=2 p90=6 max=14  players>=10: 7  >=20: 0  >=30: 0
+
+(c) power (two-sided alpha .05, 80% power)
+  r_min at n= 1433 units  shots with tracking-derived context (10 games)     -> |r| >= 0.074
+  r_min at n=  201 units  player-games (>=2 min both halves)                 -> |r| >= 0.197
+  r_min at n=  191 units  shooters (>=1 shot; 191, mostly 1 game)            -> |r| >= 0.202
+  r_min at n=   56 units  shooters with >=10 shots                           -> |r| >= 0.367
+  r_min at n=    6 units  shooters with >=20 shots                           -> |r| >= 0.924
+  r_min at n=   20 units  team-games (2 per game)                            -> |r| >= 0.591
+  r_min at n=   17 units  teams (17)                                         -> |r| >= 0.634
+  r_min at n=   10 units  games (10)                                         -> |r| >= 0.785
+  r_min at n=  321 units  season aggregates: player-rows (all 321)           -> |r| >= 0.156
+  r_min at n=  176 units  season aggregates: >=100 attempts                  -> |r| >= 0.210
+  r_min at n=   16 units  season aggregates: >=300 attempts                  -> |r| >= 0.651
+  logistic slope per 1 SD of covariate, n_eff=1433: min detectable |b|=0.150 (OR 1.16)
+  logistic slope per 1 SD of covariate, n_eff=868: min detectable |b|=0.193 (OR 1.21)
+  FG% difference open (n=301) vs plus (n=593) min detectable ~9.8 pct points (before clustering)
+  PRIOR true-FG% SD 0.03, n=  7.6 shots -> reliability of a player's observed FG% = 0.03
+  PRIOR true-FG% SD 0.03, n= 20.0 shots -> reliability of a player's observed FG% = 0.07
+  PRIOR true-FG% SD 0.03, n=118.0 shots -> reliability of a player's observed FG% = 0.30
+  PRIOR true-FG% SD 0.03, n=300.0 shots -> reliability of a player's observed FG% = 0.53
+  PRIOR true-FG% SD 0.05, n=  7.6 shots -> reliability of a player's observed FG% = 0.07
+  PRIOR true-FG% SD 0.05, n= 20.0 shots -> reliability of a player's observed FG% = 0.17
+  PRIOR true-FG% SD 0.05, n=118.0 shots -> reliability of a player's observed FG% = 0.55
+  PRIOR true-FG% SD 0.05, n=300.0 shots -> reliability of a player's observed FG% = 0.76
+  (observed within-sample shooter ICC of FG% from probe 09 is ~0, consistent with near-zero reliability at n~7)
+  two-group continuous outcome, n=50 per group: min detectable Cohen d = 0.56
+  two-group continuous outcome, n=100 per group: min detectable Cohen d = 0.40
+  two-group continuous outcome, n=150 per group: min detectable Cohen d = 0.32
+  two-group continuous outcome, n=300 per group: min detectable Cohen d = 0.23

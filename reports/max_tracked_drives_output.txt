@@ -1,0 +1,4 @@
+T2 (T2): players 138, max tracked n 27
+T3 (T3): players 138, max tracked n 27
+T4 (T4): players 138, max tracked n 27
+T5 (T5): players 138, max tracked n 27

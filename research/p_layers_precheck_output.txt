@@ -1,0 +1,21 @@
+== Dreamland (1328) games [114086, 188630]
+  events: {'shots': 130, 'drives': 78, 'passes': 523, 'assists': 66, 'picks': 147, 'touches': 686, 'turnovers': 27, 'handoffs': 47, 'isolations': 20, 'posts': 15, 'off_ball_screens': 129, 'chances': 184, 'closeouts_def': 47}
+  with location: {'shots': 127, 'drives': 78, 'drives_endLoc': 78, 'passes': 518, 'passes_endFrame': 514, 'picks': 147, 'touches': 681, 'turnovers': 24, 'handoffs': 47, 'isolations': 20, 'posts': 15, 'off_ball_screens': 129}
+  top shots: [(15347, 19), (32336, 16), (59156, 15)]
+  top drives: [(15347, 18), (32336, 15), (59295, 13)]
+  top passes: [(35402, 55), (59295, 51), (59156, 50)]
+  top picks: [(59295, 31), (32336, 27), (15347, 22)]
+== Breogan (1322) games [191313, 114234]
+  events: {'shots': 143, 'drives': 65, 'passes': 406, 'assists': 74, 'picks': 156, 'touches': 586, 'turnovers': 28, 'handoffs': 20, 'isolations': 21, 'posts': 1, 'off_ball_screens': 109, 'chances': 204, 'closeouts_def': 64}
+  with location: {'shots': 140, 'drives': 65, 'drives_endLoc': 65, 'passes': 388, 'passes_endFrame': 399, 'picks': 156, 'touches': 567, 'turnovers': 28, 'handoffs': 20, 'isolations': 21, 'posts': 1, 'off_ball_screens': 109}
+  top shots: [(58474, 31), (28410, 23), (59107, 14)]
+  top drives: [(58474, 27), (59104, 17), (28410, 11)]
+  top passes: [(59104, 72), (58474, 70), (28410, 48)]
+  top picks: [(58474, 73), (59104, 52), (28410, 15)]
+== Zaragoza (1331) games [191313, 114234]
+  events: {'shots': 142, 'drives': 63, 'passes': 488, 'assists': 80, 'picks': 134, 'touches': 687, 'turnovers': 33, 'handoffs': 55, 'isolations': 18, 'posts': 8, 'off_ball_screens': 82, 'chances': 210, 'closeouts_def': 56}
+  with location: {'shots': 140, 'drives': 63, 'drives_endLoc': 63, 'passes': 484, 'passes_endFrame': 481, 'picks': 134, 'touches': 682, 'turnovers': 32, 'handoffs': 55, 'isolations': 18, 'posts': 8, 'off_ball_screens': 82}
+  top shots: [(59205, 25), (35222, 21), (31739, 19)]
+  top drives: [(35222, 15), (31739, 14), (59205, 13)]
+  top passes: [(59207, 94), (31739, 91), (35222, 61)]
+  top picks: [(31739, 50), (59207, 45), (59208, 12)]

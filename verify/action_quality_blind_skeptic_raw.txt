@@ -1,0 +1,32 @@
+POST HOC skeptic checks (after commits a36a0f2 and 9ee59a5)
+=== 1. DRV_SELF robustness (S1 family model, game bootstrap, same draws) ===
+baseline S1 DRV_SELF: -9.14 [-12.13, -6.13] SE 1.52 MDE 4.27 p 0.0005 failed 0
++ closestDefDist: -8.83 [-11.53, -6.02] SE 1.41 MDE 3.95 p 0.0005 failed 0
+layup-only: n 317; labels {'DRV_SELF': 107, 'PNR': 102, 'NONE': 42, 'POST': 24, 'DRV_KICK': 17, 'OBS': 13, 'HAND': 6, 'ISO': 6}
+  layup-only DRV_SELF (7 families): -16.66 [-22.52, -9.44] SE 3.40 MDE 9.52 p 0.0005 failed 78 (3.9%)
+  layup-only DRV_SELF (DRV_SELF + one REST dummy): -16.51 [-22.42, -9.15] SE 3.44 MDE 9.62 p 0.0005 failed 0
+  layup-only leave-one-game-out (REST version): min -19.26 max -15.61
+two-pointers only: n 632; labels {'PNR': 209, 'DRV_SELF': 200, 'NONE': 76, 'POST': 50, 'DRV_KICK': 29, 'ISO': 25, 'OBS': 22, 'HAND': 21}
+  two-pointers only DRV_SELF (7 families): -11.59 [-16.59, -6.18] SE 2.72 MDE 7.61 p 0.0005 failed 0 (0.0%)
+  two-pointers only DRV_SELF (DRV_SELF + one REST dummy): -11.56 [-16.68, -5.85] SE 2.81 MDE 7.87 p 0.0010 failed 0
+  two-pointers only leave-one-game-out (REST version): min -14.01 max -10.39
+DRV_SELF leave-one-game-out by game {114086: np.float64(-8.03), 114099: np.float64(-9.07), 114169: np.float64(-9.05), 114234: np.float64(-8.92), 114243: np.float64(-9.18), 178442: np.float64(-8.86), 179612: np.float64(-9.58), 184439: np.float64(-9.09), 188630: np.float64(-9.24), 191313: np.float64(-10.3)} range [-10.30, -8.03]
+unadjusted mean shotQuality: DRV_SELF 38.53, NONE 43.33
+DRV_SELF shot types: {'layup': 107, 'dribblePullUp': 44, 'floater': 32, 'hook': 6, 'postFadeaway': 5, 'stepback': 4, 'dunk': 3} three: 1
+NONE shot types: {'catchAndShoot': 70, 'layup': 42, 'offMove': 24, 'dribblePullUp': 20, 'dunk': 8, 'hook': 5, 'shakeAndRaise': 4, 'heave': 2, 'floater': 2, 'postFadeaway': 2, 'lob': 2}
+=== 2. DRV_SELF in makes: logistic made ~ BASE + 7 family dummies ===
+log-odds -0.502 [-1.179, +0.061] SE 0.315 MDE 0.881 p 0.0850; OR 0.605 [0.307, 1.063]; MDE log-odds 0.881 -> OR 2.414 (or 0.414); failed 1
+made rate DRV_SELF 0.368, NONE 0.431
+=== 3. NONE composition: drop NONE shots from chances started by a live-ball turnover (chance startType TO) ===
+full 1,459: NONE 422 of which startType TO 74 (spec says 74)
+startType of final-sample NONE: {'DEFOB': 76, 'FGM': 52, 'FGDRB': 25, 'FTM': 17, 'FTDRB': 6, 'TO': 5}
+dropped 5 NONE shots; NONE left 176
+gamma_ACT without turnover-start NONE: -0.93 [-3.92, +1.96] SE 1.52 MDE 4.24 p 0.5570 failed 0 (primary -1.23 [-4.14, +1.65])
+unadjusted NONE mean shotQuality: TO-start 54.40 vs other 43.01
+=== 4. Shot-level (non-clustered) bootstrap, 2,000 draws, seed 20261009 ===
+primary shot-level: -1.23 [-3.52, +0.95] SE 1.16 MDE 3.24 p 0.2830 failed 0
+primary game-clustered:  -1.23 [-4.14, +1.65] SE 1.49 MDE 4.18 p 0.4190 ; width ratio shot/game 0.77
+DRV_SELF shot-level: -9.14 [-12.59, -5.35] SE 1.86 MDE 5.21 p 0.0005 failed 0
+DRV_SELF game-clustered: -9.14 [-12.13, -6.13] SE 1.52 MDE 4.27 p 0.0005 ; width ratio shot/game 1.21
+=== 5. Leave-one-game-out gamma_ACT ===
+by game {114086: np.float64(-1.13), 114099: np.float64(-1.0), 114169: np.float64(-0.91), 114234: np.float64(-1.36), 114243: np.float64(-1.4), 178442: np.float64(-0.76), 179612: np.float64(-1.57), 184439: np.float64(-0.19), 188630: np.float64(-1.9), 191313: np.float64(-2.12)} range [-2.12, -0.19]

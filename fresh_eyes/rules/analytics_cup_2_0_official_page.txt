@@ -1,0 +1,368 @@
+SOURCE: https://pysport.org/analytics-cup/editions/analytics-cup2 (also reachable via https://analytics-cup.org -> https://pysport.org/analytics-cup/)
+RETRIEVED: 2026-10-09
+METHOD: the site is a JavaScript single-page app; the page text is embedded as JSON in https://pysport.org/static/js/main.f1116a80.js (const Nm, slug analytics-cup2). Rendered here to plain text, markup stripped. Nothing added or edited.
+NOTE (2026-12-05): superseded in part by the SkillCorner email of 2026-11-10 (see BRIEFING.md, Competition): the video
+may now run up to 3 minutes, voiced by the entrant, covering what, why, how, and implications plus open-source potential;
+the README must be in the entrant's own words and aligned with the video. Any 1-minute limit below is out of date.
+NOTE: submissions portal named on the page: https://submissions.analytics-cup.org (not fetched)
+================
+slug: analytics-cup2
+name: Analytics Cup 2.0
+edition: 2.0
+tagline: Two sports. Two regions. Twice the opportunity.
+partner: Supported by SkillCorner and PySport
+[heroCta]
+  label: Register now!
+  url: /analytics-cup/editions/analytics-cup2/register
+[heroBar]
+  heading: 9 Sep – 18 Dec
+  [lines]
+    * Registration opens →
+    * Submission deadline
+
+  heading: Paris & Boston
+  [lines]
+    * 17 Feb 2027 – EU Final
+    * 24 Feb 2027 – USA Final
+
+  heading: 2 Datasets
+  [lines]
+    * Football
+    * Basketball
+
+submissionsFile: None
+[sections]
+  title: The Analytics Cup Returns
+  [subsections]
+    title: More Data. More Community. More Impact.
+    [paragraphs]
+      * The first Analytics Cup brought the open-source football analytics community together to explore SkillCorner data, develop original ideas and present six outstanding projects at the final in Paris.
+      * The winning project, Amar Shah's Simulated Annealing for Positional Optimisation, has since been developed into a module within the DataballPy [https://databallpy.readthedocs.io/en/latest/] Python package, making the work available for the wider analytics community to use and build upon.
+      * Now the challenge returns as Analytics Cup 2.0. This second edition introduces a new Basketball dataset alongside Football, plus separate Europe and USA competitions designed to bring more of the global sports analytics community together. Both competitions will culminate in a live regional final in February 2027.
+    [link]
+      label: Watch the 2026 finalist presentations
+      url: /analytics-cup/videos
+    caption: Amar Shah after winning the first Analytics Cup
+
+    title: Analytics Cup 2.0 at a Glance
+    [items]
+      label: Two sports:
+      detail: Choose between Football and Basketball data, or try both.
+
+      label: Two regional competitions:
+      detail: Enter the Europe or USA edition, choose one.
+
+      label: Two live finals:
+      detail: Selected finalists will present their work in Paris or Boston to a panel of industry experts.
+
+      label: Up to two people per entry:
+      detail: Take part individually or collaborate as a pair, sign-ups are individual. Join Discord to find a partner!
+
+
+    title: Choose Your Challenge
+    intro: There are no fixed tracks in Analytics Cup 2.0. We want participants to follow their curiosity and use the data to develop an original piece of analysis, research, methodology, visualisation or practical tool.
+
+You are free to explore any question that interests you. To encourage projects with practical value for teams and practitioners, we have identified one real-world theme for each sport. Either dataset can be entered in either regional competition. Your sport does not determine your region.
+    [columns]
+      title: Football: Defensive Positioning
+      question: How can tracking and contextual data help us better understand the way players and teams defend?
+      [paragraphs]
+        * Explore team shape, spacing, pressure, compactness, marking, defensive decision-making or another question that could help analysts and coaches evaluate defensive performance.
+
+      title: Basketball: Shot Quality
+      question: What makes one shot better than another?
+      [paragraphs]
+        * Use tracking and contextual data to explore how player positioning, defensive pressure, movement, spacing and game context influence shot selection and shot quality.
+
+
+    title: Europe or USA. The Choice is Yours.
+    intro: Analytics Cup 2.0 features two separate regional competitions. The format is designed to increase participation across different time zones and create more opportunities for finalists to present their work to industry professionals in person.
+
+Entrants can choose either competition, regardless of where they live. However, you may only enter one region and should be willing and able to travel to its regional final if selected.
+
+Selected finalists will present their projects to a panel of industry experts, including representatives from SkillCorner, PySport, and elite Football and Basketball organisations.
+    [columns]
+      title: Europe Edition
+      [items]
+        * Regional final: 17 February 2027
+        * Location: Paris, France
+
+      title: USA Edition
+      [items]
+        * Regional final: 24 February 2027
+        * Location: Boston, Massachusetts
+
+
+  navTitle: Overview
+
+  title: Datasets
+  [subsections]
+    title: Football
+    name: Football
+    [paragraphs]
+      * The Football challenge uses SkillCorner's Australia A-League 2024/25 dataset, providing access to multiple layers of data for analysis and research.
+    [items]
+      * Season-level aggregated Physical Data from 175 games
+      * 20 games of XY Tracking Data including 10 new games.
+      * Game Intelligence Dynamic Events for those 10 games
+      * Two games of Body Pose Data (new)
+      * Supporting documentation, tutorials and visualisation tools
+    [cta]
+      label: Explore the Football data
+      url: https://github.com/SkillCorner/opendata
+
+    title: Basketball
+    name: Basketball
+    [paragraphs]
+      * The Basketball challenge uses SkillCorner's Liga Endesa ACB dataset 2025/2026, providing access to multiple layers of data for analysis and research.
+    [items]
+      * Season-level aggregated Dynamic Events data for shots, picks and drives from 327 games
+      * 10 games of XY Tracking Data
+      * Game Intelligence Dynamic Events for those 10 games
+      * Supporting documentation
+    [cta]
+      label: Explore the Basketball data
+      url: https://github.com/SkillCorner/opendata-basketball
+
+  navTitle: Datasets
+
+  title: Key Dates
+  [subsections]
+    title: Timeline
+    [dates]
+      date: 9 Sep 2026
+      label: Challenge opens - register as an individual
+
+      date: 18 Dec 2026
+      label: Deadline for submitting entries - submit as an individual or as a pair
+
+      date: 8 Jan 2027
+      label: Finalists announced
+
+      date: 17 Feb 2027
+      label: Europe Final - Paris
+
+      date: 24 Feb 2027
+      label: USA Final - Boston
+
+
+  navTitle: Dates
+
+  title: Competition
+  [subsections]
+    title: The Final
+    [paragraphs]
+      * Analytics Cup 2.0 culminates in a live regional final. Selected finalists travel to Paris or Boston to present their projects to a panel of industry experts from football, basketball and sports analytics.
+      * It is a chance to share your work with the people who care most about it, receive expert feedback, and connect with the broader sports analytics community.
+
+    title: Finalists and Prizes
+    intro: The Analytics Cup is designed to reward strong ideas and help the best open-source projects create value beyond the competition.
+    [items]
+      title: Regional Finals
+      detail: Six finalists in each region will be invited to present, in front of peers and experts, in Paris or Boston.
+
+      title: Reward
+      detail: The six selected submissions in each region each receive €500 (Europe) or $500 (USA).
+      note: One reward per submission, regardless of team size. It can be put towards travel to the regional final or spent as the recipient chooses.
+
+      title: Open Source Grant & Award
+      detail: The Regional Winners receive a €1,500 / $1,500 grant to support its conversion into a Python package, a functional pull request to an existing Python package or another open-source project.
+      note: The grant will be released when the agreed open-source deliverable is completed.
+
+
+    title: How to Enter
+    [items]
+      * Choose your region: Register for either the Europe or USA competition. You cannot enter both regions.
+      * Choose your sport: Select the Football or Basketball dataset. You may submit a separate entry using the other dataset, but it must be entered in the same region.
+      * Enter individually or as a pair: Entries can be submitted by one person or a team of two.
+      * Build your project: Use the data to investigate a meaningful question, develop a new method or create a practical tool. You can follow the suggested real-world theme or pursue an original idea of your own.
+      * Submit your entry: Provide your completed project and supporting materials by 18 December 2026. Full submission requirements will be included in the competition rules.
+      * Present at the regional final: Selected finalists will be invited to Paris or Boston to present their work live to the judging panel.
+
+  navTitle: Competition
+
+  title: Rules
+  [subsections]
+    title: Eligibility
+    [paragraphs]
+      * The Analytics Cup is open to anyone worldwide, including students, independent analysts and industry professionals. Entries can be submitted by individuals or teams of up to two people.
+      * You must choose either the Europe or USA regional competition. You cannot enter both regions. Within your chosen region you may submit one Football entry and one Basketball entry, each as a separate submission.
+      * Remote talks are not accepted. Before submitting, make sure you are able to attend the event in Boston or Paris in person. Travel and accommodation are not reimbursed, though each selected submission receives a €500 / $500 award (one per submission) that can be put towards travel costs.
+      * 
+  - Individuals or pairs: individuals or teams of two people may enter. Each participant should sign up individually; submissions are made per team (or individual).
+  - Employee restriction: employees of SkillCorner or PySport may participate, but are not eligible for prizes or for presenting at one of the final events.
+
+
+    title: Submission Requirements
+    [items]
+      * The submission must contain substantial new work created specifically for the Analytics Cup. Pre-existing libraries, frameworks, open-source projects and general-purpose code may be used, provided they are appropriately licensed and disclosed. Previously completed projects may not simply be resubmitted or lightly adapted.
+      * The project must use only the SkillCorner dataset provided for this event, and/or prior Analytics Cups. The use of additional data (e.g. video, or additional matches of (SkillCorner) tracking and event data obtained outside of this competition) will lead to immediate disqualification. Finalists may receive additional SkillCorner data for Australia A-League 2024/25 dataset or Liga Endesa ACB dataset 2025/2026, under a EULA, to further their project between the finalist announcement (8 January) and the final event (17 or 24 February).
+      * The submitted code and analysis must be reproducible without proprietary software (e.g. no Excel, Tableau, PowerBI).
+      text: Submissions consist of:
+      [items]
+        * A YouTube video of at most one minute summarising and elevator-pitching your project, presented and voiced by you or your teammate.
+        * A publicly available GitHub repository containing all resources, files and code relevant to the project (except for the data), under an open-source licence. The project should work out of the box. The repository should include a LICENSE.md file. See tldrlegal.com [https://www.tldrlegal.com/] for more information.
+        * A README.md file of up to 1000 words, with a maximum of two figures or tables in total, in any combination, supplementing your one-minute pitch. It must include sufficient documentation to reproduce the results, including instructions on how to run the project in a clean environment.
+
+
+    title: Reviewing
+    [paragraphs]
+      * Entries will be reviewed by a panel of experts from sports, data and open-source analytics. Strong projects will combine a clear question with thoughtful use of the available data and a result that others can understand, use or build upon.
+
+    title: Criteria
+    [criteria]
+      label: Relevance
+      weight: 20%
+      detail: Does the project address a meaningful sporting question or real-world problem that could help analysts, coaches or the wider sports community?
+
+      label: Methodology
+      weight: 20%
+      detail: Is the analysis technically sound, transparent and appropriate for the question?
+
+      label: Originality
+      weight: 20%
+      detail: Does it introduce a fresh idea, approach or application?
+
+      label: Communication
+      weight: 20%
+      detail: Is the work presented clearly and supported by effective evidence or visualisation?
+
+      label: Open-source potential
+      weight: 20%
+      detail: Can others reproduce, reuse or develop the work further?
+
+    [images]
+      * /images/optimized/jury1.webp
+      * /images/optimized/jury2.webp
+      * /images/optimized/jury3.webp
+    mobileImage: /images/optimized/jury2.webp
+
+    title: Open Source Requirements
+    [paragraphs]
+      * Analytics Cup is built around open collaboration and reproducible work. All submissions must use an open-source licence (MIT, Apache 2.0, or similar) and be submitted via a public repository. Any submitted work must remain open-source in perpetuity.
+      * The winning entry in each region receives a grant to convert their project into a (Python) package or a functional pull request to an existing open-source package. The grant is released upon completion of the agreed deliverable.
+
+    title: Code of Conduct
+    [paragraphs]
+      * All participants are expected to maintain professional standards throughout the competition:
+      * 
+  - Respectful and inclusive behaviour
+  - No harassment, discrimination or inappropriate conduct
+  - Constructive feedback and collaboration
+  - Professional communication in all channels
+
+
+    title: Intellectual Property
+    [paragraphs]
+      * 
+  - Participants retain ownership of their original contributions
+  - All submissions must use open-source licences
+  - SkillCorner retains rights to the provided datasets and may use submissions for promotional purposes
+  - By participating, you grant permission to feature your work in case studies and presentations
+  - Participants are responsible for ensuring they have the necessary rights and permissions to submit and open-source their work, including any permissions required from an employer, university or other third party
+
+
+    title: Disqualification
+    [paragraphs]
+      * Participants may be disqualified for:
+      * 
+  - Violating these rules or the Code of Conduct
+  - Submitting plagiarised or non-original work
+  - Providing false information during registration
+  - Attempting to manipulate the reviewing process
+  - Late submission after the deadline
+  - Submitting work that does not execute or run out of the box
+  - Using additional data (e.g. video, or additional (SkillCorner) tracking data)
+
+
+    title: Contact and Support
+    [paragraphs]
+      * For questions about these rules or the competition:
+      * Discord: sign up to receive a link to join our official Analytics Cup Discord server.
+      * Rule clarifications and updates will be posted on the Discord server and the website.
+
+    title: Rule Changes
+    [paragraphs]
+      * PySport may clarify or amend these rules where reasonably necessary. Material changes will be published on the competition website and communicated to registered participants. Changes will not be applied retroactively in a manner that unfairly disadvantages participants.
+
+  navTitle: Rules
+
+  title: Register
+  [subsections]
+    title: Register for Analytics Cup 2.0
+    portalId: 26560301
+    formId: b9a8f945-bf8f-41df-8df8-07a71df20b0e
+    region: eu1
+
+  navTitle: Register
+
+  title: Resources
+  navTitle: Resources
+  [subsections]
+    title: Resources
+    [paragraphs]
+      * A non-exhaustive set of open-source tools and references to get you started. You are free to use anything else you like.
+      * Working with the data
+  - kloppy [https://kloppy.pysport.org/] - load and standardise tracking and event data
+  - databallpy [https://databallpy.readthedocs.io/en/latest/] - synchronise and analyse football tracking data
+  - floodlight [https://floodlight.readthedocs.io/en/latest/] - sports data analysis toolkit
+
+      * Visualisation
+  - skillcornerviz [https://github.com/SkillCorner/skillcornerviz] - SkillCorner's own visualisation library
+  - mplsoccer [https://mplsoccer.readthedocs.io/en/latest/] - football pitches and charts for matplotlib
+  - mplbasketball [https://github.com/mlsedigital/mplbasketball] - basketball courts for matplotlib
+
+      * Models and methods
+  - ML-KULeuven [https://github.com/ML-KULeuven/] - research code from the KU Leuven machine learning group
+  - Hyunsung Kim [https://github.com/hyunsungkim-ds/] - trajectory and tracking data research
+  - Soccer Analytics Handbook [https://github.com/devinpleuler/analytics-handbook] - notebooks and primers
+  - unravelsports [https://unravelsports.readthedocs.io/en/latest/] - graph neural networks for tracking data
+  - Visual Exploratory Behaviour [https://github.com/USSoccerFederation/ssac26_visual_exploratory_behavior] - scanning and head-orientation analysis from the U.S. Soccer Federation
+
+      * Previous edition
+  - Analytics Cup 1.0 submissions [/analytics-cup/submissions] - every entry from the first edition, with code and presentations
+
+
+
+  title: FAQ
+  [subsections]
+    title: General Questions
+    [items]
+      question: Who can enter Analytics Cup 2.0?
+      answer: The competition is open to anyone worldwide, including students, independent analysts and industry professionals.
+
+      question: Can I enter as part of a team?
+      answer: Yes. You can enter individually or as a pair. The maximum team size is two people.
+
+      question: Do I need to live in Europe or the USA to enter that region?
+      answer: No. You can choose either regional competition regardless of where you live. You should, however, be prepared to travel to Paris or Boston if selected as a finalist.
+
+      question: Can I enter both regional competitions?
+      answer: No. You must choose either the Europe or USA edition and submit all of your entries within that region.
+
+      question: Can I use both datasets?
+      answer: Yes. You can submit one Football entry and one Basketball entry. Each requires a separate submission, and both must be entered in the same regional competition.
+
+      question: Do I have to follow the suggested theme?
+      answer: No. Defensive Positioning in Football and Shot Quality in Basketball are intended to encourage work on real-world problems, but participants are free to explore another question using their chosen dataset.
+
+      question: Do finalists have to attend in person?
+      answer: Selected finalists are expected to travel to their chosen regional final and present their work in person to the judging panel and audience of industry experts.
+
+      question: Is travel covered?
+      answer: The top six participants in each region will receive €500 or $500, depending on their competition, which may be used to subsidise travel or spend as they choose. Participants are responsible for arranging their own travel and accommodation.
+
+      question: What can I submit?
+      answer: Participants can create a piece of analysis, research, a new methodology, a visualisation, a practical tool or another original application of the data. The work must be new and not something previously developed for other purposes. Full technical and submission requirements will be provided in the competition rules.
+
+      question: How do I submit?
+      answer: Submissions are made through submissions.analytics-cup.org [https://submissions.analytics-cup.org]. Please make sure you are registered [#acp-register] before submitting.
+
+      question: Does my project need to be open source?
+      answer: Analytics Cup is built around open collaboration and reproducible work. Full requirements covering code, licensing and public repositories will be confirmed in the competition rules.
+
+      question: How is the winner's Open Source Grant paid?
+      answer: The winning entry in each region will receive a €1,500 / $1500 grant after the project has been converted into a Python package or a functional pull request to an existing Python package, in line with the agreed deliverable.
+
+
+  navTitle: FAQ

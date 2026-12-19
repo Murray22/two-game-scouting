@@ -1,0 +1,183 @@
+== setup
+  team 1322 Breogan: games [114234, 191313]
+  team 1331 Zaragoza: games [114234, 191313]
+  team 1328 Dreamland: games [114086, 188630]
+
+== CHECK 1: tracked T1-T6, possessions, drives by endType, picks by bhrDefType, season (3 players x 3 teams)
+  team 1322 player 28410 Francisco Alonso: possessions 97
+      T6 json x=15 (all picks) | direct=11 | direct&not handoffPick=11 | season handler picks=152 | json has T6_direct: True
+  team 1322 player 59107 Aleksandar Aranitovic: possessions 97
+      T6 json x=1 (all picks) | direct=1 | direct&not handoffPick=1 | season handler picks=17 | json has T6_direct: True
+  team 1322 player 58474 DeWayne Russell: possessions 85
+      T6 json x=73 (all picks) | direct=52 | direct&not handoffPick=50 | season handler picks=573 | json has T6_direct: True
+  team 1331 player 35222 Devin Robinson: possessions 115
+      T6 json x=3 (all picks) | direct=3 | direct&not handoffPick=3 | season handler picks=14 | json has T6_direct: True
+  team 1331 player 59205 Santiago Yusta: possessions 111
+      T6 json x=8 (all picks) | direct=5 | direct&not handoffPick=5 | season handler picks=126 | json has T6_direct: True
+  team 1331 player 31739 Trae Bell-Haynes: possessions 102
+      T6 json x=50 (all picks) | direct=28 | direct&not handoffPick=23 | season handler picks=322 | json has T6_direct: True
+  team 1328 player 15347 Isaiah Wong: possessions 91
+      T6 json x=22 (all picks) | direct=13 | direct&not handoffPick=13 | season handler picks=229 | json has T6_direct: True
+  team 1328 player 35402 Nico Brussino: possessions 84
+      T6 json x=13 (all picks) | direct=7 | direct&not handoffPick=7 | season handler picks=158 | json has T6_direct: True
+  team 1328 player 32336 Kassius Robertson: possessions 80
+      T6 json x=27 (all picks) | direct=14 | direct&not handoffPick=13 | season handler picks=124 | json has T6_direct: True
+  check 1 running tally: {'MATCH': 168}
+
+== CHECK 2: orientation on 50 random shots (all 10 games)
+  event location x<0: 1424 of 1433 shots with location
+  shots with shooter in tracking at startFrame: 50 of 50
+  possessions with leftHoop False among the 50: 22
+  error ft [rule      ] median   0.000  max    1.350  within 3 ft 50/50
+  error ft [raw       ] median   0.000  max   80.536  within 3 ft 28/50
+  error ft [rot_always] median  49.987  max   97.537  within 3 ft 22/50
+  error ft [mirror_y  ] median  11.765  max   45.496  within 3 ft 7/50
+  leftHoop False subset (22): rule median err 0.000, raw (no rotation) median err 70.55
+  full population (all shots with location in all 10 games), rule vs location:
+    n 1433 (no tracking/shooter for 0); median 0.000 ft; p99 1.394; max 2.880; >3 ft: 0; exactly 0: 1352
+  check 2 running tally: {'MATCH': 169}
+
+== zone model (own implementation)
+  training points 30552, regions 14, exact-duplicate coordinates: 177
+  training points by table family: ball-based locations dominate (dribbles+touches+others), see JSON zone_derivation
+  coordinates carrying more than one label: 0 of 30375
+  'far' training points 5490: x range [-26.8, 0.1], y range [-30.2, 28.0]; label counts per region: backcourt=7314, far=5490, key=1739, left corner three=245, left corner two=312, left wing three=2653, left wing two=1344, middle three=4939, middle two=1356, ra=832, right corner three=245, right corner two=291, right wing three=2485, right wing two=1307
+  basket (from shot.distance, median abs residual 0.000 ft): x=-40.75, y=0.00
+
+== CHECK 4: zone labels at hand-picked positions + leave-one-out
+  restricted area, 1 ft in front of basket (-40.5, 0): ra
+  left corner three (-44, +22): left corner three
+  right corner three (-44, -22): right corner three
+  top of key above arc (-15, 0): middle three
+  free-throw line (-28, 0): key
+  far (backcourt) point (+30, 0): backcourt
+  builder training_points 30552 vs mine 30552; LOO (builder, 1-in-10) {'n': 3056, 'x': 3018}
+  my LOO, self excluded, every 10th point: 3025/3056 = 0.9899
+    MISMATCH LOO self-excluded agrees with builder: mine=[3025, 3056] json=[3018, 3056]
+  my LOO, ALL identical-coordinate points excluded: 3025/3056 = 0.9899
+  my LOO, whole game excluded (every 40th point): 756/764 = 0.9895
+  (with self included) grid label equals direct 5NN label at 3016/3056 training points
+
+== CHECK 3: usual spot (own frame logic) for offensive players and defenders
+  wanted frames absent from tracking files: 0
+  game 114086: 15 frame collisions between chances; same offence team 13, same rotation 13
+  game 114234: 16 frame collisions between chances; same offence team 13, same rotation 13
+  game 188630: 14 frame collisions between chances; same offence team 13, same rotation 13
+  game 191313: 20 frame collisions between chances; same offence team 18, same rotation 18
+  collisions where the later chance has a DIFFERENT offence team (its frames go to the earlier chance's role): 8
+  team 1322 off player 28410 Francisco Alonso: frames 19842 median (-28.25, -1.93); top zones [('right wing three', 3507), ('left wing three', 2552), ('key', 2279)]
+  team 1322 off player 58474 DeWayne Russell: frames 17564 median (-13.83, 3.03); top zones [('far', 6508), ('middle three', 3213), ('left wing three', 1987)]
+  team 1322 def player 59107 Aleksandar Aranitovic: frames 21625 median (-33.80, -3.50); top zones [('key', 5935), ('right wing two', 5787), ('left wing two', 3913)]
+  team 1322 def player 58474 DeWayne Russell: frames 19367 median (-24.11, -0.36); top zones [('middle three', 4193), ('right wing two', 3473), ('left wing two', 2726)]
+  team 1331 off player 35222 Devin Robinson: frames 24398 median (-31.31, -4.00); top zones [('right wing three', 3229), ('left wing three', 2851), ('key', 2786)]
+  team 1331 off player 31739 Trae Bell-Haynes: frames 20226 median (-16.73, -1.23); top zones [('far', 6092), ('middle three', 3381), ('right wing three', 3044)]
+  team 1331 def player 35222 Devin Robinson: frames 25625 median (-34.55, 0.03); top zones [('key', 5966), ('left wing two', 5416), ('right wing two', 5256)]
+  team 1331 def player 31739 Trae Bell-Haynes: frames 22169 median (-21.45, 1.93); top zones [('middle three', 4957), ('key', 2939), ('middle two', 2786)]
+  team 1328 off player 15347 Isaiah Wong: frames 23504 median (-31.00, -6.05); top zones [('right corner three', 4431), ('right wing three', 4056), ('left wing three', 2365)]
+  team 1328 off player 32336 Kassius Robertson: frames 22147 median (-24.31, -1.08); top zones [('right wing three', 4695), ('left wing three', 3836), ('middle three', 3261)]
+  team 1328 def player 35402 Nico Brussino: frames 20039 median (-33.99, 3.14); top zones [('left wing two', 4825), ('right wing two', 4443), ('key', 3939)]
+  team 1328 def player 15347 Isaiah Wong: frames 19478 median (-26.48, 1.50); top zones [('left wing two', 3809), ('right wing two', 3242), ('key', 2724)]
+  check 3 running tally: {'MATCH': 267, 'MISMATCH': 1}
+
+== CHECK 6: rates without n; defence side using season data
+  team 1322: bare floats 0, x-without-n 0, 'season' keys under defense 0
+    'season' substring occurrences inside defense subtree: 2 (scope_note text only: 2)
+  team 1331: bare floats 0, x-without-n 0, 'season' keys under defense 0
+    'season' substring occurrences inside defense subtree: 2 (scope_note text only: 2)
+  team 1328: bare floats 0, x-without-n 0, 'season' keys under defense 0
+    'season' substring occurrences inside defense subtree: 2 (scope_note text only: 2)
+  int-count dicts with no n of their own (parent supplies the denominator?):
+       8 x $.defense.matchups.pairs.<id>|15680
+       8 x $.defense.matchups.pairs.<id>|15780
+       8 x $.defense.matchups.pairs.<id>|18522
+      10 x $.defense.matchups.pairs.<id>|22724
+       9 x $.defense.matchups.pairs.<id>|23482
+      10 x $.defense.matchups.pairs.<id>|24268
+       8 x $.defense.matchups.pairs.<id>|24280
+       9 x $.defense.matchups.pairs.<id>|24597
+       9 x $.defense.matchups.pairs.<id>|24949
+      13 x $.defense.matchups.pairs.<id>|28410
+       9 x $.defense.matchups.pairs.<id>|28857
+      11 x $.defense.matchups.pairs.<id>|31739
+       6 x $.defense.matchups.pairs.<id>|34962
+      11 x $.defense.matchups.pairs.<id>|34992
+      10 x $.defense.matchups.pairs.<id>|35096
+      11 x $.defense.matchups.pairs.<id>|35222
+      10 x $.defense.matchups.pairs.<id>|35852
+      10 x $.defense.matchups.pairs.<id>|58361
+      11 x $.defense.matchups.pairs.<id>|58474
+      12 x $.defense.matchups.pairs.<id>|58771
+      12 x $.defense.matchups.pairs.<id>|59103
+      13 x $.defense.matchups.pairs.<id>|59104
+      11 x $.defense.matchups.pairs.<id>|59105
+       8 x $.defense.matchups.pairs.<id>|59106
+      13 x $.defense.matchups.pairs.<id>|59107
+      13 x $.defense.matchups.pairs.<id>|59108
+      13 x $.defense.matchups.pairs.<id>|59110
+      12 x $.defense.matchups.pairs.<id>|59135
+      10 x $.defense.matchups.pairs.<id>|59136
+      10 x $.defense.matchups.pairs.<id>|59137
+       9 x $.defense.matchups.pairs.<id>|59138
+      11 x $.defense.matchups.pairs.<id>|59139
+       7 x $.defense.matchups.pairs.<id>|59160
+       6 x $.defense.matchups.pairs.<id>|59161
+       8 x $.defense.matchups.pairs.<id>|59162
+       8 x $.defense.matchups.pairs.<id>|59163
+      12 x $.defense.matchups.pairs.<id>|59164
+       7 x $.defense.matchups.pairs.<id>|59165
+      12 x $.defense.matchups.pairs.<id>|59204
+      13 x $.defense.matchups.pairs.<id>|59205
+      13 x $.defense.matchups.pairs.<id>|59206
+      12 x $.defense.matchups.pairs.<id>|59207
+       8 x $.defense.matchups.pairs.<id>|59208
+       4 x $.defense.matchups.pairs.<id>|59229
+       4 x $.defense.matchups.pairs.<id>|59246
+       8 x $.defense.matchups.pairs.<id>|59290
+       3 x $.defense.matchups.pairs.<id>|59386
+       9 x $.defense.matchups.pairs.<id>|59527
+       6 x $.defense.matchups.pairs.<id>|63998
+       3 x $.defense.picks_defended.by_bhrDefType
+       3 x $.defense.picks_defended.by_coverage
+      31 x $.defense.picks_defended.by_defender.<id>.as_ball_defender.by_bhrDefType
+      33 x $.defense.picks_defended.by_defender.<id>.as_screener_defender.by_scrDefType
+       3 x $.defense.picks_defended.by_defender_pair
+       3 x $.defense.picks_defended.by_scrDefType
+       3 x $.definitions.zone_derivation.training_points_per_region
+       3 x $.meta.season_row_selection.drives
+       3 x $.meta.season_row_selection.picks
+       3 x $.meta.season_row_selection.shots
+      28 x $.offense.players.<id>.actions.drives.by_category
+      28 x $.offense.players.<id>.actions.drives.by_direction
+      28 x $.offense.players.<id>.actions.drives.by_endType
+      24 x $.offense.players.<id>.actions.handoffs_as_receiver.by_receiverDefType
+      33 x $.offense.players.<id>.actions.handoffs_as_setter.by_setterDefType
+      20 x $.offense.players.<id>.actions.isolations.by_outcome
+      35 x $.offense.players.<id>.actions.off_ball_screens_as_cutter.by_cutterDefType
+      39 x $.offense.players.<id>.actions.off_ball_screens_as_screener.by_screenerDefType
+      25 x $.offense.players.<id>.actions.picks_as_handler.by_bhrDefType
+      26 x $.offense.players.<id>.actions.picks_as_screener.by_bhrDefType
+      26 x $.offense.players.<id>.actions.picks_as_screener.by_scrDefType
+      11 x $.offense.players.<id>.actions.posts.by_section
+      44 x $.offense.players.<id>.possessions
+      44 x $.offense.players.<id>.season.games_played
+      44 x $.offense.players.<id>.season.picks.handler.results
+      44 x $.offense.players.<id>.season.picks.screener.results
+      44 x $.offense.players.<id>.season.possessions_played
+  tracked T-cells with n == 0 (x/0): 71
+  possession_sanity within_tolerance flags: 1322:False/False, 1331:False/False, 1328:False/False
+
+== CHECK 7: T6 counts all picks (JSON), direct picks needed
+  team, player, name, all-picks, direct, direct&!handoffPick, off possessions, season handler picks
+   (1322, 28410, 'Francisco Alonso', 15, 11, 11, 97, 152)
+   (1322, 59107, 'Aleksandar Aranitovic', 1, 1, 1, 97, 17)
+   (1322, 58474, 'DeWayne Russell', 73, 52, 50, 85, 573)
+   (1331, 35222, 'Devin Robinson', 3, 3, 3, 115, 14)
+   (1331, 59205, 'Santiago Yusta', 8, 5, 5, 111, 126)
+   (1331, 31739, 'Trae Bell-Haynes', 50, 28, 23, 102, 322)
+   (1328, 15347, 'Isaiah Wong', 22, 13, 13, 91, 229)
+   (1328, 35402, 'Nico Brussino', 13, 7, 7, 84, 158)
+   (1328, 32336, 'Kassius Robertson', 27, 14, 13, 80, 124)
+  over these 9 players: all 212, direct 134
+  JSON carries T6_direct: True
+
+TALLY {'MATCH': 273, 'MISMATCH': 1}

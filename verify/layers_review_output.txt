@@ -1,0 +1,293 @@
+== setup
+  game 114086: Dreamland Gran Canaria v Bitci Baskonia, tracking frames read 1388, events: shots 139 passes 510 drives 84 picks 145
+  game 188630: BC Barcelona v Dreamland Gran Canaria, tracking frames read 1274, events: shots 133 passes 472 drives 62 picks 141
+  game 191313: Leche Rio Breogan v Casademont Zaragoza, tracking frames read 1208, events: shots 141 passes 433 drives 58 picks 148
+  game 114234: Casademont Zaragoza v Leche Rio Breogan, tracking frames read 1274, events: shots 144 passes 461 drives 70 picks 142
+
+== 1a. orientation rule (tracking normalised by possession leftHoop) vs shot locations, all located shots of the three teams
+  Dreamland: 127 shots with shooter tracked (0 without): rule median 0.00 ft, max 2.29, over 3 ft 0; alternatives over 3 ft: no rotation 68, always rotate 59, mirror 118
+  Breogan: 140 shots with shooter tracked (0 without): rule median 0.00 ft, max 2.88, over 3 ft 0; alternatives over 3 ft: no rotation 68, always rotate 72, mirror 129
+  Zaragoza: 140 shots with shooter tracked (0 without): rule median 0.00 ft, max 1.33, over 3 ft 0; alternatives over 3 ft: no rotation 69, always rotate 71, mirror 133
+  all located shots in the four games with event x < 0: 540 of 543
+
+== 1b. Dreamland (1328): top shooter 15347 (19 shots; next [(32336, 16), (59156, 15)]), top passer 35402 (55 passes; next [(59295, 51), (59156, 50)])
+  team events by layer (mine): shots 130, drives 78, passes 523, picks 147 | json: shots 130, drives 78, passes 523, picks 147
+  game 114086: Dreamland points from events 75, json chance pts 75, published final 75
+  game 188630: Dreamland points from events 69, json chance pts 69, published final 69
+
+  -- player 15347 Isaiah Wong (top shooter)
+     counts mine/json: shots 19/19, drives 18/18, passes 42/42, picks 22/22, screens 1/1
+     located: shots 17 (json 17), drives with endLoc 18 (json 18), passes with endFrame 42 (json 42), picks located 22 (json 22)
+     possession-log chances: mine 113, json 113
+     per-chance event lists differing: 0; his events in a chance missing from his log: 0
+     season rows: ['Dreamland Gran Canaria']; zones x/n {'restricted_area': {'x': 52, 'n': 71}, 'paint_non_ra': {'x': 36, 'n': 91}, 'mid_range': {'x': 21, 'n': 46}, 'corner_3': {'x': 5, 'n': 15}, 'above_break_3': {'x': 28, 'n': 82}}; all attempts {'x': 148, 'n': 319}; json equal: True
+     shot shot-114086-2-58 P2 clock 142.76: json [-41.73, -0.42] raw [-41.73, -0.42], shooter tracked at release (page frame) [-41.73, -0.42] (0.00 ft away); made True==True three False==False assisted True==True
+     shot shot-188630-2-53 P2 clock 252.2: json [-30.68, 3.79] raw [-30.68, 3.79], shooter tracked at release (page frame) [-30.68, 3.79] (0.00 ft away); made False==False three False==False assisted False==False
+     shot shot-188630-1-30 P1 clock 39.2: json [-37.86, -7.87] raw [-37.86, -7.87], shooter tracked at release (page frame) [-37.86, -7.87] (0.00 ft away); made False==False three False==False assisted False==False
+     shot shot-114086-3-82 P3 clock 271.36: json [-34.62, -1.71] raw [-34.62, -1.71], shooter tracked at release (page frame) [-34.62, -1.71] (0.00 ft away); made False==False three False==False assisted False==False
+     shot shot-114086-3-70 P3 clock 498.87: json [-32.01, -2.92] raw [-32.01, -2.92], shooter tracked at release (page frame) [-32.01, -2.92] (0.00 ft away); made True==True three False==False assisted False==False
+     drive drive-114086-3-4 P3 clock 502.27: json start [-8.2, 1.18] end [-32.01, -2.92]; tracked start [-8.2, 1.18] (0.0 ft), tracked end [-32.01, -2.92] (0.0 ft); endType shotNearBasket -> rim
+     drive drive-114086-4-11 P4 clock 147.96: json start [-17.55, -12.34] end [-33.14, 9.09]; tracked start [-17.55, -12.34] (0.0 ft), tracked end [-33.14, 9.09] (0.0 ft); endType interiorPass -> interiorPass
+     drive drive-114086-3-1 P3 clock 565.24: json start [-28.17, -18.39] end [-27.25, -5.62]; tracked start [-28.17, -18.39] (0.0 ft), tracked end [-27.25, -5.62] (0.0 ft); endType pullup -> pullup
+     drive drive-114086-1-6 P1 clock 426.53: json start [-14.81, 16.15] end [-29.17, 0.33]; tracked start [-14.81, 16.15] (0.0 ft), tracked end [-29.17, 0.33] (0.0 ft); endType pullup -> pullup
+     drive drive-114086-2-7 P2 clock 362.4: json start [-22.93, 20.66] end [-19.23, 18.53]; tracked start [-22.93, 20.66] (0.0 ft), tracked end [-19.23, 18.53] (0.0 ft); endType kickout -> kickout
+     passe pass-188630-2-160 P2 clock 430.12: json passer [-9.25, 2.72], passer tracked at release [-9.25, 2.72] (0.00 ft), receiver json [-29.07, 20.84] mine [-29.07, 20.84]
+     passe pass-188630-1-107 P1 clock 111.0: json passer [26.43, 8.98], passer tracked at release [26.43, 8.98] (0.00 ft), receiver json [31.38, 13.83] mine [31.38, 13.83]
+     passe pass-188630-1-76 P1 clock 261.12: json passer [-9.58, -4.72], passer tracked at release [-9.58, -4.72] (0.00 ft), receiver json [-19.31, -17.38] mine [-19.31, -17.38]
+     passe pass-188630-2-149 P2 clock 487.8: json passer [-7.0, -7.39], passer tracked at release [-7.00, -7.39] (0.00 ft), receiver json [-11.94, 21.42] mine [-11.94, 21.42]
+     passe pass-188630-1-93 P1 clock 179.0: json passer [-22.33, 5.18], passer tracked at release [-22.33, 5.18] (0.00 ft), receiver json [-22.18, -11.57] mine [-22.18, -11.57]
+     pick pick-114086-2-71 P2 clock 144.88: json [-21.31, 9.42], handler/screener tracked midpoint [-20.19, -9.78] (19.23 ft from the pick); handler cover switch==switch
+     pick pick-188630-1-21 P1 clock 130.8: json [-15.06, 3.81], handler/screener tracked midpoint [-11.15, 3.45] (3.93 ft from the pick); handler cover over==over
+     pick pick-114086-1-1 P1 clock 566.58: json [-17.9, -8.61], handler/screener tracked midpoint [-16.70, 10.22] (18.86 ft from the pick); handler cover over==over
+     pick pick-188630-1-22 P1 clock 128.72: json [-15.06, 5.78], handler/screener tracked midpoint [-12.51, 9.00] (4.11 ft from the pick); handler cover over==over
+     pick pick-188630-1-24 P1 clock 102.6: json [-16.51, 1.02], handler/screener tracked midpoint [-13.21, -1.31] (4.04 ft from the pick); handler cover over==over
+
+  -- player 35402 Nico Brussino (top passer)
+     counts mine/json: shots 11/11, drives 10/10, passes 55/55, picks 13/13, screens 6/6
+     located: shots 10 (json 10), drives with endLoc 10 (json 10), passes with endFrame 55 (json 55), picks located 13 (json 13)
+     possession-log chances: mine 100, json 100
+     per-chance event lists differing: 0; his events in a chance missing from his log: 0
+     season rows: ['Dreamland Gran Canaria']; zones x/n {'restricted_area': {'x': 28, 'n': 35}, 'paint_non_ra': {'x': 24, 'n': 46}, 'mid_range': {'x': 2, 'n': 13}, 'corner_3': {'x': 7, 'n': 19}, 'above_break_3': {'x': 44, 'n': 128}}; all attempts {'x': 107, 'n': 252}; json equal: True
+     shot shot-188630-3-91 P3 clock 107.12: json [-14.3, 3.18] raw [-14.3, 3.18], shooter tracked at release (page frame) [-14.30, 3.18] (0.00 ft away); made False==False three True==True assisted False==False
+     shot shot-114086-1-14 P1 clock 392.49: json [-40.45, 1.58] raw [-40.45, 1.58], shooter tracked at release (page frame) [-40.45, 1.58] (0.00 ft away); made True==True three False==False assisted False==False
+     shot shot-188630-2-36 P2 clock 551.92: json [-16.85, -9.47] raw [-16.85, -9.47], shooter tracked at release (page frame) [-16.85, -9.47] (0.00 ft away); made False==False three True==True assisted False==False
+     shot shot-188630-1-4 P1 clock 492.4: json [-23.75, -17.22] raw [-23.75, -17.22], shooter tracked at release (page frame) [-23.75, -17.22] (0.00 ft away); made False==False three True==True assisted False==False
+     shot shot-188630-3-83 P3 clock 235.8: json [-39.68, 5.54] raw [-39.68, 5.54], shooter tracked at release (page frame) [-39.68, 5.54] (0.00 ft away); made False==False three False==False assisted False==False
+     drive drive-114086-1-10 P1 clock 354.79: json start [-19.84, -7.34] end [-30.44, -12.3]; tracked start [-19.84, -7.34] (0.0 ft), tracked end [-30.44, -12.3] (0.0 ft); endType kickout -> kickout
+     drive drive-114086-1-11 P1 clock 323.69: json start [-17.91, 2.71] end [-41.22, 3.71]; tracked start [-17.91, 2.71] (0.0 ft), tracked end [-41.22, 3.71] (0.0 ft); endType interiorPass -> interiorPass
+     drive drive-114086-4-8 P4 clock 247.61: json start [-18.01, 18.88] end [-44.75, 1.69]; tracked start [-18.01, 18.88] (0.0 ft), tracked end [-44.75, 1.69] (0.0 ft); endType kickout -> kickout
+     drive drive-114086-1-7 P1 clock 396.29: json start [-21.75, 20.77] end [-40.45, 1.58]; tracked start [-21.75, 20.77] (0.0 ft), tracked end [-40.45, 1.58] (0.0 ft); endType shotNearBasket -> rim
+     drive drive-114086-2-3 P2 clock 509.34: json start [-17.56, 2.7] end [-30.48, 7.34]; tracked start [-17.56, 2.7] (0.0 ft), tracked end [-30.48, 7.34] (0.0 ft); endType kickout -> kickout
+     passe pass-188630-3-330 P3 clock 111.92: json passer [-13.92, 8.61], passer tracked at release [-13.92, 8.61] (0.00 ft), receiver json [-12.06, 11.8] mine [-12.06, 11.8]
+     passe pass-188630-2-126 P2 clock 593.0: json passer [26.17, 27.96], passer tracked at release [26.17, 27.96] (0.00 ft), receiver json [22.74, 16.02] mine [22.74, 16.02]
+     passe pass-188630-1-19 P1 clock 538.8: json passer [-10.94, -11.46], passer tracked at release [-10.94, -11.46] (0.00 ft), receiver json [-27.37, 20.98] mine [-27.37, 20.98]
+     passe pass-188630-3-310 P3 clock 205.52: json passer [-32.45, 5.83], passer tracked at release [-32.45, 5.83] (0.00 ft), receiver json [-40.22, 22.45] mine [-40.22, 22.45]
+     passe pass-188630-3-249 P3 clock 518.12: json passer [-16.88, 16.85], passer tracked at release [-16.88, 16.85] (0.00 ft), receiver json [-36.05, 13.79] mine [-36.05, 13.79]
+     pick pick-114086-3-92 P3 clock 285.37: json [-23.99, 16.72], handler/screener tracked midpoint [-24.69, 19.41] (2.78 ft from the pick); handler cover switch==switch
+     pick pick-188630-1-2 P1 clock 493.2: json [-26.72, -15.9], handler/screener tracked midpoint [-26.81, -18.29] (2.40 ft from the pick); handler cover over==over
+     pick pick-114086-3-81 P3 clock 544.57: json [-20.65, 13.94], handler/screener tracked midpoint [-19.86, 17.41] (3.56 ft from the pick); handler cover over==over
+     pick pick-114086-4-130 P4 clock 247.41: json [-18.3, 12.2], handler/screener tracked midpoint [-18.69, 15.39] (3.21 ft from the pick); handler cover ice==ice
+     pick pick-114086-1-6 P1 clock 533.79: json [-21.24, 1.37], handler/screener tracked midpoint [-18.95, 0.10] (2.62 ft from the pick); handler cover over==over
+
+  all 878 Dreamland events: json loc/end differ from the raw event location in 0
+
+== 1c. pick `location` vs the tracked ballhandler and screener at the pick frame (page frame, builder's rule: leftHoop True keeps tracking, False rotates)
+  Dreamland possessions with leftHoop True : 80 picks; distance from pick location to the tracked handler/screener midpoint: median 12.6 ft with the page frame, 2.8 ft with y negated; over 6 ft: 66 vs 0
+  Dreamland possessions with leftHoop False: 67 picks; distance from pick location to the tracked handler/screener midpoint: median 3.2 ft with the page frame, 13.8 ft with y negated; over 6 ft: 2 vs 54
+     Dreamland: picks in the json whose y has the wrong sign (rule distance over 6 ft, negated-y distance under 6 ft): 66 of 147
+  Breogan possessions with leftHoop True : 79 picks; distance from pick location to the tracked handler/screener midpoint: median 11.7 ft with the page frame, 3.0 ft with y negated; over 6 ft: 68 vs 0
+  Breogan possessions with leftHoop False: 77 picks; distance from pick location to the tracked handler/screener midpoint: median 3.3 ft with the page frame, 12.8 ft with y negated; over 6 ft: 0 vs 57
+     Breogan: picks in the json whose y has the wrong sign (rule distance over 6 ft, negated-y distance under 6 ft): 68 of 156
+  Zaragoza possessions with leftHoop True : 72 picks; distance from pick location to the tracked handler/screener midpoint: median 14.8 ft with the page frame, 3.0 ft with y negated; over 6 ft: 65 vs 0
+  Zaragoza possessions with leftHoop False: 62 picks; distance from pick location to the tracked handler/screener midpoint: median 3.1 ft with the page frame, 14.4 ft with y negated; over 6 ft: 2 vs 50
+     Zaragoza: picks in the json whose y has the wrong sign (rule distance over 6 ft, negated-y distance under 6 ft): 65 of 134
+  other event tables (stretch layers, not built), median distance from `location` to the tracked player(s), page frame / y negated, by possession leftHoop:
+     handoffs         leftHoop True  n 90: 19.9 / 0.1; leftHoop False n 71: 0.0 / 20.1
+     off_ball_screens leftHoop True  n 227: 21.7 / 4.4; leftHoop False n 191: 4.5 / 19.5
+     isolations       leftHoop True  n 30: 0.0 / 26.0; leftHoop False n 50: 0.0 / 25.8
+     posts            leftHoop True  n 21: 0.0 / 23.7; leftHoop False n 24: 0.0 / 23.9
+     closeouts        leftHoop True  n 132: 0.0 / 38.1; leftHoop False n 105: 0.0 / 38.2
+     turnovers        leftHoop True  n 52: 0.0 / 18.2; leftHoop False n 54: 0.0 / 18.6
+     rebounds         leftHoop True  n 124: 0.0 / 6.6; leftHoop False n 122: 0.0 / 6.0
+
+== 2. pass receivers placed from tracking at the endFrame
+  Dreamland: placed by me 490, equal to json 490 of 490; receivers on the passer's own side of tracking 490 of 490
+     unplaced by reason, mine {'frame_not_in_tracking': 8, 'no_end_frame': 9, 'no_receiver_id': 16}; json {'frame_not_in_tracking': 8, 'no_end_frame': 9, 'no_receiver_id': 16}
+       frame_not_in_tracking: 8 passes; (complete, turnover, has receiverId, has endFrame, has toReceiverId) -> {(True, False, True, True, False): 8}
+          end frames are records with empty player lists; gameClockStopped values Counter({False: 6, True: 2})
+       no_end_frame: 9 passes; (complete, turnover, has receiverId, has endFrame, has toReceiverId) -> {(False, False, False, False, False): 9}
+       no_receiver_id: 16 passes; (complete, turnover, has receiverId, has endFrame, has toReceiverId) -> {(False, True, False, True, True): 16}
+  Breogan: placed by me 367, equal to json 367 of 367; receivers on the passer's own side of tracking 367 of 367
+     unplaced by reason, mine {'frame_not_in_tracking': 18, 'no_end_frame': 7, 'no_receiver_id': 14}; json {'frame_not_in_tracking': 18, 'no_end_frame': 7, 'no_receiver_id': 14}
+       frame_not_in_tracking: 18 passes; (complete, turnover, has receiverId, has endFrame, has toReceiverId) -> {(True, False, True, True, False): 18}
+          end frames are records with empty player lists; gameClockStopped values Counter({False: 10, True: 8})
+       no_end_frame: 7 passes; (complete, turnover, has receiverId, has endFrame, has toReceiverId) -> {(False, False, False, False, False): 7}
+       no_receiver_id: 14 passes; (complete, turnover, has receiverId, has endFrame, has toReceiverId) -> {(False, True, False, True, True): 14}
+  Zaragoza: placed by me 464, equal to json 464 of 464; receivers on the passer's own side of tracking 464 of 464
+     unplaced by reason, mine {'frame_not_in_tracking': 8, 'no_end_frame': 7, 'no_receiver_id': 9}; json {'frame_not_in_tracking': 8, 'no_end_frame': 7, 'no_receiver_id': 9}
+       frame_not_in_tracking: 8 passes; (complete, turnover, has receiverId, has endFrame, has toReceiverId) -> {(True, False, True, True, False): 8}
+          end frames are records with empty player lists; gameClockStopped values Counter({False: 6, True: 2})
+       no_end_frame: 7 passes; (complete, turnover, has receiverId, has endFrame, has toReceiverId) -> {(False, False, False, False, False): 7}
+       no_receiver_id: 9 passes; (complete, turnover, has receiverId, has endFrame, has toReceiverId) -> {(False, True, False, True, True): 9}
+  the 34 frame_not_in_tracking passes (all teams): inbounds 10; game clock running at the end frame 22; distance in frames from the end frame to the nearest frame with players: min 2, median 26, max 70 (searched +-75 frames; none found 0)
+  Dreamland: tracked receiver vs event receiverLoc: at endFrame median 1.87 ft (n 490), at the release frame (startFrame) median 0.00 ft (n 490)
+
+== 2b. passes whose own team is not the possession's offence team (the possession leftHoop is for the other team)
+  Dre pass-114086-1-123      passer loc [-27.37, 21.91]  json recv None  recv with the passing team's own direction None  event receiverLoc None  json wrong: False
+  Dre pass-114086-3-343      passer loc [45.0, -0.99]  json recv None  recv with the passing team's own direction None  event receiverLoc [42.19, -20.21]  json wrong: False
+  Dre pass-188630-1-0        passer loc [4.99, 7.98]  json recv [4.99, -16.31]  recv with the passing team's own direction [-4.99, 16.31]  event receiverLoc [-7.25, 13.97]  json wrong: True
+  Dre pass-188630-1-1        passer loc [-6.06, 13.45]  json recv [15.58, -20.56]  recv with the passing team's own direction [-15.58, 20.56]  event receiverLoc [-21.49, 7.39]  json wrong: True
+  Dre pass-188630-1-2        passer loc [-22.34, 22.39]  json recv None  recv with the passing team's own direction None  event receiverLoc None  json wrong: False
+  Dre pass-188630-1-106      passer loc [46.6, -3.05]  json recv [38.6, -0.94]  recv with the passing team's own direction [-38.6, 0.94]  event receiverLoc [-9.75, -7.53]  json wrong: True
+  Dre pass-188630-4-447      passer loc [31.99, -3.12]  json recv [-31.99, 3.12]  recv with the passing team's own direction [31.99, -3.12]  event receiverLoc [31.99, -3.12]  json wrong: True
+  Bre pass-114234-2-109      passer loc [-30.88, -19.25]  json recv None  recv with the passing team's own direction None  event receiverLoc None  json wrong: False
+  Bre pass-114234-2-167      passer loc [45.28, 0.1]  json recv [-39.47, 4.15]  recv with the passing team's own direction [39.47, -4.15]  event receiverLoc [38.53, -6.63]  json wrong: True
+  Bre pass-191313-3-316      passer loc [23.79, 4.58]  json recv [-22.08, -16.58]  recv with the passing team's own direction [22.08, 16.58]  event receiverLoc [27.91, 15.19]  json wrong: True
+  Zar pass-114234-2-117      passer loc [44.93, 0.6]  json recv [-39.34, 5.59]  recv with the passing team's own direction [39.34, -5.59]  event receiverLoc [37.93, -1.82]  json wrong: True
+  Zar pass-191313-3-281      passer loc [46.57, 9.67]  json recv None  recv with the passing team's own direction None  event receiverLoc None  json wrong: False
+  12 passes (Dreamland 7, Breogan 3, Zaragoza 2); json recv is placed on the wrong end of the court for 7 of the 7 that have a recv
+  every pass with a tracked passer at release (1390): event passerLoc vs tracking rotated with the PASSING team's direction, over 3 ft: 0 (with the possession's leftHoop the count was 12)
+  20 random Dreamland passes with an endFrame and a receiver (mine vs json, page frame, ft):
+    pass-188630-4-371      end  93930 recv 32336: mine [33.09, -5.19] json [33.09, -5.19] event receiverLoc [34.42, -4.6] (mine to event 1.5 ft)
+    pass-114086-4-383      end  99257 recv 59158: mine [10.66, -10.32] json [10.66, -10.32] event receiverLoc [8.29, -10.77] (mine to event 2.4 ft)
+    pass-188630-1-36       end   5697 recv 35402: mine [-13.54, -3.95] json [-13.54, -3.95] event receiverLoc [-16.2, -5.61] (mine to event 3.1 ft)
+    pass-188630-4-372      end  93962 recv 59295: mine [24.44, -19.5] json [24.44, -19.5] event receiverLoc [25.45, -19.39] (mine to event 1.0 ft)
+    pass-114086-2-250      end  60208 recv 59158: mine [40.37, -5.8] json [40.37, -5.8] event receiverLoc [45.52, -5.43] (mine to event 5.2 ft)
+    pass-188630-2-158      end  33637 recv 59156: mine [-15.11, 6.53] json [-15.11, 6.53] event receiverLoc [-14.84, 6.75] (mine to event 0.3 ft)
+    pass-114086-1-122      end  29957 recv 59155: mine [-25.64, 21.86] json [-25.64, 21.86] event receiverLoc [-26.3, 21.98] (mine to event 0.7 ft)
+    pass-114086-2-186      end  46060 recv 59154: mine [-12.54, 3.94] json [-12.54, 3.94] event receiverLoc [-16.02, -0.32] (mine to event 5.5 ft)
+    pass-114086-1-50       end  13570 recv 59156: mine [-20.31, 12.89] json [-20.31, 12.89] event receiverLoc [-20.63, 13.89] (mine to event 1.1 ft)
+    pass-114086-4-394      end 101194 recv 32336: mine [-16.95, 19.55] json [-16.95, 19.55] event receiverLoc [-19.85, 20.63] (mine to event 3.1 ft)
+    pass-114086-4-506      end 124069 recv 59154: mine [-3.43, 1.01] json [-3.43, 1.01] event receiverLoc [-1.56, -0.1] (mine to event 2.2 ft)
+    pass-114086-1-98       end  22622 recv 32336: mine [-14.58, 3.84] json [-14.58, 3.84] event receiverLoc [-14.96, 4.91] (mine to event 1.1 ft)
+    pass-114086-4-461      end 116784 recv 59154: mine [32.16, 8.17] json [32.16, 8.17] event receiverLoc [33.65, 7.43] (mine to event 1.7 ft)
+    pass-114086-3-266      end  68900 recv 15347: mine [-31.53, -21.9] json [-31.53, -21.9] event receiverLoc [-31.8, -22.34] (mine to event 0.5 ft)
+    pass-114086-2-138      end  34153 recv 35402: mine [-11.49, 8.23] json [-11.49, 8.23] event receiverLoc [-12.62, 10.62] (mine to event 2.6 ft)
+    pass-188630-1-63       end   9822 recv 61550: mine [39.06, 6.89] json [39.06, 6.89] event receiverLoc [39.37, 6.77] (mine to event 0.3 ft)
+    pass-188630-4-380      end  97020 recv 15347: mine [-13.51, -7.88] json [-13.51, -7.88] event receiverLoc [-14.53, -5.55] (mine to event 2.5 ft)
+    pass-114086-2-217      end  53878 recv 59156: mine [-37.52, 14.74] json [-37.52, 14.74] event receiverLoc [-37.82, 13.54] (mine to event 1.2 ft)
+    pass-188630-2-183      end  42790 recv 31539: mine [-14.62, 3.92] json [-14.62, 3.92] event receiverLoc [-12.82, 3.99] (mine to event 1.8 ft)
+    pass-114086-4-393      end 100832 recv 59158: mine [41.14, 1.9] json [41.14, 1.9] event receiverLoc [41.47, 4.68] (mine to event 2.8 ft)
+
+== 3. assist linking: builder rule A vs provider-passerId rules
+  A (builder): assistOpp pass, same possession, receiver == shooter, endFrame <= shot start, latest
+  B: assistOpp pass, same possession, passerId == shot.passerId, endFrame <= shot start, latest
+  C: any pass, same possession, passerId == shot.passerId AND receiver == shooter, endFrame <= shot start, latest
+  Dreamland shot-114086-2-58: shooter 15347 passer(shot) 19426 made True assisted True assistOpp False start 55913: A None | B None | C pass-114086-2-235
+       C = pass-114086-2-235: 19426 -> 15347, gap to the shot 78 frames (3.1 s), pass assistOpp False ledToShot True complete True; passer's touch outcomes [['AST', 'PASS']]
+  Dreamland shot-114086-3-73: shooter 15347 passer(shot) 19426 made True assisted True assistOpp False start 76370: A None | B None | C pass-114086-3-293
+       C = pass-114086-3-293: 19426 -> 15347, gap to the shot 65 frames (2.6 s), pass assistOpp False ledToShot True complete True; passer's touch outcomes [['AST', 'PASS']]
+  Breogan shot-114234-4-125: shooter 28410 passer(shot) 58474 made True assisted True assistOpp False start 131067: A None | B None | C pass-114234-4-412
+       C = pass-114234-4-412: 58474 -> 28410, gap to the shot 87 frames (3.5 s), pass assistOpp False ledToShot True complete True; passer's touch outcomes [['AST', 'PASS']]
+  Zaragoza shot-114234-2-38: shooter 23482 passer(shot) 59206 made True assisted True assistOpp True start 32225: A pass-114234-2-123 | B None | C pass-114234-2-122
+       A = pass-114234-2-123: 23482 -> 23482, gap to the shot 5 frames (0.2 s), pass assistOpp True ledToShot True complete True; passer's touch outcomes [['AST', 'AST2', 'PASS']]
+       C = pass-114234-2-122: 59206 -> 23482, gap to the shot 20 frames (0.8 s), pass assistOpp False ledToShot False complete True; passer's touch outcomes [['PASS']]
+  Zaragoza shot-114234-2-52: shooter 35222 passer(shot) 59205 made True assisted True assistOpp False start 47242: A None | B None | C pass-114234-2-166
+       C = pass-114234-2-166: 59205 -> 35222, gap to the shot 62 frames (2.5 s), pass assistOpp False ledToShot True complete True; passer's touch outcomes [['AST', 'PASS']]
+  Zaragoza shot-114234-2-53: shooter 59205 passer(shot) 59204 made True assisted True assistOpp False start 48082: A None | B pass-114234-2-161 | C None
+       B = pass-114234-2-161: 59204 -> 31739, gap to the shot 2387 frames (95.5 s), pass assistOpp True ledToShot True complete True; passer's touch outcomes [['AST0', 'PASS']]
+  Zaragoza shot-114234-3-84: shooter 35852 passer(shot) 31739 made True assisted True assistOpp False start 79230: A None | B pass-114234-3-252 | C None
+       B = pass-114234-3-252: 31739 -> 59205, gap to the shot 623 frames (24.9 s), pass assistOpp True ledToShot True complete True; passer's touch outcomes [['AST0', 'PASS']]
+  Zaragoza shot-114234-3-93: shooter 59205 passer(shot) 59207 made True assisted True assistOpp False start 87412: A None | B None | C pass-114234-3-282
+       C = pass-114234-3-282: 59207 -> 59205, gap to the shot 77 frames (3.1 s), pass assistOpp False ledToShot True complete True; passer's touch outcomes [['AST', 'PASS']]
+  Zaragoza shot-114234-3-101: shooter 15780 passer(shot) 35852 made True assisted True assistOpp False start 97314: A None | B None | C pass-114234-3-322
+       C = pass-114234-3-322: 35852 -> 15780, gap to the shot 94 frames (3.8 s), pass assistOpp False ledToShot True complete True; passer's touch outcomes [['AST', 'PASS']]
+  Zaragoza shot-114234-4-140: shooter 35222 passer(shot) 31739 made True assisted True assistOpp False start 148220: A None | B None | C pass-114234-4-454
+       C = pass-114234-4-454: 31739 -> 35222, gap to the shot 65 frames (2.6 s), pass assistOpp False ledToShot True complete True; passer's touch outcomes [['AST', 'PASS']]
+  Dreamland: shots with assistOpp or assisted: 70 (assistOpp 66, assisted without assistOpp 4), differ between A and B/C: 2; json linked shots 66
+  Breogan: shots with assistOpp or assisted: 77 (assistOpp 74, assisted without assistOpp 3), differ between A and B/C: 1; json linked shots 74
+  Zaragoza: shots with assistOpp or assisted: 89 (assistOpp 80, assisted without assistOpp 9), differ between A and B/C: 7; json linked shots 80
+  Self-check of the builder's links vs provider: json assist (made & linked) vs provider `assisted` flag of the same made shots
+  Dreamland: json assists 24; of them provider-assisted 18; provider assisted made shots 22; json assists the provider does not call assisted 6; provider-assisted made shots without a json link 4
+  Breogan: json assists 32; of them provider-assisted 31; provider assisted made shots 34; json assists the provider does not call assisted 1; provider-assisted made shots without a json link 3
+  Zaragoza: json assists 39; of them provider-assisted 34; provider assisted made shots 43; json assists the provider does not call assisted 5; provider-assisted made shots without a json link 9
+  json links where the pass's passer is not the shot's passerId: 1: [(1331, 'pass-114234-2-123', 'shot-114234-2-38', 23482, 59206, True)]
+  shot names the shooter as his own passer: shot-191313-2-61 (shooter 59204, passer 59204): the provider's own shot row is self-referential here
+  rule C (shot passerId + receiver == shooter) finds a pass for 227 of the 236 assistOpp-or-assisted shots; provider-assisted made shots 99, of which rule C links 90
+  Rule E: latest pass with receiver == shooter and passer != shooter, ending <= shot start and at most 125 frames (5 s) before it; if the shot names a passer other than the shooter, only that passer's passes count
+     shot-114234-2-38: builder links pass-114234-2-123, rule E pass-114234-2-122
+     shot-191313-2-61: builder links pass-191313-2-201, rule E pass-191313-2-200
+  rule E vs builder over the 236 shots: {'shots': 236, "same as the builder's link": 227, 'E links': 227, 'E links on provider-assisted made shots': 90, 'provider-assisted made shots': 99, 'builder links to a self-pass': 2, 'differs': 9, 'differs: builder none, E a pass': 7, 'differs: builder a pass, E a pass': 2}
+  Timing of the three divergent cases is analysed in the review (touches table: touch-114234-2-173 carries AST on the shooter's own touch).
+
+== 4. passes with passer == receiver
+  count: 27 (Dreamland 9, Breogan 6, Zaragoza 12); json selfPass flags 27
+  raw ids equal in all 27 (alias merge is not the cause: ids differing before aliasing 0); other passes where canonical ids are equal but raw differ: 0
+  attribute profile: {(False, True, False, False, False): 16, (True, True, False, False, False): 6, (None, True, False, False, False): 3, (False, True, False, True, True): 2}
+   (inbounds, complete, turnover, assistOpp, ledToShot) -> count
+  distance field: Counter({0.0: 24, None: 3}); passerLoc == receiverLoc in 24; no location 3
+  pass duration frames: min 0 median 22 max 128 (all other passes: median 8)
+  neighbouring events (of 27): {'touch of same player ends at the release': 23, 'touch of same player starts at the reception': 26, 'same player shoots within 4 s': 2, 'handoff in the same possession within 60 frames': 2, 'handoff where this player is setter or receiver': 2}
+  ball displacement start->end (ft): n 21, median 2.6, max 54.9; passer displacement: median 2.2, max 57.7
+  page arrow length (json loc -> recv) for self passes: n 21, median 2.5 ft, max 64.3, under 1 ft 7
+  detail (team, id, inbounds, complete, assistOpp, frames, ball ft, passer ft, json arrow ft):
+     Dre pass-114086-2-138      inb False cmp True  aOpp False frames  13 ball 1.3 passer 2.6 arrow 2.6
+     Dre pass-114086-2-250      inb True  cmp True  aOpp False frames  30 ball 6.3 passer 5.2 arrow 5.2
+     Dre pass-114086-4-506      inb False cmp True  aOpp False frames  25 ball 2.2 passer 2.2 arrow 2.2
+     Dre pass-188630-2-145      inb False cmp True  aOpp False frames  13 ball 11.1 passer 2.5 arrow 2.5
+     Dre pass-188630-2-155      inb True  cmp True  aOpp False frames  10 ball 0.3 passer 0.4 arrow 0.4
+     Dre pass-188630-2-189      inb None  cmp True  aOpp False frames  17 ball None passer None arrow None
+     Dre pass-188630-3-317      inb False cmp True  aOpp False frames  17 ball 5.7 passer 7.0 arrow 7.0
+     Dre pass-188630-4-362      inb True  cmp True  aOpp False frames  45 ball None passer None arrow None
+     Dre pass-188630-4-447      inb False cmp True  aOpp False frames   0 ball 0.0 passer 0.0 arrow 64.3
+     Bre pass-114234-1-32       inb True  cmp True  aOpp False frames  12 ball None passer None arrow None
+     Bre pass-114234-2-114      inb False cmp True  aOpp False frames  18 ball 5.7 passer 4.4 arrow 4.4
+     Bre pass-114234-4-419      inb False cmp True  aOpp False frames  32 ball 11.5 passer 11.2 arrow 11.2
+     Bre pass-191313-1-89       inb None  cmp True  aOpp False frames  33 ball None passer None arrow None
+     Bre pass-191313-1-102      inb None  cmp True  aOpp False frames  22 ball None passer None arrow None
+     Bre pass-191313-3-282      inb False cmp True  aOpp False frames   0 ball 0.0 passer 0.0 arrow 0.0
+     Zar pass-114234-2-123      inb False cmp True  aOpp True  frames   8 ball 1.3 passer 2.0 arrow 2.0
+     Zar pass-114234-2-138      inb False cmp True  aOpp False frames   0 ball 0.0 passer 0.0 arrow 0.0
+     Zar pass-114234-2-204      inb False cmp True  aOpp False frames  27 ball None passer None arrow None
+     Zar pass-114234-3-230      inb False cmp True  aOpp False frames  30 ball 0.4 passer 0.2 arrow 0.2
+     Zar pass-114234-4-372      inb False cmp True  aOpp False frames  23 ball 3.2 passer 0.7 arrow 0.7
+     Zar pass-191313-2-122      inb True  cmp True  aOpp False frames  55 ball 30.1 passer 12.7 arrow 12.7
+     Zar pass-191313-2-197      inb False cmp True  aOpp False frames  50 ball 12.3 passer 8.0 arrow 8.0
+     Zar pass-191313-2-201      inb False cmp True  aOpp True  frames  10 ball 0.8 passer 0.6 arrow 0.6
+     Zar pass-191313-2-216      inb False cmp True  aOpp False frames   5 ball 2.6 passer 0.7 arrow 0.7
+     Zar pass-191313-3-292      inb False cmp True  aOpp False frames  27 ball 1.9 passer 1.8 arrow 1.7
+     Zar pass-191313-3-299      inb True  cmp True  aOpp False frames  48 ball 8.9 passer 7.3 arrow 7.3
+     Zar pass-191313-3-306      inb False cmp True  aOpp False frames 128 ball 54.9 passer 57.7 arrow 57.7
+  share of all json passes: 27 of 1417; of the 27, passes that are on the page's assist links: 2
+
+== 5. replay clips
+  game 114086: clips 151, raw possessions 151, lineups 43, periods [1, 2, 3, 4]
+  game 188630: clips 143, raw possessions 143, lineups 30, periods [1, 2, 3, 4]
+  game 191313: clips 153, raw possessions 153, lineups 35, periods [1, 2, 3, 4]
+  game 114234: clips 166, raw possessions 166, lineups 26, periods [1, 2, 3, 4]
+  all 613 clips: f0 = possession startFrame and f1 = max(end frame, last event frame) + 38 per my recomputation: 613 agree, 0 differ []; packed frames inside the span: min 13, clips with >= 8: 613 of 613
+  events of the 12 possession tables in the four games: 3091; lying outside their own clip's [f0, f1]: 2
+     ('off_ball_screens', 'off_ball_screen-188630-3-87', 81615, 89877, 90838)
+     ('off_ball_screens', 'off_ball_screen-114234-4-110', 156945, 159060, 159209)
+   (both are off_ball_screens rows, a table L1 does not use; the provider's frame is ~8,000 frames away from its possession)
+
+  clip possession-188630-2-57 (game 188630, period 2, H offence, start FGDRB, outcome FGM, pts 2, leftHoop True): span 45512..45764, 84 packed frames
+     frame indices in span: first 45513, last 45762, step [(3, 83)]; clock 276.5 -> 266.5; possession clock 276.5 -> 268.0; period of tracking at the frames: [2]
+     five a side (5 home + 5 away in the lineup, all 10 coordinates present): 84 of 84 frames; missing coordinates 0; decoded positions vs raw tracking over 840 player-frames: max abs difference 0.050 ft (packing rounds to 0.1 ft)
+     possession offPlayerIds [15680, 18522, 59160, 59161, 59163] all appear on the offence side in the clip's frames: True (side players seen 5)
+     shot shot-188630-2-52: frame 45717 nearest packed frame 45717; shooter rotated with leftHoop [-40.1, -1.5] vs shot location [-40.1, -1.5] (0.0 ft)
+
+  clip possession-191313-2-57 (game 191313, period 2, H offence, start FTM, outcome FGX3, pts 0, leftHoop True): span 46475..47083, 202 packed frames
+     frame indices in span: first 46479, last 47082, step [(3, 201)]; clock 276.8 -> 252.7; possession clock 277.0 -> 254.2; period of tracking at the frames: [2]
+     five a side (5 home + 5 away in the lineup, all 10 coordinates present): 202 of 202 frames; missing coordinates 0; decoded positions vs raw tracking over 2020 player-frames: max abs difference 0.050 ft (packing rounds to 0.1 ft)
+     possession offPlayerIds [59104, 59105, 59107, 59108, 59110] all appear on the offence side in the clip's frames: True (side players seen 5)
+     shot shot-191313-2-53: frame 47002 nearest packed frame 47001; shooter rotated with leftHoop [-29.9, 20.2] vs shot location [-29.9, 20.2] (0.0 ft)
+
+  clip possession-114086-3-76 (game 114086, period 3, H offence, start FGM, outcome FGM, pts 2, leftHoop False): span 68364..69014, 217 packed frames
+     frame indices in span: first 68364, last 69012, step [(3, 216)]; clock 587.3 -> 561.4; possession clock 587.3 -> 562.8; period of tracking at the frames: [3]
+     five a side (5 home + 5 away in the lineup, all 10 coordinates present): 217 of 217 frames; missing coordinates 0; decoded positions vs raw tracking over 2170 player-frames: max abs difference 0.050 ft (packing rounds to 0.1 ft)
+     possession offPlayerIds [15347, 19426, 35402, 59156, 59158] all appear on the offence side in the clip's frames: True (side players seen 5)
+     shot shot-114086-3-66: frame 68947 nearest packed frame 68946; shooter rotated with leftHoop [-27.3, -5.8] vs shot location [-27.2, -5.6] (0.2 ft)
+
+  every packed frame in the four games: 106793; not five a side or with a missing coordinate: 0
+
+  G7 independent, game 188630:
+  possessions 143; points from made shots + made free throws equal ptsScored in 143; disagreeing []; events without a possession []
+  score from events 91-69; published 91-69
+
+== tally: 1511 MATCH, 4 MISMATCH (the mismatches are the findings printed above: pick y sign x3 teams, 2b pass receivers x1)
+
+== 6. tests (run by the reviewer at HEAD 96f1155, repo .venv, python -I)
+  tests/test_layers.py: 61 passed in 26.29 s
+  whole suite (tests/): 145 passed in 205.87 s (0:03:25)
+  Gates broken in a scratch copy (~/.cache/basketball-layers-review/mut, scripts/ and tests/ copied, data by BASKETBALL_TRACE_DATA_DIR); baseline of the copy: 18 passed for -k "g7 or on_court or receiver or tracked"
+    M1  replay_pack.check_g7: `if orphans or disagree: raise` changed to `if False and (...)`
+        -> FAILED tests/test_layers.py::test_g7_fires_when_points_disagree  (1 failed, 1 passed)            RED
+    M2  layers.off_court: `return []` as its first line
+        -> FAILED tests/test_layers.py::test_on_court_gate_fires_off_the_court  (1 failed)                  RED
+    M3  layers.place_receiver: the normalise() rotation removed
+        -> FAILED tests/test_layers.py::test_receiver_is_placed_in_the_attack_frame  (1 failed)             RED (synthetic)
+        -> real data, -k "tracked_receivers or unplaced": 6 errors (the run fixture stops: "receiver gate failed", median over 3 ft) RED (real data)
+    Scratch files restored afterwards and diffed equal to the repo's scripts/layers.py and scripts/replay_pack.py.
+  The defects found above that the suite does NOT catch (all 61 layers tests and the receiver/on-court tests pass on the unmodified code):
+    - pick locations with y of the wrong sign in possessions with leftHoop True (65 to 68 of each team's picks)
+    - 7 receivers placed on the wrong end of the court (passes by the team that does not own the possession)
+    - assists linked to a self-pass (2 shots) and 7 provider-assisted shots left unlinked
+  Run on the unmodified scratch copy: `-k "receiver or tracked"` 12 passed.
+
+== 7. scripts/scouting.py outputs byte-identical to before L1
+  git diff 8a1ac1f HEAD -- scripts/scouting.py src : empty (rc 0). Changed by L1 (git diff --stat 8a1ac1f HEAD): docs/handoff_layers_l1.md, explorer/README.md, reports/layers_output.txt, scripts/layers.py, scripts/replay_pack.py, scripts/scouting_export.py, tests/test_layers.py.
+  Regenerated with `scripts/scouting.py --out-dir <scratch>` from (a) a git worktree of 8a1ac1f (the commit before L1) and (b) HEAD, same data:
+    cmp pre-L1 regen vs HEAD regen, and HEAD regen vs outputs/scouting_<team>.json: identical for 1322, 1328, 1331
+    sha256 (pre-L1 regen): 1322 1307ac86..., 1328 c0d94021..., 1331 6b39cdf6...
+  scripts/scouting_export.py: the diff adds export_layers() and one call in export(); the scouting/names/zones exports are unchanged. explorer/public/data/layers_<team>.json equal outputs/layers_<team>.json (cmp); explorer/public/data is 10.1 MiB (du 11 MB), under the 60 MB stop.

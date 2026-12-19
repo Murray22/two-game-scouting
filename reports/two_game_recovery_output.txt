@@ -1,0 +1,101 @@
+TWO_GAME_RECOVERY output (spec TWO_GAME_RECOVERY_SCOPE.md @ 624d54c)
+seed 20261118, bootstrap resamples 2000
+
+== DATA ==
+tracked games: 10  ids: [114086, 114099, 114169, 114234, 114243, 178442, 179612, 184439, 188630, 191313]
+tracked tables: shots 1459, drives 660, picks 1520, possessions 1564
+rostered canonical players in any tracked game: 208; players with an event: 205; event players not rostered: 0
+season shots: rows 326, canonical players 308, players with a 'total' row 5, players merged from several alias rows (no total) 8
+season drives: rows 301, canonical players 284, players with a 'total' row 5, players merged from several alias rows (no total) 7
+season picks: rows 319, canonical players 301, players with a 'total' row 5, players merged from several alias rows (no total) 8
+T6: handlers with tracked picks but no possession credit: 0
+
+== T6 INCONSISTENCY RULE ==
+players with tracked possessions: 205; with a picks season row: 205; no picks season row: 0
+inconsistent (season picks < tracked picks or season possessions_played < tracked possessions): 3 of 205 = 0.0146
+(same, counting players with no season row as inconsistent: 0.0146)
+threshold 0.20 -> T6 kept in the primary
+  of which season picks < tracked picks: 3; season possessions_played < tracked possessions: 0
+
+== SAMPLE CHAIN (primary definition: consistent, tracked n >= 1, other-games n >= 20) ==
+T1: pairs with a tracked trial 191; no season row 0; inconsistent 1; other-games n < 20 10; kept 180
+T2: pairs with a tracked trial 138; no season row 0; inconsistent 0; other-games n < 20 26; kept 112
+T3: pairs with a tracked trial 138; no season row 0; inconsistent 0; other-games n < 20 26; kept 112
+T4: pairs with a tracked trial 138; no season row 0; inconsistent 0; other-games n < 20 26; kept 112
+T5: pairs with a tracked trial 138; no season row 0; inconsistent 0; other-games n < 20 26; kept 112
+T6: pairs with a tracked trial 205; no season row 0; inconsistent 3; other-games n < 20 4; kept 198
+primary sample (metrics ['T1', 'T2', 'T3', 'T4', 'T5', 'T6']): kept pairs in total 826; metrics with >= 20 kept pairs 6
+(all six metrics: kept pairs in total 826; metrics with >= 20 kept 6)
+stop rule (< 100 kept in total, or < 2 metrics with 20+ kept): not fired
+
+== LEAGUE AVERAGE L_T AND PRIOR STRENGTH m_T (players in no tracked game, season totals) ==
+T1: L = 0.4140; players in pool 101, in the m fit (season n >= 20) 67; V_between = 0.046767; raw m = 4.187; m_T used = 4.187
+T2: L = 0.5232; players in pool 87, in the m fit (season n >= 20) 44; V_between = 0.006213; raw m = 39.150; m_T used = 39.150
+T3: L = 0.2925; players in pool 87, in the m fit (season n >= 20) 44; V_between = 0.005976; raw m = 33.626; m_T used = 33.626
+T4: L = 0.3879; players in pool 87, in the m fit (season n >= 20) 44; V_between = 0.007331; raw m = 31.385; m_T used = 31.385
+T5: L = 0.4576; players in pool 87, in the m fit (season n >= 20) 44; V_between = 0.053440; raw m = 3.645; m_T used = 3.645
+T6: L = 0.0964; players in pool 94, in the m fit (season n >= 20) 83; V_between = 0.010371; raw m = 7.396; m_T used = 7.396
+
+== PRIMARY ==
+metrics in D: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'] (equal weight); players in the bootstrap: 200; resamples with an empty metric: 0
+T1: kept 180; MSE R 0.04525, L 0.05048, S 0.02342; S - min(R, L) = -0.02183
+T2: kept 112; MSE R 0.12061, L 0.01009, S 0.00984; S - min(R, L) = -0.00025
+T3: kept 112; MSE R 0.07862, L 0.00806, S 0.00782; S - min(R, L) = -0.00024
+T4: kept 112; MSE R 0.09883, L 0.01008, S 0.00952; S - min(R, L) = -0.00056
+T5: kept 112; MSE R 0.07587, L 0.06032, S 0.03843; S - min(R, L) = -0.02189
+T6: kept 198; MSE R 0.02598, L 0.01226, S 0.01596; S - min(R, L) = 0.00370
+D = -0.006847; 95% percentile CI [-0.008743, -0.003905]; bootstrap SE 0.001240; MDE (2.8 x SE) = 0.003472
+verdict: DETECTED (CI excludes 0)
+
+== SECONDARY 1: per-metric MSE with player-bootstrap 95% CIs, and how often S beats R and L ==
+T1: MSE R 0.04525 [0.03285, 0.05912]; L 0.05048 [0.04203, 0.05927]; S 0.02342 [0.01937, 0.02805]; S beats R on 106 of 180 pairs (ties 0), S beats L on 117 of 180 (ties 0)
+T2: MSE R 0.12061 [0.09728, 0.14644]; L 0.01009 [0.00747, 0.01309]; S 0.00984 [0.00726, 0.01277]; S beats R on 99 of 112 pairs (ties 0), S beats L on 60 of 112 (ties 0)
+T3: MSE R 0.07862 [0.05542, 0.10499]; L 0.00806 [0.00584, 0.01090]; S 0.00782 [0.00549, 0.01060]; S beats R on 88 of 112 pairs (ties 0), S beats L on 64 of 112 (ties 0)
+T4: MSE R 0.09883 [0.07573, 0.12489]; L 0.01008 [0.00749, 0.01310]; S 0.00952 [0.00661, 0.01297]; S beats R on 93 of 112 pairs (ties 0), S beats L on 56 of 112 (ties 0)
+T5: MSE R 0.07587 [0.05142, 0.10253]; L 0.06032 [0.04740, 0.07374]; S 0.03843 [0.02928, 0.04846]; S beats R on 71 of 112 pairs (ties 0), S beats L on 70 of 112 (ties 0)
+T6: MSE R 0.02598 [0.01783, 0.03598]; L 0.01226 [0.00956, 0.01544]; S 0.01596 [0.01128, 0.02114]; S beats R on 90 of 198 pairs (ties 0), S beats L on 136 of 198 (ties 0)
+
+== SECONDARY 2: crossover (tracked n at which the raw weight n / (n + m_T) passes 0.5 is n = m_T) ==
+T1: m_T = 4.187 tracked actions
+T2: m_T = 39.150 tracked actions
+T3: m_T = 33.626 tracked actions
+T4: m_T = 31.385 tracked actions
+T5: m_T = 3.645 tracked actions
+T6: m_T = 7.396 tracked actions
+
+== SECONDARY 3: sensitivity (target = full season rate; all pairs with season n >= 20, inconsistent kept) ==
+T1: pairs with a tracked trial 191; no season row 0; season n < 20 9; kept 182
+T2: pairs with a tracked trial 138; no season row 0; season n < 20 24; kept 114
+T3: pairs with a tracked trial 138; no season row 0; season n < 20 24; kept 114
+T4: pairs with a tracked trial 138; no season row 0; season n < 20 24; kept 114
+T5: pairs with a tracked trial 138; no season row 0; season n < 20 24; kept 114
+T6: pairs with a tracked trial 205; no season row 0; season n < 20 3; kept 202
+D (sensitivity) = -0.007920; 95% percentile CI [-0.009708, -0.005215]; MDE 0.003198; players 202
+gap D(sensitivity) - D(primary) = -0.001072
+  T1: MSE R 0.04207, L 0.05156, S 0.02209
+  T2: MSE R 0.11440, L 0.00967, S 0.00877
+  T3: MSE R 0.07841, L 0.00829, S 0.00739
+  T4: MSE R 0.09047, L 0.01042, S 0.00904
+  T5: MSE R 0.07100, L 0.05985, S 0.03539
+  T6: MSE R 0.02219, L 0.01317, S 0.01327
+
+== SECONDARY 4: leave one game out (tracked counts from the other 9 games; target = season minus those 9 games' tracked counts; L and m_T held at the all-data values) ==
+left out 114086: kept pairs 761; D = -0.006611
+left out 114099: kept pairs 730; D = -0.006955
+left out 114169: kept pairs 741; D = -0.007233
+left out 114234: kept pairs 808; D = -0.006870
+left out 114243: kept pairs 741; D = -0.007207
+left out 178442: kept pairs 731; D = -0.006120
+left out 179612: kept pairs 717; D = -0.006321
+left out 184439: kept pairs 728; D = -0.007200
+left out 188630: kept pairs 770; D = -0.007707
+left out 191313: kept pairs 817; D = -0.007320
+leave-one-game-out D: min -0.007707, max -0.006120 (all-data D -0.006847)
+
+== TEAM CHOICE (cells = rostered player x primary metric with tracked n >= max(m_T, 1)) ==
+Breogan (1322): tracked games [114234, 191313]; rostered players 14; cells with tracked n >= m_T: 25
+Zaragoza (1331): tracked games [114234, 191313]; rostered players 14; cells with tracked n >= m_T: 30
+Dreamland (1328): tracked games [114086, 188630]; rostered players 16; cells with tracked n >= m_T: 34
+winner: Dreamland
+
+wrote outputs/two_game_recovery_m.json, figures/fig_recovery.png, reports/two_game_recovery.md

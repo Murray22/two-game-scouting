@@ -1,0 +1,18 @@
+n 691 372 316 other 3
+C&S: median onset(0.5s) 9.79 release 5.73 R 3.67  share R>=2: 0.774
+dribble: median onset(0.5s) 5.15 release 4.06 R 0.93  share R>=2: 0.215
+corr onset(0.5s) vs release, all: 0.829 | within C&S: 0.846 | within dribble: 0.777
+(1) catch-and-shoot: releaseTime<0.5s (0.5 s lead precedes the touch): 0.038 (n=14 of 371); <0.8s: 0.369; median releaseTime 0.80
+(1) dribble-created: releaseTime<0.5s (0.5 s lead precedes the touch): 0.000 (n=0 of 306); <0.8s: 0.000; median releaseTime 4.00
+(2) corr(d at lead L, release distance), all jumpers; L seconds: {0.08: 0.993, 0.2: 0.961, 0.4: 0.871, 0.5: 0.829, 0.8: 0.673, 1.0: 0.604, 1.5: 0.483, 2.0: 0.389}
+(3) median closing (ft) and share>=2ft over a 0.5 s window ending L s before release; C&S: {0.0: (3.67, 0.774), 0.25: (3.61, 0.739), 0.5: (2.54, 0.583), 1.0: (-0.0, 0.186), 1.5: (-1.45, 0.054)}
+    dribble-created: {0.0: (0.93, 0.216), 0.25: (0.27, 0.137), 0.5: (-0.22, 0.086), 1.0: (0.08, 0.141), 1.5: (0.47, 0.214)}
+(4) game-block bootstrap 95% (10 games, 1000 resamples): C&S R>=2 [0.739 0.809] | dribble R>=2 [0.189 0.242] | C&S contested|open-onset [0.611 0.728] | dribble [0.591 0.703]
+(5) own re-derivation (nearest opponent from tracking) n= 690 ; all four endpoint positions detected (shooter+nearest defender at 0.5 s lead and at release): 0.943
+    catch-and-shoot: median R all 3.67 | clean subset 3.72 (n=355) | not clean 1.68 (n=17); share R>=2 all 0.774 clean 0.794; median root-sum-square predError of the 4 positions 1.76 ft; share |R|<predError-rss 0.183
+    dribble-created: median R all 0.93 | clean subset 1.00 (n=293) | not clean 0.22 (n=22); share R>=2 all 0.216 clean 0.229; median root-sum-square predError of the 4 positions 1.85 ft; share |R|<predError-rss 0.686
+(6) shot-114099-4-126 family catch-and-shoot d at lead 0.5 s (index 38): 11.24 | d at index 37/39: 11.85 10.63 | release 3.99 | max over window 13.28 release frame 120555
+(6) shot-114243-2-41 family dribble-created d at lead 0.5 s (index 38): 4.45 | d at index 37/39: 4.13 4.78 | release 3.59 | max over window 4.78 release frame 34280
+(7) jumpers with contestLevel=='blocked' (counted as contested at release; result-defined, probe 13): 7 of 691 ; in 'open at onset, contested at release' cell: 3
+    jumpers with onset/release distance missing: 1 0
+(8) jumpers per shooter across the 10 games: max 16 ; shooters with >=20: 0 ; >=10: 14 ; shooters 164

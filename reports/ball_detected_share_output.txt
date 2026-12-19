@@ -1,0 +1,11 @@
+114086: frames with a ball 3695, flagged detected 0
+114099: frames with a ball 3028, flagged detected 0
+114169: frames with a ball 4235, flagged detected 0
+114234: frames with a ball 2880, flagged detected 0
+114243: frames with a ball 3076, flagged detected 0
+178442: frames with a ball 3587, flagged detected 0
+179612: frames with a ball 3338, flagged detected 0
+184439: frames with a ball 3098, flagged detected 0
+188630: frames with a ball 2923, flagged detected 0
+191313: frames with a ball 3315, flagged detected 0
+ALL (every 25th frame): 33175 frames with a ball, 0 flagged detected (0.0000)

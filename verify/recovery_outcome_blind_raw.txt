@@ -1,0 +1,59 @@
+=== SAMPLE CHAIN (n; per family (n, made))
+1 build_jumper_dataset: total=691 {'catch-and-shoot': (372, None), 'dribble-created': (316, None), 'other': (3, None)}
+2 family in {C&S, dribble}: total=688 {'catch-and-shoot': (372, None), 'dribble-created': (316, None)}
+3 d_rel & d_m05 non-null: total=687 {'catch-and-shoot': (372, None), 'dribble-created': (315, None)}
+4 merge shots, outcome/distance/three non-null: total=687 {'catch-and-shoot': (372, 128), 'dribble-created': (315, 110)}
+total made=238 of 687
+games: [np.int64(114086), np.int64(114099), np.int64(114169), np.int64(114234), np.int64(114243), np.int64(178442), np.int64(179612), np.int64(184439), np.int64(188630), np.int64(191313)] shots per game: {114086: 59, 114099: 74, 114169: 67, 114234: 64, 114243: 64, 178442: 79, 179612: 77, 184439: 70, 188630: 56, 191313: 77}
+shotQuality non-null: 687
+S4 ok: 648 by family: {'catch-and-shoot': 355, 'dribble-created': 293}
+check d_rel vs recomputed (rows with s4 frames present): max|diff rel|=0 max|diff m05|=0
+R05 mean=2.3254 sd(ddof0)=2.1611 min=-5.16 max=7.63
+
+=== PRIMARY
+beta (R05_z) = 0.007622 ; OR/SD = 1.0077 ; SD of R05 (ft) = 2.1611
+full-sample coefs: [-0.7551, 0.1561, -0.1604, -0.0528, 0.2195, -0.0879, 0.0076] iters=5 converged=True
+bootstrap OR CI = [0.7816, 1.2696] (beta [-0.2464, 0.2387])
+SE (ddof=1) = 0.1200 ; SE (ddof=0) = 0.1199 ; MDE=2.8*SE=0.3359 -> OR range [0.7147, 1.3992]
+p = 0.9770 ; failed draws = 0 of 2000 ; max iters across draws = 6
+detected (CI excludes 1): False
+share draws beta<=0: 0.4885, >=0: 0.5115
+
+=== S1 held-out (LOGO)
+     game   n  made_rate_te   naive    base    full  conv  failed
+0  114086  59        0.3898  0.6736  0.7345  0.7363  True   False
+1  114099  74        0.2703  0.6001  0.5916  0.5916  True   False
+2  114169  67        0.2985  0.6159  0.6172  0.6210  True   False
+3  114234  64        0.3750  0.6637  0.6678  0.6690  True   False
+4  114243  64        0.2500  0.5884  0.5942  0.5972  True   False
+5  178442  79        0.3544  0.6503  0.6498  0.6555  True   False
+6  179612  77        0.3506  0.6479  0.6436  0.6437  True   False
+7  184439  70        0.3143  0.6254  0.6201  0.6207  True   False
+8  188630  56        0.3929  0.6756  0.6642  0.6645  True   False
+9  191313  77        0.4675  0.7309  0.7437  0.7478  True   False
+folds failed/non-converged: 0
+pooled mean log loss: naive=0.64731 BASE=0.65209 BASE+R05=0.65423 ; diff (full-base)=0.00214
+S1 diff CI = [0.00098, 0.00342]; p=0.0005 ; detected(CI excludes 0)=True ; improvement(CI wholly <0)=False
+  base minus naive: 0.00478 CI [-0.00379, 0.01735]
+  full minus naive: 0.00692 CI [-0.00225, 0.01994]
+
+=== S2 OLS shotQuality (n=687)
+coef on R05_z = 2.3378 pts/SD ; CI [1.8042, 2.7313] ; p=0.0005 ; failed=0
+all coefs: [37.4009, 4.6121, -0.2328, -3.621, -1.0717, -0.9452, 2.3378]
+
+=== S3 by family (iters=5 conv=True)
+C&S: beta=-0.0600 OR=0.9418 CI=[0.7151, 1.1937] (beta CI [-0.3354, 0.1771]) p=0.6110 
+dribble: beta=0.1507 OR=1.1626 CI=[0.8089, 1.8162] (beta CI [-0.2120, 0.5967]) p=0.4360 
+failed draws=0 max iters=6
+
+=== S4 detected-only (n=648, made=222; per family {'catch-and-shoot': 355, 'dribble-created': 293}; per game {114086: 58, 114099: 71, 114169: 61, 114234: 61, 114243: 61, 178442: 75, 179612: 65, 184439: 66, 188630: 54, 191313: 76})
+SD of R05 in S4 = 2.1171 ft ; iters=5 conv=True
+S4: beta=0.0041 OR=1.0041 CI=[0.8105, 1.2360] (beta CI [-0.2102, 0.2119]) p=0.9920 failed=0
+
+=== BH q=0.05, family of 5 (p, BH-adjusted, reject)
+S1: p=0.0005 adj=0.0013 reject=True
+S2: p=0.0005 adj=0.0013 reject=True
+S3-dribble: p=0.4360 adj=0.7267 reject=False
+S3-C&S: p=0.6110 adj=0.7637 reject=False
+S4: p=0.9920 adj=0.9920 reject=False
+primary p (not in BH family) = 0.9770

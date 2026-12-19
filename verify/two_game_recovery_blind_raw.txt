@@ -1,0 +1,131 @@
+/home/steve_murray/projects/analytics-cup-basketball/verify/two_game_recovery_blind.py:20: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  d["cid"] = d.player_id.astype(int).map(canon)
+/home/steve_murray/projects/analytics-cup-basketball/verify/two_game_recovery_blind.py:21: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  d["X"] = d[xcol] if isinstance(xcol, str) else d[xcol].sum(axis=1)
+/home/steve_murray/projects/analytics-cup-basketball/verify/two_game_recovery_blind.py:22: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  d["N"] = d[ncols].sum(axis=1) if isinstance(ncols, list) else d[ncols]
+/home/steve_murray/projects/analytics-cup-basketball/verify/two_game_recovery_blind.py:20: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  d["cid"] = d.player_id.astype(int).map(canon)
+/home/steve_murray/projects/analytics-cup-basketball/verify/two_game_recovery_blind.py:21: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  d["X"] = d[xcol] if isinstance(xcol, str) else d[xcol].sum(axis=1)
+/home/steve_murray/projects/analytics-cup-basketball/verify/two_game_recovery_blind.py:22: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  d["N"] = d[ncols].sum(axis=1) if isinstance(ncols, list) else d[ncols]
+season T1: rows=326 canonical=308 multi-row players=13 using total row=5
+season T2: rows=301 canonical=284 multi-row players=12 using total row=5
+season T3: rows=301 canonical=284 multi-row players=12 using total row=5
+season T4: rows=301 canonical=284 multi-row players=12 using total row=5
+season T5: rows=301 canonical=284 multi-row players=12 using total row=5
+season T6: rows=319 canonical=301 multi-row players=13 using total row=5
+tracked pool (roster of any of 10 games): 208
+tracked T1: players with n>=1: 191  total x=535 n=1459
+tracked T2: players with n>=1: 138  total x=347 n=660
+tracked T3: players with n>=1: 138  total x=184 n=660
+tracked T4: players with n>=1: 138  total x=246 n=660
+tracked T5: players with n>=1: 138  total x=332 n=660
+tracked T6: players with n>=1: 205  total x=1520 n=8096
+T1: L_T=0.413961 m_T=4.187373 Vbetween=0.0467669 players_not_tracked=101 with n>=20=67
+T2: L_T=0.523188 m_T=39.149768 Vbetween=0.00621329 players_not_tracked=87 with n>=20=44
+T3: L_T=0.292488 m_T=33.626408 Vbetween=0.00597633 players_not_tracked=87 with n>=20=44
+T4: L_T=0.387853 m_T=31.384802 Vbetween=0.00733131 players_not_tracked=87 with n>=20=44
+T5: L_T=0.457645 m_T=3.644591 Vbetween=0.0534398 players_not_tracked=87 with n>=20=44
+T6: L_T=0.096360 m_T=7.396062 Vbetween=0.0103709 players_not_tracked=94 with n>=20=83
+T6 rule: players with tracked possessions=205, with picks season row=205, inconsistent=3, frac=0.0146
+T6 dropped from primary: False
+
+SAMPLE CHAIN (any tracked trial / no season row / inconsistent / other n<20 / kept)
+T1: 191 / 0 / 1 / 10 / 180
+T2: 138 / 0 / 0 / 26 / 112
+T3: 138 / 0 / 0 / 26 / 112
+T4: 138 / 0 / 0 / 26 / 112
+T5: 138 / 0 / 0 / 26 / 112
+T6: 205 / 0 / 3 / 4 / 198
+total kept pairs in primary: 826; metrics with 20+: 6; stop rule fires: False
+metrics in D: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6']
+
+PER-METRIC MSE (R, L, S) and S beats R / beats L / ties(R) / ties(L)
+T1: n=180 R=0.045252 L=0.050483 S=0.023417  S<R 106  S<L 117  tieR 0 tieL 0
+T2: n=112 R=0.120614 L=0.010090 S=0.009839  S<R 99  S<L 60  tieR 0 tieL 0
+T3: n=112 R=0.078624 L=0.008061 S=0.007820  S<R 88  S<L 64  tieR 0 tieL 0
+T4: n=112 R=0.098835 L=0.010082 S=0.009517  S<R 93  S<L 56  tieR 0 tieL 0
+T5: n=112 R=0.075865 L=0.060322 S=0.038430  S<R 71  S<L 70  tieR 0 tieL 0
+T6: n=198 R=0.025984 L=0.012263 S=0.015962  S<R 90  S<L 136  tieR 0 tieL 0
+
+PRIMARY D = -0.006847  boot SE=0.001240  95% CI [-0.008743, -0.003905]  MDE=2.8*SE=0.003472  players=200
+per-metric bootstrap CIs (MSE R / L / S):
+  T1: R [0.03285,0.05912] L [0.04203,0.05927] S [0.01937,0.02805]
+  T2: R [0.09728,0.14644] L [0.00747,0.01309] S [0.00726,0.01277]
+  T3: R [0.05542,0.10499] L [0.00584,0.01090] S [0.00549,0.01060]
+  T4: R [0.07573,0.12489] L [0.00749,0.01310] S [0.00661,0.01297]
+  T5: R [0.05142,0.10253] L [0.04740,0.07374] S [0.02928,0.04846]
+  T6: R [0.01783,0.03598] L [0.00956,0.01544] S [0.01128,0.02114]
+crossover (m_T): {'T1': np.float64(4.1874), 'T2': np.float64(39.1498), 'T3': np.float64(33.6264), 'T4': np.float64(31.3848), 'T5': np.float64(3.6446), 'T6': np.float64(7.3961)}
+
+SENSITIVITY pairs per metric: {'T1': 182, 'T2': 114, 'T3': 114, 'T4': 114, 'T5': 114, 'T6': 202} players=202
+  T1: R=0.042066 L=0.051555 S=0.022090
+  T2: R=0.114405 L=0.009671 S=0.008774
+  T3: R=0.078406 L=0.008286 S=0.007389
+  T4: R=0.090474 L=0.010424 S=0.009036
+  T5: R=0.071000 L=0.059845 S=0.035385
+  T6: R=0.022190 L=0.013170 S=0.013271
+SENSITIVITY D = -0.007920  SE=0.001142  CI [-0.009708, -0.005215]  MDE=0.003198
+
+LEAVE-ONE-GAME-OUT
+  drop 114086: pairs=761 D=-0.006611
+  drop 114099: pairs=730 D=-0.006955
+  drop 114169: pairs=741 D=-0.007233
+  drop 114234: pairs=808 D=-0.006870
+  drop 114243: pairs=741 D=-0.007207
+  drop 178442: pairs=731 D=-0.006120
+  drop 179612: pairs=717 D=-0.006321
+  drop 184439: pairs=728 D=-0.007200
+  drop 188630: pairs=770 D=-0.007707
+  drop 191313: pairs=817 D=-0.007320
+LOGO min=-0.007707 max=-0.006120
+
+TEAM CHOICE (cells with tracked n >= max(m_T,1), all 10 games)
+  team 1322: games=2 roster players=14 cells=25
+  team 1331: games=2 roster players=14 cells=30
+  team 1328: games=2 roster players=16 cells=34
+winner: 1328 
+
+=== SKEPTIC CHECKS (post hoc) ===
+1. relative size MSE(S) / min(MSE R, MSE L) %
+  T1: 51.75%  (best naive = R)
+  T2: 97.51%  (best naive = L)
+  T3: 97.01%  (best naive = L)
+  T4: 94.40%  (best naive = L)
+  T5: 63.71%  (best naive = L)
+  T6: 130.17%  (best naive = L)
+2. placebo: shuffle tracked (x,n) across kept pairs within metric, seed 1
+  T1: MSE(S_shuf)=0.071125 MSE(L)=0.050483 ratio=1.4089  (real S 0.023417)
+  T2: MSE(S_shuf)=0.010419 MSE(L)=0.010090 ratio=1.0325  (real S 0.009839)
+  T3: MSE(S_shuf)=0.009170 MSE(L)=0.008061 ratio=1.1376  (real S 0.007820)
+  T4: MSE(S_shuf)=0.011356 MSE(L)=0.010082 ratio=1.1264  (real S 0.009517)
+  T5: MSE(S_shuf)=0.092058 MSE(L)=0.060322 ratio=1.5261  (real S 0.038430)
+  T6: MSE(S_shuf)=0.053630 MSE(L)=0.012263 ratio=4.3734  (real S 0.015962)
+  D with shuffled S = 0.016076
+  context: D with shuffled S over 200 shuffles (R,L unchanged): mean=0.016959 min=0.013390 max=0.020454  (real D -0.006847)
+3a. T6 out (T1-T5 only)
+  D=-0.008957 CI [-0.010900,-0.005730] SE=0.001317
+3b. tracked n >= 10 only
+  pairs per metric {'T1': 56, 'T2': 19, 'T3': 19, 'T4': 19, 'T5': 19, 'T6': 186}  D=-0.001712 CI [-0.003574,0.000239]
+    T1: R=0.015717 L=0.044393 S=0.012893
+    T2: R=0.026830 L=0.004487 S=0.005096
+    T3: R=0.022397 L=0.004887 S=0.004997
+    T4: R=0.025901 L=0.006747 S=0.004723
+    T5: R=0.019768 L=0.038095 S=0.009341
+    T6: R=0.027121 L=0.012471 S=0.016756
+4. L_T, m_T fitted on ALL season players
+  T1: L=0.423756 m=3.8738  (pool-excl L=0.413961 m=4.1874)
+  T2: L=0.510736 m=39.9719  (pool-excl L=0.523188 m=39.1498)
+  T3: L=0.278924 m=36.7981  (pool-excl L=0.292488 m=33.6264)
+  T4: L=0.382836 m=27.7565  (pool-excl L=0.387853 m=31.3848)
+  T5: L=0.449289 m=3.5136  (pool-excl L=0.457645 m=3.6446)
+  T6: L=0.096959 m=6.1958  (pool-excl L=0.096360 m=7.3961)
+  D=-0.006630 CI [-0.008608,-0.003696] SE=0.001251
+    T1: R=0.045252 L=0.050569 S=0.023215
+    T2: R=0.120614 L=0.010059 S=0.009783
+    T3: R=0.078624 L=0.007724 S=0.007520
+    T4: R=0.098835 L=0.010143 S=0.009652
+    T5: R=0.075865 L=0.059027 S=0.037450
+    T6: R=0.025984 L=0.012282 S=0.017088

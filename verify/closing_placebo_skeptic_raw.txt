@@ -1,0 +1,57 @@
+=== 1. Placebo dependence (POST HOC): mean W(0) - W(k), k = 13, 25, 38; common sample non-null at 0,12,13,25,37,38,50
+-- catch-and-shoot: common sample n=370
+  W(0) mean: n=370 est=+3.5171 cluster95=(+3.3754,+3.6868) cluster97.5=(+3.3620,+3.7110)
+  W(0)-W(13) [W(13)=d[25]-d[37]]: n=370 est=+1.2700 cluster95=(+1.0870,+1.4128) cluster97.5=(+1.0497,+1.4288)
+    W(13) mean: n=370 est=+2.2471 cluster95=(+2.0793,+2.4517) cluster97.5=(+2.0591,+2.4803)
+  W(0)-W(25) [W(25)=d[13]-d[25]]: n=370 est=+3.5002 cluster95=(+3.2390,+3.7641) cluster97.5=(+3.2160,+3.8042)
+    W(25) mean: n=370 est=+0.0168 cluster95=(-0.1742,+0.2411) cluster97.5=(-0.1918,+0.2768)
+  W(0)-W(38) [W(38)=d[0]-d[12]]: n=370 est=+4.8092 cluster95=(+4.5779,+5.0810) cluster97.5=(+4.5456,+5.1181)
+    W(38) mean: n=370 est=-1.2921 cluster95=(-1.4601,-1.1156) cluster97.5=(-1.4837,-1.0904)
+-- dribble-created: common sample n=313
+  W(0) mean: n=313 est=+0.9277 cluster95=(+0.7736,+1.0860) cluster97.5=(+0.7447,+1.1084)
+  W(0)-W(13) [W(13)=d[25]-d[37]]: n=313 est=+1.1657 cluster95=(+0.9826,+1.3042) cluster97.5=(+0.9543,+1.3208)
+    W(13) mean: n=313 est=-0.2380 cluster95=(-0.4545,-0.0014) cluster97.5=(-0.4908,+0.0345)
+  W(0)-W(25) [W(25)=d[13]-d[25]]: n=313 est=+0.7799 cluster95=(+0.5364,+1.0333) cluster97.5=(+0.5007,+1.0671)
+    W(25) mean: n=313 est=+0.1478 cluster95=(-0.0093,+0.3188) cluster97.5=(-0.0274,+0.3398)
+  W(0)-W(38) [W(38)=d[0]-d[12]]: n=313 est=+0.1899 cluster95=(-0.0939,+0.4640) cluster97.5=(-0.1542,+0.4887)
+    W(38) mean: n=313 est=+0.7378 cluster95=(+0.5742,+0.9224) cluster97.5=(+0.5549,+0.9512)
+
+=== 2. Dribble subtype (POST HOC): primary D by complexShotType within dribble-created
+  dribblePullUp (games 10): n=273 est=+0.1431 cluster95=(-0.1571,+0.4259) cluster97.5=(-0.2191,+0.4546)
+     mean W(0)=+0.900 mean W(38)=+0.757
+  stepback (games 10): n=30 est=+1.1730 cluster95=(+0.5005,+1.9521) cluster97.5=(+0.3983,+2.0328)
+     mean W(0)=+1.347 mean W(38)=+0.174
+  shakeAndRaise (games 6): n=10 est=-1.4834 cluster95=(-3.1046,+1.0391) cluster97.5=(-3.2151,+1.2040)
+     mean W(0)=+0.433 mean W(38)=+1.917
+offMove n=0
+  all dribble: 313 n by type {'stepback': 30, 'dribblePullUp': 273, 'shakeAndRaise': 10}
+
+=== 3. Who moves (POST HOC): per-window defender vs shooter motion on primary sample
+-- catch-and-shoot n=371
+  final 38->50: total +3.510 = defender +3.580 + shooter -0.070
+  placebo 0->12: total -1.285 = defender -0.296 + shooter -0.989
+  D parts: defender +3.875, shooter +0.920
+  defender part of D: n=371 est=+3.8754 cluster95=(+3.5937,+4.1830) cluster97.5=(+3.5612,+4.2309)
+  shooter part of D: n=371 est=+0.9197 cluster95=(+0.6650,+1.1380) cluster97.5=(+0.6090,+1.1624)
+-- dribble-created n=313
+  final 38->50: total +0.928 = defender +1.745 + shooter -0.818
+  placebo 0->12: total +0.738 = defender +1.701 + shooter -0.963
+  D parts: defender +0.044, shooter +0.146
+  defender part of D: n=313 est=+0.0443 cluster95=(-0.3395,+0.4254) cluster97.5=(-0.3884,+0.4789)
+  shooter part of D: n=313 est=+0.1455 cluster95=(-0.1248,+0.4134) cluster97.5=(-0.1511,+0.4560)
+
+=== 4. 8-frame windows (POST HOC): D8 = (d[42]-d[50]) - (d[4]-d[12]); non-null at 4,12,42,50
+  catch-and-shoot: n=371 est=+3.1843 cluster95=(+3.0209,+3.3692) cluster97.5=(+3.0116,+3.3974)
+     mean W8(0)=+2.348 mean W8(38)=-0.836
+  dribble-created: n=313 est=+0.2808 cluster95=(+0.0663,+0.4684) cluster97.5=(+0.0359,+0.4863)
+     mean W8(0)=+0.735 mean W8(38)=+0.455
+
+=== 5. Clustering (POST HOC): shot-level bootstrap vs game-clustered, primary D
+  catch-and-shoot: n=371 est=+4.7951
+    game-clustered 95%=(+4.5721,+5.0705) 97.5%=(+4.5440,+5.1120) SE=0.1279
+    shot-level     95%=(+4.4390,+5.1177) 97.5%=(+4.3819,+5.1490) SE=0.1688
+    per-game mean D: {0: np.float64(4.38), 1: np.float64(5.76), 2: np.float64(4.87), 3: np.float64(4.97), 4: np.float64(5.08), 5: np.float64(4.83), 6: np.float64(4.82), 7: np.float64(4.36), 8: np.float64(4.55), 9: np.float64(4.39)}
+  dribble-created: n=313 est=+0.1899
+    game-clustered 95%=(-0.0939,+0.4640) 97.5%=(-0.1542,+0.4887) SE=0.1443
+    shot-level     95%=(-0.1014,+0.4784) 97.5%=(-0.1395,+0.5168) SE=0.1480
+    per-game mean D: {0: np.float64(-0.26), 1: np.float64(0.72), 2: np.float64(0.39), 3: np.float64(-0.36), 4: np.float64(0.4), 5: np.float64(0.4), 6: np.float64(0.27), 7: np.float64(-0.7), 8: np.float64(0.4), 9: np.float64(0.78)}

@@ -1,0 +1,6 @@
+Clean-clone run 2026-12-11 (master 22cbaab): fresh git clone, python3 -m venv, pip install -e '.[test]', bash reproduce.sh
+Python 3.14.4, Node v22.23.2
+234 passed in 197.81s (0:03:17)
+      Tests  119 passed (119)
+ELAPSED 563s
+git status --short after the run: 0 changed files (outputs and figures byte-identical)

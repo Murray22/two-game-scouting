@@ -1,0 +1,19 @@
+PLAYER-GAME split-half (H1=periods 1-2 vs H2=3-4; each half >=3000 tracked frames = 2 min); n, raw r, Spearman-Brown full-game
+  speed        n=201 r=+0.606  SB=+0.755
+  speed_det    n=201 r=+0.603  SB=+0.752
+  nn_opp       n=201 r=+0.672  SB=+0.804
+  nn_opp_det   n=201 r=+0.734  SB=+0.847
+  det_rate     n=201 r=+0.311  SB=+0.475
+  x_abs        n=201 r=+0.745  SB=+0.854
+  y_abs        n=201 r=+0.917  SB=+0.957
+TEAM-GAME split-half team spread (mean dist to own centroid, all active frames) n,r: (20, np.float64(0.6258909245908009))
+ICC(1) between-shooter share of variance (shooters with >=2 shots counted), and between team-game:
+  closestDefDist  shooter ICC=+0.076 (groups 191, shots 1433)   team-game ICC=+0.009 (groups 20)
+  shotQuality     shooter ICC=+0.101 (groups 191, shots 1433)   team-game ICC=+0.009 (groups 20)
+  distance        shooter ICC=+0.190 (groups 191, shots 1433)   team-game ICC=+0.017 (groups 20)
+  outcome_f       shooter ICC=-0.005 (groups 191, shots 1459)   team-game ICC=+0.001 (groups 20)
+  cns             shooter ICC=+0.231 (groups 191, shots 1384)   team-game ICC=+0.004 (groups 20)
+  releaseTime     shooter ICC=+0.132 (groups 191, shots 1377)   team-game ICC=+0.000 (groups 20)
+TEAM-GAME offense shot-level split-half shotQuality     n=20 r=+0.131 SB=+0.232   (shots per half per team-game ~36.0)
+TEAM-GAME offense shot-level split-half closestDefDist  n=20 r=+0.105 SB=+0.190   (shots per half per team-game ~36.0)
+TEAM-GAME offense shot-level split-half outcome_f       n=20 r=+0.100 SB=+0.181   (shots per half per team-game ~36.0)

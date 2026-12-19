@@ -1,0 +1,13 @@
+fig_scouting_recovery output (every value below is arithmetic on reports/two_game_recovery_output.txt and
+reports/two_game_recovery_posthoc_output.txt; T6d is POST HOC)
+
+Typical miss = 100 x sqrt(MSE), percentage points (T6/T6d: picks per 100 possessions); [95% CI] from the CI bounds
+Blended as % of the better baseline = MSE(S) / min(MSE(R), MSE(L))
+
+T1: typical miss raw 21.3 [18.1, 24.3], league 22.5 [20.5, 24.3], blended 15.3 [13.9, 16.7]; blended MSE = 51.8% of the better baseline (raw); m_T 4.2 shots; kept 180
+T2: typical miss raw 34.7 [31.2, 38.3], league 10.0 [8.6, 11.4], blended 9.9 [8.5, 11.3]; blended MSE = 97.5% of the better baseline (league); m_T 39.1 drives; kept 112
+T3: typical miss raw 28.0 [23.5, 32.4], league 9.0 [7.6, 10.4], blended 8.8 [7.4, 10.3]; blended MSE = 97.0% of the better baseline (league); m_T 33.6 drives; kept 112
+T4: typical miss raw 31.4 [27.5, 35.3], league 10.0 [8.7, 11.4], blended 9.8 [8.1, 11.4]; blended MSE = 94.4% of the better baseline (league); m_T 31.4 drives; kept 112
+T5: typical miss raw 27.5 [22.7, 32.0], league 24.6 [21.8, 27.2], blended 19.6 [17.1, 22.0]; blended MSE = 63.7% of the better baseline (league); m_T 3.6 drives; kept 112
+T6: typical miss raw 16.1 [13.4, 19.0], league 11.1 [9.8, 12.4], blended 12.6 [10.6, 14.5]; blended MSE = 130.2% of the better baseline (league); m_T 7.4 possessions; kept 198
+T6d: typical miss raw 7.3 [5.2, 9.9], league 11.5 [10.2, 12.9], blended 5.9 [4.8, 7.2]; blended MSE = 66.2% of the better baseline (raw); m_T 7.4 possessions; kept 201

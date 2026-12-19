@@ -1,0 +1,37 @@
+(a) closestDefDist by extrapolation at release (ft):
+          count  mean   std   min   25%   50%   75%    max
+any_ext                                                   
+False    1258.0  4.55  3.15  0.11  2.62  3.80  5.61  35.09
+True      175.0  3.16  2.84  0.13  1.43  2.42  3.67  20.08
+
+(b) closestDefDist by contestLevel:
+              count  mean   std   min   25%   50%   75%    max
+contestLevel                                                  
+average       395.0  4.51  1.99  0.60  2.93  4.48  5.80   9.73
+blocked        51.0  2.35  1.11  0.16  1.55  2.17  3.05   5.62
+light          93.0  4.34  2.25  0.45  2.62  4.13  5.59   9.87
+open          301.0  7.24  4.82  0.27  3.84  5.98  9.62  35.09
+plus          593.0  3.01  1.52  0.11  1.97  2.77  3.77   9.67
+   non-blocked: Spearman(rank of contest level, -closestDefDist) = 0.499
+
+(c) shotQuality calibration (SkillCorner field, 0-100):
+                    n  mean_sq  make_rate  make_rate_x100
+dec                                                      
+(1.826, 24.694]   144    16.94       0.19           19.44
+(24.694, 30.133]  143    27.54       0.22           21.68
+(30.133, 33.69]   143    32.01       0.28           27.97
+(33.69, 36.401]   143    35.03       0.29           29.37
+(36.401, 39.038]  144    37.69       0.37           36.81
+(39.038, 41.909]  143    40.51       0.34           33.57
+(41.909, 45.91]   143    43.72       0.48           48.25
+(45.91, 53.919]   143    49.38       0.55           55.24
+(53.919, 72.567]  143    62.39       0.62           61.54
+(72.567, 99.528]  144    86.78       0.83           82.64
+   corr(shotQuality, make): 0.386  | Brier of shotQuality/100 as probability: 0.2071  | Brier of constant league rate: 0.243
+   shotQuality mean by shot-type: {'catchAndShoot': {'size': 230, 'mean': 38.6}, 'dribblePullUp': {'size': 277, 'mean': 34.8}, 'dunk': {'size': 42, 'mean': 79.4}, 'floater': {'size': 71, 'mean': 35.8}, 'heave': {'size': 9, 'mean': 4.5}, 'hook': {'size': 69, 'mean': 38.9}, 'layup': {'size': 486, 'mean': 51.2}, 'leaner': {'size': 3, 'mean': 24.2}, 'lob': {'size': 11, 'mean': 68.1}, 'offMove': {'size': 141, 'mean': 34.9}, 'postFadeaway': {'size': 16, 'mean': 36.4}, 'shakeAndRaise': {'size': 10, 'mean': 30.0}, 'stepback': {'size': 30, 'mean': 35.4}, 'tip': {'size': 38, 'mean': 58.1}}
+   mean make-rate x100 vs mean SQ overall: 41.7 43.2
+
+(d) reproduction of shotQuality from public columns (in-sample OLS, descriptive):
+   R2 of SQ on 17 public features: 0.491  n= 1433
+   R2 of SQ on distance + distance^2 alone: 0.231
+   (residual SD of the vendor score after those public features: 13.6 SQ points)

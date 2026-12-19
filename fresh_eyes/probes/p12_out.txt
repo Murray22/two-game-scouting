@@ -1,0 +1,3 @@
+shots with an assigned-matchup interval covering release: 0.866 | among those, assigned defender == nearest defender: 0.689  n= 1243
+chance qualityIndex distribution: {0: 39, 1: 45, 2: 60, 3: 170, 4: 574, 5: 1167} | usable (>=3) share: 0.93
+shots in chances with qualityIndex<3 (flagged not usable by vendor): 93 of 1459 ; their share of FG-made: 0.387

@@ -1,0 +1,29 @@
+[project]
+name = "two-game-scouting"
+version = "0.2.0"
+description = "Two-game scouting: blend a player's rate from a few tracked games with the league average (beta-binomial prior strength m fitted on players outside the tracked games), with m's bootstrap interval and a test of the blend against the player's other games. League-agnostic module (two_game_scouting); the study runs on SkillCorner's public ACB tracking data, PySport x SkillCorner Analytics Cup. Also ships basketball_shot_trace, the jump-shot contest code of an earlier study in this repo."
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+two-game-blend = "two_game_scouting.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["two_game_scouting*", "basketball_shot_trace*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

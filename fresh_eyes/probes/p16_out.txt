@@ -1,0 +1,65 @@
+candidate (shot, event) pairs through touchId, hops 0/1/2: 2902 | same chanceId: 2883
+pairs with reference frame AT or AFTER release (lag <= 0): 0 by kind: {}
+  frames of those (min, max): None None
+
+(1) lag in seconds from the action's marked frame to release, by hop and kind (hop0 = shooter's touch, hop1 = passer's touch, hop2 = the touch before)
+                 count  mean   std   min   50%    90%    99%    max
+hop kind                                                           
+0   closeout     389.0  1.85  1.28  0.80  1.32   3.20   7.43   9.72
+    drive        328.0  2.45  0.84  0.20  2.40   3.21   5.66   8.00
+    handoff       88.0  3.51  2.04  0.32  3.34   6.12   8.42  10.68
+    iso          101.0  2.96  1.22  0.48  2.80   4.52   6.80   6.84
+    offball      175.0  4.06  2.45  0.88  3.60   7.28  11.02  13.00
+    offball_scr   41.0  4.33  1.42  2.20  4.28   6.20   7.27   7.40
+    pick         357.0  3.14  1.88  0.80  2.52   5.68   9.81  13.28
+    post          57.0  3.24  1.82  0.48  3.12   5.80   7.22   8.00
+1   closeout      82.0  4.29  2.37  1.68  3.60   7.79  11.76  12.08
+    drive        114.0  3.83  1.55  1.88  3.52   5.52  10.08  10.20
+    handoff      103.0  5.39  2.34  2.40  4.80   8.25  13.00  13.32
+    iso           26.0  4.48  1.59  1.92  4.26   6.14   8.82   9.00
+    offball      138.0  6.67  2.37  2.68  6.40   9.60  13.91  14.40
+    offball_scr   25.0  7.60  2.37  3.80  7.60  10.86  11.29  11.32
+    pick         368.0  4.57  2.37  1.52  3.88   7.89  12.12  16.52
+    post          20.0  4.93  2.81  2.00  4.12   8.32  11.80  12.52
+2   closeout      32.0  7.26  2.70  2.80  7.04  10.55  13.54  14.20
+    drive         40.0  6.80  2.47  3.68  6.20  10.73  12.80  13.00
+    handoff       57.0  6.65  2.31  2.72  6.52   9.31  13.23  13.52
+    iso            4.0  9.73  3.81  6.20  9.60  13.21  13.49  13.52
+    offball       90.0  8.68  2.37  3.88  8.40  11.83  14.99  15.20
+    offball_scr   21.0  9.05  2.17  5.80  8.72  12.00  13.04  13.20
+    pick         219.0  6.78  2.98  2.28  6.12  11.26  15.25  15.40
+    post           8.0  6.83  2.13  3.72  6.92   9.09   9.94  10.04
+
+(2) does the action END after release? (end_lag < 0) share by kind, hop 0 and 1
+                   n  ends_after_release  share
+hop kind                                       
+0   closeout     389                 111  0.285
+    drive        328                   0  0.000
+    handoff       88                   0  0.000
+    iso          101                   0  0.000
+    offball      175                   0  0.000
+    offball_scr   41                   0  0.000
+    pick         357                   0  0.000
+    post          57                   0  0.000
+1   closeout      82                   0  0.000
+    drive        114                   0  0.000
+    handoff      103                   0  0.000
+    iso           26                   0  0.000
+    offball      138                   0  0.000
+    offball_scr   25                   0  0.000
+    pick         368                   0  0.000
+    post          20                   0  0.000
+  closeouts: 'endDistance' is measured at the end frame; where the end is after release it is a post-release geometry. a closeout also repeats the defender-distance mechanism, so it is kept out of the exclusive labels (overlay only).
+
+(3) window sensitivity (events other than closeouts, hops 0 and 1): shots with >=1 event and share whose label equals the unlimited-window label
+  W=   4s | shots labelled  855 | NONE  523 | same label as W=unlimited 0.9287
+  W=   6s | shots labelled  943 | NONE  435 | same label as W=unlimited 0.989
+  W=   8s | shots labelled  956 | NONE  422 | same label as W=unlimited 0.9979
+  W=  10s | shots labelled  957 | NONE  421 | same label as W=unlimited 0.9986
+  W=  12s | shots labelled  958 | NONE  420 | same label as W=unlimited 0.9993
+  W=  20s | shots labelled  959 | NONE  419 | same label as W=unlimited 1.0
+  W=1000s | shots labelled  959 | NONE  419 | same label as W=unlimited 1.0
+
+(4) hop depth: shots labelled NONE at hops (0,1) that would get an event if the T-2 touch were included (W=8 s)
+  NONE at hops 0-1: 422 | of them labelled at hops 0-2: 83
+  labels at hop-2 for those: {'PNR': 63, 'DRV_SELF': 11, 'HAND': 5, 'POST': 3, 'OBS': 1}

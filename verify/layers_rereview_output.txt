@@ -1,0 +1,102 @@
+== R1. orientation per table: my own recomputation, three teams' offence events, four games
+   expected page frame (mine): picks, handoffs, off_ball_screens (x, -y) when the possession's leftHoop is True, else as given
+  picks of the three teams: 437; json loc differs from my expected page-frame location in 0
+  distance (ft) from the corrected spot to the tracked actors' MIDPOINT / to the SEGMENT between them / mirrored-y spot to the midpoint
+   picks             Breogan    leftHoop True  n  79: midpoint median 2.97, p90 3.9, within 3 ft 53%, within 6 ft 100%; segment median 0.01; mirrored median 11.7
+   picks             Breogan    leftHoop False n  77: midpoint median 3.30, p90 4.7, within 3 ft 35%, within 6 ft 100%; segment median 0.02; mirrored median 12.8
+   picks             Dreamland  leftHoop True  n  80: midpoint median 2.78, p90 4.2, within 3 ft 65%, within 6 ft 100%; segment median 0.01; mirrored median 12.6
+   picks             Dreamland  leftHoop False n  67: midpoint median 3.21, p90 4.6, within 3 ft 46%, within 6 ft 97%; segment median 0.01; mirrored median 13.8
+   picks             Zaragoza   leftHoop True  n  72: midpoint median 3.01, p90 4.5, within 3 ft 49%, within 6 ft 100%; segment median 0.01; mirrored median 14.8
+   picks             Zaragoza   leftHoop False n  62: midpoint median 3.14, p90 4.6, within 3 ft 44%, within 6 ft 97%; segment median 0.01; mirrored median 14.4
+   picks             ALL n 437: midpoint median 3.02 (worst team/direction group median 3.30); segment median 0.01, within 2 ft of the segment 100%; mirrored midpoint median 13.4; mirrored smallest of any group 11.7
+   handoffs          Breogan    leftHoop True  n  10: midpoint median 2.32, p90 3.0, within 3 ft 90%, within 6 ft 100%; segment median 0.05; mirrored median 20.6
+   handoffs          Breogan    leftHoop False n  10: midpoint median 2.41, p90 5.0, within 3 ft 70%, within 6 ft 100%; segment median 0.01; mirrored median 19.9
+   handoffs          Dreamland  leftHoop True  n  25: midpoint median 2.15, p90 4.9, within 3 ft 72%, within 6 ft 96%; segment median 0.02; mirrored median 9.7
+   handoffs          Dreamland  leftHoop False n  22: midpoint median 2.27, p90 4.1, within 3 ft 77%, within 6 ft 100%; segment median 0.03; mirrored median 18.2
+   handoffs          Zaragoza   leftHoop True  n  31: midpoint median 2.14, p90 3.8, within 3 ft 71%, within 6 ft 100%; segment median 0.01; mirrored median 22.0
+   handoffs          Zaragoza   leftHoop False n  24: midpoint median 2.24, p90 4.0, within 3 ft 83%, within 6 ft 100%; segment median 0.02; mirrored median 28.6
+   handoffs          ALL n 122: midpoint median 2.18 (worst team/direction group median 2.41); segment median 0.02, within 2 ft of the segment 100%; mirrored midpoint median 19.6; mirrored smallest of any group 9.7
+   off_ball_screens  Breogan    leftHoop True  n  62: midpoint median 2.16, p90 4.0, within 3 ft 74%, within 6 ft 100%; segment median 0.01; mirrored median 21.4
+   off_ball_screens  Breogan    leftHoop False n  47: midpoint median 2.20, p90 4.3, within 3 ft 74%, within 6 ft 96%; segment median 0.01; mirrored median 17.8
+   off_ball_screens  Dreamland  leftHoop True  n  71: midpoint median 1.88, p90 3.5, within 3 ft 83%, within 6 ft 99%; segment median 0.01; mirrored median 18.8
+   off_ball_screens  Dreamland  leftHoop False n  58: midpoint median 2.22, p90 4.1, within 3 ft 79%, within 6 ft 98%; segment median 0.01; mirrored median 21.2
+   off_ball_screens  Zaragoza   leftHoop True  n  42: midpoint median 2.41, p90 3.2, within 3 ft 74%, within 6 ft 98%; segment median 0.01; mirrored median 18.5
+   off_ball_screens  Zaragoza   leftHoop False n  40: midpoint median 2.26, p90 4.2, within 3 ft 70%, within 6 ft 98%; segment median 0.02; mirrored median 17.0
+   off_ball_screens  ALL n 320: midpoint median 2.20 (worst team/direction group median 2.41); segment median 0.01, within 2 ft of the segment 100%; mirrored midpoint median 19.3; mirrored smallest of any group 17.0
+  worst per-game-per-direction median against the gate's 3.5 ft: picks 3.41, handoffs 2.52, off_ball_screens 2.59
+  sensitivity of the gate rule (median <= 3.5 ft and >= 4 ft better than y negated) to a wrong frame, picks, all groups pooled by direction:
+     as shipped         median 3.01 ft: gate passes
+     y negated          median 13.44 ft: gate FAILS
+     x negated          median 30.94 ft: gate FAILS
+     shifted 3 ft in y  median 4.07 ft: gate FAILS
+     shifted 6 ft in y  median 6.45 ft: gate FAILS
+
+== R2. mixed-team passes and receivers
+  all 1417 passes of the three teams: json recv equals my own-team-direction placement (or both unplaced) in 1417; receiver at release vs receiverLoc over 3 ft: 0 of 1317
+  the 12 mixed-team passes (passing team is not the possession's offence team):
+    Dre pass-114086-1-123      json recv None mine None passer loc [-27.37, 21.91] (unplaced)
+    Dre pass-114086-3-343      json recv None mine None passer loc [45.0, -0.99] (unplaced)
+    Dre pass-188630-1-0        json recv [-4.99, 16.31] mine [-4.99, 16.31] passer loc [4.99, 7.98] 
+    Dre pass-188630-1-1        json recv [-15.58, 20.56] mine [-15.58, 20.56] passer loc [-6.06, 13.45] 
+    Dre pass-188630-1-2        json recv None mine None passer loc [-22.34, 22.39] (unplaced)
+    Dre pass-188630-1-106      json recv [-38.6, 0.94] mine [-38.6, 0.94] passer loc [46.6, -3.05] 
+    Dre pass-188630-4-447      json recv [31.99, -3.12] mine [31.99, -3.12] passer loc [31.99, -3.12] 
+    Bre pass-114234-2-109      json recv None mine None passer loc [-30.88, -19.25] (unplaced)
+    Bre pass-114234-2-167      json recv [39.47, -4.15] mine [39.47, -4.15] passer loc [45.28, 0.1] 
+    Bre pass-191313-3-316      json recv [22.08, 16.58] mine [22.08, 16.58] passer loc [23.79, 4.58] 
+    Zar pass-114234-2-117      json recv [39.34, -5.59] mine [39.34, -5.59] passer loc [44.93, 0.6] 
+    Zar pass-191313-3-281      json recv None mine None passer loc [46.57, 9.67] (unplaced)
+  receivers placed: Dreamland 490, Breogan 367, Zaragoza 464 (before the fix 490, 367, 464)
+
+== R3. assist links: the json against my rule
+   my rule: for each shot with assistOpp or assisted, latest COMPLETED non-self pass of the same team and possession received by the shooter,
+   ending 0..125 frames before the shot's start; if the shot names a passer other than the shooter only that passer's passes count; one pass links one shot
+  Dreamland: shots with assistOpp or assisted 70; mine linked 68, json linked 68; disagreements 0 []
+     unlinked shot-114086-4-112: assisted True assistOpp False made True passerId 59158; passes received by the shooter earlier in the possession: 0 non-self, nearest None; any teammate pass ending within 5 s before the shot: []; shot touchId touch-114086-4-564
+        named passer's own passes starting within 5 s before the shot that did not reach the shooter: []; rebounds of the possession within 150 frames of the shot: [(106222, 59158)]
+     unlinked shot-114086-4-136: assisted True assistOpp False made True passerId 59154; passes received by the shooter earlier in the possession: 0 non-self, nearest None; any teammate pass ending within 5 s before the shot: [('pass-114086-4-498', 59154, 59153), ('pass-114086-4-499', 59153, 59154)]; shot touchId None
+        named passer's own passes starting within 5 s before the shot that did not reach the shooter: [('pass-114086-4-498', 'complete', '', '4.0 s before'), ('pass-114086-4-500', 'incomplete', 'turnover', '0.9 s before')]; rebounds of the possession within 150 frames of the shot: []
+  Breogan: shots with assistOpp or assisted 77; mine linked 75, json linked 75; disagreements 0 []
+     unlinked shot-114234-3-86: assisted True assistOpp False made True passerId 58474; passes received by the shooter earlier in the possession: 0 non-self, nearest None; any teammate pass ending within 5 s before the shot: []; shot touchId None
+        named passer's own passes starting within 5 s before the shot that did not reach the shooter: []; rebounds of the possession within 150 frames of the shot: []
+     unlinked shot-114234-4-122: assisted True assistOpp False made True passerId 58474; passes received by the shooter earlier in the possession: 0 non-self, nearest None; any teammate pass ending within 5 s before the shot: []; shot touchId None
+        named passer's own passes starting within 5 s before the shot that did not reach the shooter: [('pass-114234-4-403', 'incomplete', 'turnover', '1.3 s before')]; rebounds of the possession within 150 frames of the shot: []
+  Zaragoza: shots with assistOpp or assisted 89; mine linked 84, json linked 84; disagreements 0 []
+     unlinked shot-114234-1-18: assisted True assistOpp False made True passerId 31739; passes received by the shooter earlier in the possession: 0 non-self, nearest None; any teammate pass ending within 5 s before the shot: []; shot touchId None
+        named passer's own passes starting within 5 s before the shot that did not reach the shooter: []; rebounds of the possession within 150 frames of the shot: []
+     unlinked shot-114234-2-53: assisted True assistOpp False made True passerId 59204; passes received by the shooter earlier in the possession: 2 non-self, nearest 992 frames (39.7 s); any teammate pass ending within 5 s before the shot: []; shot touchId None
+        named passer's own passes starting within 5 s before the shot that did not reach the shooter: []; rebounds of the possession within 150 frames of the shot: [(48082, 59204)]
+     unlinked shot-114234-3-84: assisted True assistOpp False made True passerId 31739; passes received by the shooter earlier in the possession: 0 non-self, nearest None; any teammate pass ending within 5 s before the shot: []; shot touchId None
+        named passer's own passes starting within 5 s before the shot that did not reach the shooter: []; rebounds of the possession within 150 frames of the shot: []
+     unlinked shot-191313-2-37: assisted True assistOpp False made True passerId 59207; passes received by the shooter earlier in the possession: 0 non-self, nearest None; any teammate pass ending within 5 s before the shot: []; shot touchId None
+        named passer's own passes starting within 5 s before the shot that did not reach the shooter: []; rebounds of the possession within 150 frames of the shot: []
+     unlinked shot-191313-4-140: assisted True assistOpp False made True passerId 31739; passes received by the shooter earlier in the possession: 0 non-self, nearest None; any teammate pass ending within 5 s before the shot: []; shot touchId touch-191313-4-619
+        named passer's own passes starting within 5 s before the shot that did not reach the shooter: []; rebounds of the possession within 150 frames of the shot: [(142827, 31739)]
+  linked in total 227 (before: 220); unlinked assisted/assistOpp shots 9; of them with a non-self pass to the shooter within 5 s: 0
+  Dreamland: json assist passes 20 (provider-assisted made shots 22, of those linked to a pass 20, assist flag on a pass whose shot is not provider-assisted+made: 0); scoredOffPass 26; links landing on a self-pass 0; notes {'assisted_without_pass': 2}
+  Breogan: json assist passes 32 (provider-assisted made shots 34, of those linked to a pass 32, assist flag on a pass whose shot is not provider-assisted+made: 0); scoredOffPass 33; links landing on a self-pass 0; notes {'assisted_without_pass': 2}
+  Zaragoza: json assist passes 38 (provider-assisted made shots 43, of those linked to a pass 38, assist flag on a pass whose shot is not provider-assisted+made: 0); scoredOffPass 43; links landing on a self-pass 0; notes {'assisted_without_pass': 5, 'shot_names_shooter': 1}
+  the two earlier wrong links: shot-114234-2-38 -> pass-114234-2-122 (should be pass-114234-2-122): True
+  the two earlier wrong links: shot-191313-2-61 -> pass-191313-2-200 (should be pass-191313-2-200): True
+
+== R4. self-passes
+  Dreamland: events 523 (raw 523), selfPass flagged 9 (raw 9); players' passes 514 (raw non-self 514); players' self_passes 9; meta non_self 514, non_self_located 510, non_self_arrows 483 (mine 483)
+     self-passes with a shot link 0
+  Breogan: events 406 (raw 406), selfPass flagged 6 (raw 6); players' passes 400 (raw non-self 400); players' self_passes 6; meta non_self 400, non_self_located 384, non_self_arrows 361 (mine 361)
+     self-passes with a shot link 0
+  Zaragoza: events 488 (raw 488), selfPass flagged 12 (raw 12); players' passes 476 (raw non-self 476); players' self_passes 12; meta non_self 476, non_self_located 472, non_self_arrows 452 (mine 452)
+     self-passes with a shot link 0
+
+== tally: 1450 MATCH, 0 MISMATCH
+
+== R5. tests (reviewer, HEAD e404297, repo .venv, python -I)
+  tests/test_layers.py: 80 passed in 38.18 s; whole suite: 164 passed in 182.72 s
+  scratch copy (~/.cache/basketball-layers-review/mut), baseline 3 orientation tests pass:
+    MA  Y_MIRRORED_TABLES = () (correction removed, gate intact): real-data build stops on the gate; ERROR test_pick_map_stands_where_the_tracked_players_stand[1322,1328,1331], ERROR test_second_run_is_byte_identical   RED
+    MB  orientation_problems() returns [] first: FAILED test_orientation_gate_fires_on_a_mirrored_pick_table, FAILED test_orientation_gate_fires_on_an_exact_table_that_is_off (2 failed)   RED
+    MC  gate broken AND correction removed: FAILED test_pick_map_stands_where_the_tracked_players_stand[x3], FAILED test_every_located_table_is_in_the_frame_the_gate_says (5 failed)   RED (independent real-data tests still see mirrored picks)
+  scratch restored, diff equal to the repo's scripts/layers.py.
+
+== R6. scouting.py
+  git diff 8a1ac1f HEAD -- scripts/scouting.py src: empty. Regenerated at HEAD (e404297) to a scratch dir: byte-identical for 1322, 1328, 1331 to the earlier pre-L1 (8a1ac1f worktree) regeneration and to outputs/scouting_<team>.json.
+  explorer/public/data/layers_<team>.json equal outputs/layers_<team>.json (cmp).

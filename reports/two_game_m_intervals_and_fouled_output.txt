@@ -1,0 +1,15 @@
+POST HOC checks (not pre-registered), written 2026-12-11 after the results
+seed 20261118, bootstrap draws 2000
+
+== A. BOOTSTRAP INTERVAL ON m (untracked pool resampled by player; L and m refit per draw) ==
+T1 Three-point share of attempts: m 4.2, 95% interval [3.0, 6.5] (draws with no between-player signal, m set to 1000: 0); fit players 67; tracked players 191, max tracked n 31, with n >= interval low end 160, with n >= m 135
+T2 Drives to the left: m 39.1, 95% interval [23.1, 109.7] (draws with no between-player signal, m set to 1000: 0); fit players 44; tracked players 138, max tracked n 27, with n >= interval low end 1, with n >= m 0
+T3 Drive ends in a kick-out: m 33.6, 95% interval [20.1, 100.0] (draws with no between-player signal, m set to 1000: 2); fit players 44; tracked players 138, max tracked n 27, with n >= interval low end 1, with n >= m 0
+T4 Drive ends in a shot at the rim: m 31.4, 95% interval [17.5, 100.2] (draws with no between-player signal, m set to 1000: 5); fit players 44; tracked players 138, max tracked n 27, with n >= interval low end 5, with n >= m 0
+T5 Drive comes off a pick: m 3.6, 95% interval [2.6, 6.3] (draws with no between-player signal, m set to 1000: 0); fit players 44; tracked players 138, max tracked n 27, with n >= interval low end 76, with n >= m 60
+T6 Pick-and-roll handler rate (per possession): m 7.4, 95% interval [5.5, 9.8] (draws with no between-player signal, m set to 1000: 0); fit players 83; tracked players 205, max tracked n 115, with n >= interval low end 199, with n >= m 193
+
+== B. T1 WITHOUT FOULED MISSES (tracked side only; season side, m, L and rules as registered) ==
+tracked shots 1459; fouled 143; fouled and missed (dropped here) 111 (6 of them threes)
+registered T1: kept pairs 180; MSE R 0.04525 [0.03335, 0.05937], L 0.05048 [0.04219, 0.05912], S 0.02342 [0.01937, 0.02793]; S as share of the better baseline (R) 0.517; D (S minus the better baseline, the study's statistic) -0.02183 [-0.02800, -0.01145]
+T1, fouled misses dropped: kept pairs 180; MSE R 0.04648 [0.03462, 0.06081], L 0.05037 [0.04202, 0.05893], S 0.02312 [0.01904, 0.02756]; S as share of the better baseline (R) 0.497; D (S minus the better baseline, the study's statistic) -0.02336 [-0.02868, -0.01252]

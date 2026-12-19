@@ -1,0 +1,170 @@
+== Leche Rio Breogan (1322) games [114234, 191313]
+  shots: {'events': 143, 'located': 140}
+  drives: {'events': 65, 'located': 65, 'with_end': 65}
+  passes: {'events': 406, 'located': 388, 'self_passes': 6, 'non_self': 400, 'non_self_located': 384, 'with_endFrame': 399, 'receivers_placed': 367, 'non_self_arrows': 361, 'assist_opportunities': 74, 'assist_opportunities_non_self': 74, 'linked_to_a_shot': 75, 'scored_off_pass': 33, 'assists': 32}
+  shots_provider_assisted: {'made': 34, 'linked_to_a_pass': 32, 'without_a_pass_in_5s': 2}
+  picks: {'events': 156, 'located': 156}
+  chances: {'events': 204, 'without_replay_frames': 0}
+  assist link notes: {'assisted_without_pass': 2}
+  receivers not placed: 39 {'frame_not_in_tracking': 18, 'no_end_frame': 7, 'no_receiver_id': 14}
+  gates: {'receiver_at_end_vs_event_location': {'compared': 364, 'median_ft': 2.18, 'p90_ft': 6.65, 'over_10ft': 14}, 'receiver_at_release_vs_event_location': {'compared': 367, 'median_ft': 0.0, 'max_ft': 0.01, 'over_3ft': 0}}
+  top shots: [(58474, 31), (28410, 23), (59107, 14)]
+  top drives: [(58474, 27), (59104, 17), (28410, 11)]
+  top passes: [(59104, 70), (58474, 69), (28410, 47)]
+  top picks: [(58474, 73), (59104, 52), (28410, 15)]
+  players 14, with season shot zones 14
+== Dreamland Gran Canaria (1328) games [114086, 188630]
+  shots: {'events': 130, 'located': 127}
+  drives: {'events': 78, 'located': 78, 'with_end': 78}
+  passes: {'events': 523, 'located': 518, 'self_passes': 9, 'non_self': 514, 'non_self_located': 510, 'with_endFrame': 514, 'receivers_placed': 490, 'non_self_arrows': 483, 'assist_opportunities': 66, 'assist_opportunities_non_self': 66, 'linked_to_a_shot': 68, 'scored_off_pass': 26, 'assists': 20}
+  shots_provider_assisted: {'made': 22, 'linked_to_a_pass': 20, 'without_a_pass_in_5s': 2}
+  picks: {'events': 147, 'located': 147}
+  chances: {'events': 184, 'without_replay_frames': 0}
+  assist link notes: {'assisted_without_pass': 2}
+  receivers not placed: 33 {'frame_not_in_tracking': 8, 'no_end_frame': 9, 'no_receiver_id': 16}
+  gates: {'receiver_at_end_vs_event_location': {'compared': 490, 'median_ft': 1.87, 'p90_ft': 5.61, 'over_10ft': 12}, 'receiver_at_release_vs_event_location': {'compared': 493, 'median_ft': 0.0, 'max_ft': 0.01, 'over_3ft': 0}}
+  top shots: [(15347, 19), (32336, 16), (59156, 15)]
+  top drives: [(15347, 18), (32336, 15), (59295, 13)]
+  top passes: [(35402, 54), (59295, 50), (59156, 49)]
+  top picks: [(59295, 31), (32336, 27), (15347, 22)]
+  players 16, with season shot zones 16
+== Casademont Zaragoza (1331) games [114234, 191313]
+  shots: {'events': 142, 'located': 140}
+  drives: {'events': 63, 'located': 63, 'with_end': 63}
+  passes: {'events': 488, 'located': 484, 'self_passes': 12, 'non_self': 476, 'non_self_located': 472, 'with_endFrame': 481, 'receivers_placed': 464, 'non_self_arrows': 452, 'assist_opportunities': 80, 'assist_opportunities_non_self': 78, 'linked_to_a_shot': 84, 'scored_off_pass': 43, 'assists': 38}
+  shots_provider_assisted: {'made': 43, 'linked_to_a_pass': 38, 'without_a_pass_in_5s': 5}
+  picks: {'events': 134, 'located': 134}
+  chances: {'events': 210, 'without_replay_frames': 2}
+  assist link notes: {'assisted_without_pass': 5, 'shot_names_shooter': 1}
+  receivers not placed: 24 {'frame_not_in_tracking': 8, 'no_end_frame': 7, 'no_receiver_id': 9}
+  gates: {'receiver_at_end_vs_event_location': {'compared': 463, 'median_ft': 1.62, 'p90_ft': 5.54, 'over_10ft': 10}, 'receiver_at_release_vs_event_location': {'compared': 468, 'median_ft': 0.0, 'max_ft': 0.01, 'over_3ft': 0}}
+  top shots: [(59205, 25), (35222, 21), (31739, 19)]
+  top drives: [(35222, 15), (31739, 14), (59205, 13)]
+  top passes: [(59207, 90), (31739, 89), (35222, 60)]
+  top picks: [(31739, 50), (59207, 45), (59208, 12)]
+  players 14, with season shot zones 14
+  orientation 114086 drives.endLoc|left: n 52, median 0.0 ft, within 3 ft 52/52, y negated median 11.16 ft
+  orientation 114086 drives.endLoc|right: n 32, median 0.0 ft, within 3 ft 32/32, y negated median 10.2 ft
+  orientation 114086 drives.location|left: n 52, median 0.0 ft, within 3 ft 52/52, y negated median 28.08 ft
+  orientation 114086 drives.location|right: n 32, median 0.0 ft, within 3 ft 32/32, y negated median 24.25 ft
+  orientation 114086 handoffs.location|left: n 29, median 2.4 ft, within 3 ft 20/29, y negated median 18.81 ft
+  orientation 114086 handoffs.location|right: n 20, median 2.6 ft, within 3 ft 14/20, y negated median 16.38 ft
+  orientation 114086 isolations.endLoc|left: n 12, median 0.0 ft, within 3 ft 12/12, y negated median 9.45 ft
+  orientation 114086 isolations.endLoc|right: n 7, median 0.0 ft, within 3 ft 7/7, y negated median 3.42 ft
+  orientation 114086 isolations.location|left: n 12, median 0.0 ft, within 3 ft 12/12, y negated median 26.25 ft
+  orientation 114086 isolations.location|right: n 7, median 0.0 ft, within 3 ft 7/7, y negated median 8.08 ft
+  orientation 114086 off_ball_screens.location|left: n 61, median 1.94 ft, within 3 ft 51/61, y negated median 23.08 ft
+  orientation 114086 off_ball_screens.location|right: n 54, median 2.09 ft, within 3 ft 43/54, y negated median 18.15 ft
+  orientation 114086 passes.passerLoc|left: n 265, median 0.0 ft, within 3 ft 265/265, y negated median 17.08 ft
+  orientation 114086 passes.passerLoc|right: n 244, median 0.0 ft, within 3 ft 244/244, y negated median 19.04 ft
+  orientation 114086 passes.receiverLoc|left: n 256, median 0.0 ft, within 3 ft 256/256, y negated median 20.42 ft
+  orientation 114086 passes.receiverLoc|right: n 236, median 0.0 ft, within 3 ft 236/236, y negated median 22.0 ft
+  orientation 114086 picks.location|left: n 75, median 2.82 ft, within 3 ft 42/75, y negated median 14.21 ft
+  orientation 114086 picks.location|right: n 70, median 3.25 ft, within 3 ft 29/70, y negated median 10.34 ft
+  orientation 114086 posts.endLoc|left: n 5, median 0.0 ft, within 3 ft 5/5, y negated median 13.7 ft
+  orientation 114086 posts.endLoc|right: n 7, median 0.0 ft, within 3 ft 7/7, y negated median 8.34 ft
+  orientation 114086 posts.location|left: n 5, median 0.0 ft, within 3 ft 5/5, y negated median 30.9 ft
+  orientation 114086 posts.location|right: n 7, median 0.0 ft, within 3 ft 7/7, y negated median 26.46 ft
+  orientation 114086 shots.location|left: n 61, median 0.0 ft, within 3 ft 61/61, y negated median 9.72 ft
+  orientation 114086 shots.location|right: n 74, median 0.0 ft, within 3 ft 74/74, y negated median 8.6 ft
+  orientation 114086 touches.endLoc|left: n 352, median 0.0 ft, within 3 ft 352/352, y negated median 15.89 ft
+  orientation 114086 touches.endLoc|right: n 332, median 0.0 ft, within 3 ft 332/332, y negated median 17.35 ft
+  orientation 114086 touches.location|left: n 349, median 0.0 ft, within 3 ft 349/349, y negated median 18.14 ft
+  orientation 114086 touches.location|right: n 327, median 0.0 ft, within 3 ft 327/327, y negated median 17.42 ft
+  orientation 114086 turnovers.location|left: n 13, median 0.0 ft, within 3 ft 13/13, y negated median 17.66 ft
+  orientation 114086 turnovers.location|right: n 15, median 0.0 ft, within 3 ft 15/15, y negated median 19.0 ft
+== replay 114086: clips 151, periods [1, 2, 3, 4], G7 {'possessions': 151, 'events_without_possession': [], 'points_disagree': []}, G1 {'events': {'H': 75, 'A': 97}, 'final': {'H': 75, 'A': 97}}, G2 {'1': 'home attacks left', '2': 'home attacks left', '3': 'home attacks right', '4': 'home attacks right'}, coverage uncovered [], kept {'1': 8276, '2': 7981, '3': 7054, '4': 7420}
+  orientation 114234 drives.endLoc|left: n 41, median 0.0 ft, within 3 ft 41/41, y negated median 8.3 ft
+  orientation 114234 drives.endLoc|right: n 29, median 0.0 ft, within 3 ft 29/29, y negated median 9.98 ft
+  orientation 114234 drives.location|left: n 41, median 0.0 ft, within 3 ft 41/41, y negated median 21.4 ft
+  orientation 114234 drives.location|right: n 29, median 0.0 ft, within 3 ft 29/29, y negated median 20.14 ft
+  orientation 114234 handoffs.location|left: n 24, median 2.02 ft, within 3 ft 20/24, y negated median 23.1 ft
+  orientation 114234 handoffs.location|right: n 22, median 2.31 ft, within 3 ft 17/22, y negated median 26.08 ft
+  orientation 114234 isolations.endLoc|left: n 3, median 0.0 ft, within 3 ft 3/3, y negated median 2.56 ft
+  orientation 114234 isolations.endLoc|right: n 12, median 0.0 ft, within 3 ft 12/12, y negated median 8.85 ft
+  orientation 114234 isolations.location|left: n 3, median 0.0 ft, within 3 ft 3/3, y negated median 16.1 ft
+  orientation 114234 isolations.location|right: n 12, median 0.0 ft, within 3 ft 12/12, y negated median 20.29 ft
+  orientation 114234 off_ball_screens.location|left: n 58, median 2.24 ft, within 3 ft 41/58, y negated median 20.37 ft
+  orientation 114234 off_ball_screens.location|right: n 46, median 2.21 ft, within 3 ft 37/46, y negated median 18.52 ft
+  orientation 114234 passes.passerLoc|left: n 231, median 0.0 ft, within 3 ft 231/231, y negated median 18.34 ft
+  orientation 114234 passes.passerLoc|right: n 217, median 0.0 ft, within 3 ft 217/217, y negated median 14.22 ft
+  orientation 114234 passes.receiverLoc|left: n 224, median 0.0 ft, within 3 ft 224/224, y negated median 21.02 ft
+  orientation 114234 passes.receiverLoc|right: n 203, median 0.0 ft, within 3 ft 203/203, y negated median 19.42 ft
+  orientation 114234 picks.location|left: n 76, median 3.23 ft, within 3 ft 27/76, y negated median 13.28 ft
+  orientation 114234 picks.location|right: n 66, median 3.21 ft, within 3 ft 25/66, y negated median 13.91 ft
+  orientation 114234 posts.endLoc|left: n 2, median 0.0 ft, within 3 ft 2/2, y negated median 14.97 ft
+  orientation 114234 posts.endLoc|right: n 3, median 0.0 ft, within 3 ft 3/3, y negated median 14.9 ft
+  orientation 114234 posts.location|left: n 2, median 0.0 ft, within 3 ft 2/2, y negated median 18.12 ft
+  orientation 114234 posts.location|right: n 3, median 0.0 ft, within 3 ft 3/3, y negated median 16.36 ft
+  orientation 114234 shots.location|left: n 68, median 0.0 ft, within 3 ft 68/68, y negated median 8.36 ft
+  orientation 114234 shots.location|right: n 72, median 0.0 ft, within 3 ft 72/72, y negated median 10.9 ft
+  orientation 114234 touches.endLoc|left: n 331, median 0.0 ft, within 3 ft 331/331, y negated median 15.0 ft
+  orientation 114234 touches.endLoc|right: n 308, median 0.0 ft, within 3 ft 308/308, y negated median 13.37 ft
+  orientation 114234 touches.location|left: n 313, median 0.0 ft, within 3 ft 313/313, y negated median 16.02 ft
+  orientation 114234 touches.location|right: n 289, median 0.0 ft, within 3 ft 289/289, y negated median 17.2 ft
+  orientation 114234 turnovers.location|left: n 23, median 0.0 ft, within 3 ft 23/23, y negated median 14.98 ft
+  orientation 114234 turnovers.location|right: n 14, median 0.0 ft, within 3 ft 14/14, y negated median 11.75 ft
+== replay 114234: clips 166, periods [1, 2, 3, 4], G7 {'possessions': 166, 'events_without_possession': [], 'points_disagree': []}, G1 {'events': {'H': 84, 'A': 88}, 'final': {'H': 84, 'A': 88}}, G2 {'1': 'home attacks right', '2': 'home attacks right', '3': 'home attacks left', '4': 'home attacks left'}, coverage uncovered [], kept {'1': 5544, '2': 5700, '3': 6164, '4': 6635}
+  orientation 188630 drives.endLoc|left: n 36, median 0.0 ft, within 3 ft 36/36, y negated median 9.22 ft
+  orientation 188630 drives.endLoc|right: n 26, median 0.0 ft, within 3 ft 26/26, y negated median 9.36 ft
+  orientation 188630 drives.location|left: n 36, median 0.0 ft, within 3 ft 36/36, y negated median 27.7 ft
+  orientation 188630 drives.location|right: n 26, median 0.0 ft, within 3 ft 26/26, y negated median 16.21 ft
+  orientation 188630 handoffs.location|left: n 20, median 2.73 ft, within 3 ft 13/20, y negated median 16.16 ft
+  orientation 188630 handoffs.location|right: n 17, median 2.2 ft, within 3 ft 15/17, y negated median 18.35 ft
+  orientation 188630 isolations.endLoc|left: n 8, median 0.0 ft, within 3 ft 8/8, y negated median 16.31 ft
+  orientation 188630 isolations.endLoc|right: n 14, median 0.0 ft, within 3 ft 14/14, y negated median 14.63 ft
+  orientation 188630 isolations.location|left: n 8, median 0.0 ft, within 3 ft 8/8, y negated median 25.17 ft
+  orientation 188630 isolations.location|right: n 14, median 0.0 ft, within 3 ft 14/14, y negated median 31.78 ft
+  orientation 188630 off_ball_screens.location|left: n 62, median 2.29 ft, within 3 ft 48/62, y negated median 17.89 ft
+  orientation 188630 off_ball_screens.location|right: n 50, median 2.4 ft, within 3 ft 37/50, y negated median 21.43 ft
+  orientation 188630 passes.passerLoc|left: n 229, median 0.0 ft, within 3 ft 229/229, y negated median 12.48 ft
+  orientation 188630 passes.passerLoc|right: n 235, median 0.0 ft, within 3 ft 235/235, y negated median 17.12 ft
+  orientation 188630 passes.receiverLoc|left: n 224, median 0.0 ft, within 3 ft 224/224, y negated median 20.39 ft
+  orientation 188630 passes.receiverLoc|right: n 222, median 0.0 ft, within 3 ft 222/222, y negated median 21.96 ft
+  orientation 188630 picks.location|left: n 64, median 2.81 ft, within 3 ft 43/64, y negated median 16.14 ft
+  orientation 188630 picks.location|right: n 77, median 3.0 ft, within 3 ft 39/77, y negated median 14.36 ft
+  orientation 188630 posts.endLoc|left: n 11, median 0.0 ft, within 3 ft 11/11, y negated median 6.82 ft
+  orientation 188630 posts.endLoc|right: n 13, median 0.0 ft, within 3 ft 13/13, y negated median 8.2 ft
+  orientation 188630 posts.location|left: n 11, median 0.0 ft, within 3 ft 11/11, y negated median 23.74 ft
+  orientation 188630 posts.location|right: n 13, median 0.0 ft, within 3 ft 13/13, y negated median 24.24 ft
+  orientation 188630 shots.location|left: n 65, median 0.0 ft, within 3 ft 65/65, y negated median 8.42 ft
+  orientation 188630 shots.location|right: n 63, median 0.0 ft, within 3 ft 63/63, y negated median 10.12 ft
+  orientation 188630 touches.endLoc|left: n 312, median 0.0 ft, within 3 ft 312/312, y negated median 12.31 ft
+  orientation 188630 touches.endLoc|right: n 311, median 0.0 ft, within 3 ft 311/311, y negated median 16.3 ft
+  orientation 188630 touches.location|left: n 301, median 0.0 ft, within 3 ft 301/301, y negated median 17.66 ft
+  orientation 188630 touches.location|right: n 302, median 0.0 ft, within 3 ft 302/302, y negated median 18.2 ft
+  orientation 188630 turnovers.location|left: n 8, median 0.0 ft, within 3 ft 8/8, y negated median 27.3 ft
+  orientation 188630 turnovers.location|right: n 10, median 0.0 ft, within 3 ft 10/10, y negated median 12.07 ft
+== replay 188630: clips 143, periods [1, 2, 3, 4], G7 {'possessions': 143, 'events_without_possession': [], 'points_disagree': []}, G1 {'events': {'H': 91, 'A': 69}, 'final': {'H': 91, 'A': 69}}, G2 {'1': 'home attacks left', '2': 'home attacks left', '3': 'home attacks right', '4': 'home attacks right'}, coverage uncovered [], kept {'1': 5716, '2': 6387, '3': 5950, '4': 6334}
+  orientation 191313 drives.endLoc|left: n 38, median 0.0 ft, within 3 ft 38/38, y negated median 9.04 ft
+  orientation 191313 drives.endLoc|right: n 20, median 0.0 ft, within 3 ft 20/20, y negated median 8.22 ft
+  orientation 191313 drives.location|left: n 38, median 0.0 ft, within 3 ft 38/38, y negated median 19.36 ft
+  orientation 191313 drives.location|right: n 20, median 0.0 ft, within 3 ft 20/20, y negated median 28.6 ft
+  orientation 191313 handoffs.location|left: n 17, median 2.52 ft, within 3 ft 11/17, y negated median 20.03 ft
+  orientation 191313 handoffs.location|right: n 12, median 2.21 ft, within 3 ft 10/12, y negated median 21.28 ft
+  orientation 191313 isolations.endLoc|left: n 7, median 0.0 ft, within 3 ft 7/7, y negated median 24.02 ft
+  orientation 191313 isolations.endLoc|right: n 17, median 0.0 ft, within 3 ft 17/17, y negated median 9.46 ft
+  orientation 191313 isolations.location|left: n 7, median 0.0 ft, within 3 ft 7/7, y negated median 34.02 ft
+  orientation 191313 isolations.location|right: n 17, median 0.0 ft, within 3 ft 17/17, y negated median 27.34 ft
+  orientation 191313 off_ball_screens.location|left: n 46, median 2.31 ft, within 3 ft 36/46, y negated median 19.21 ft
+  orientation 191313 off_ball_screens.location|right: n 41, median 2.26 ft, within 3 ft 26/41, y negated median 17.52 ft
+  orientation 191313 passes.passerLoc|left: n 214, median 0.0 ft, within 3 ft 214/214, y negated median 15.57 ft
+  orientation 191313 passes.passerLoc|right: n 210, median 0.0 ft, within 3 ft 210/210, y negated median 19.49 ft
+  orientation 191313 passes.receiverLoc|left: n 208, median 0.0 ft, within 3 ft 208/208, y negated median 21.49 ft
+  orientation 191313 passes.receiverLoc|right: n 200, median 0.0 ft, within 3 ft 200/200, y negated median 22.78 ft
+  orientation 191313 picks.location|left: n 75, median 2.65 ft, within 3 ft 50/75, y negated median 12.08 ft
+  orientation 191313 picks.location|right: n 73, median 3.26 ft, within 3 ft 29/73, y negated median 13.55 ft
+  orientation 191313 posts.endLoc|left: n 3, median 0.0 ft, within 3 ft 3/3, y negated median 32.12 ft
+  orientation 191313 posts.endLoc|right: n 1, median 0.0 ft, within 3 ft 1/1, y negated median 26.52 ft
+  orientation 191313 posts.location|left: n 3, median 0.0 ft, within 3 ft 3/3, y negated median 32.68 ft
+  orientation 191313 posts.location|right: n 1, median 0.0 ft, within 3 ft 1/1, y negated median 27.22 ft
+  orientation 191313 shots.location|left: n 75, median 0.0 ft, within 3 ft 75/75, y negated median 12.02 ft
+  orientation 191313 shots.location|right: n 65, median 0.0 ft, within 3 ft 65/65, y negated median 11.08 ft
+  orientation 191313 touches.endLoc|left: n 306, median 0.0 ft, within 3 ft 306/306, y negated median 13.69 ft
+  orientation 191313 touches.endLoc|right: n 294, median 0.0 ft, within 3 ft 294/294, y negated median 18.87 ft
+  orientation 191313 touches.location|left: n 295, median 0.0 ft, within 3 ft 295/295, y negated median 18.2 ft
+  orientation 191313 touches.location|right: n 276, median 0.0 ft, within 3 ft 276/276, y negated median 19.55 ft
+  orientation 191313 turnovers.location|left: n 9, median 0.0 ft, within 3 ft 9/9, y negated median 8.8 ft
+  orientation 191313 turnovers.location|right: n 14, median 0.0 ft, within 3 ft 14/14, y negated median 25.6 ft
+== replay 191313: clips 153, periods [1, 2, 3, 4], G7 {'possessions': 153, 'events_without_possession': [], 'points_disagree': []}, G1 {'events': {'H': 94, 'A': 95}, 'final': {'H': 94, 'A': 95}}, G2 {'1': 'home attacks left', '2': 'home attacks left', '3': 'home attacks right', '4': 'home attacks right'}, coverage uncovered [], kept {'1': 6099, '2': 7179, '3': 6058, '4': 8296}
+total written: 9778772 bytes (9.33 MB)

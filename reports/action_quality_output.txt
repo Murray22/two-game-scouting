@@ -1,0 +1,148 @@
+ACTION_QUALITY run. Spec ACTION_QUALITY_SCOPE.md at db797be. aq_links.py blob 8866af8d06d31df6f476f0499fa1628d415931f8 (6ea3f27).
+seed 20261009, 2000 game-clustered bootstrap draws, games (sorted): ['114086', '114099', '114169', '114234', '114243', '178442', '179612', '184439', '188630', '191313']
+
+== SAMPLE CHAIN (expected from the spec in brackets; a difference of more than 2 is a STOP)
+  all shots                                      1459   [1459]
+  touchId present                                1378   [1378]
+  shotQuality, location, shot type non-null      1358   [1358]
+  half-court (chance.transition false)           1159   [1159]
+  not a second chance                            1060   [1060]
+  label counts in the final sample: {'PNR': 370, 'DRV_SELF': 201, 'NONE': 181, 'OBS': 86, 'DRV_KICK': 61, 'ISO': 56, 'POST': 55, 'HAND': 50}
+  ACT 567 (spec 567), NONE 181 (spec 181), OTHER 312 (spec 312)
+  NONE per game: {'114086': 10, '114099': 29, '114169': 15, '114234': 14, '114243': 18, '178442': 15, '179612': 24, '184439': 13, '188630': 16, '191313': 27}
+  per game, all labels:
+gid       114086  114099  114169  114234  114243  178442  179612  184439  188630  191313
+label                                                                                   
+DRV_KICK      12       4       4       7       7       6       8       5       7       1
+DRV_SELF      24      14      23      22      24      20      17      19      17      21
+HAND           8       2       6       3       7       8       3       7       4       2
+ISO            5       5       8       3       3       4       8       2       8      10
+NONE          10      29      15      14      18      15      24      13      16      27
+OBS            6      13      11       8      10      11       6       9       5       7
+PNR           22      37      44      33      33      52      36      50      31      32
+POST           5       6       3       2       7       8       3       4      15       2
+  by two/three:
+b_three   three  two
+label               
+DRV_KICK     32   29
+DRV_SELF      1  200
+HAND         29   21
+ISO          31   25
+NONE        105   76
+OBS          64   22
+PNR         161  209
+POST          5   50
+
+== GATES
+  primary needs ACT >= 300 (567), NONE >= 100 (181), NONE >= 5 in at least 8 games (10 of 10): PASS
+  positivity: share of ACT shots whose cell holds >= 10 NONE shots = 0.764 (gate >= 0.70, spec expects 0.764): PASS
+  family sizes (each needs >= 50 for its own test): {'PNR': 370, 'OBS': 86, 'HAND': 50, 'DRV_KICK': 61, 'DRV_SELF': 201, 'ISO': 56, 'POST': 55}
+
+== DESCRIPTIVE ONLY (unadjusted; no test): n and mean shotQuality by label in the final sample
+            n  mean_shotQuality
+label                          
+DRV_KICK   61             46.06
+DRV_SELF  201             38.53
+HAND       50             38.52
+ISO        56             36.32
+NONE      181             43.33
+OBS        86             38.59
+PNR       370             41.51
+POST       55             42.72
+
+== PRIMARY: OLS shotQuality ~ BASE + ACT + OTHER; gamma_ACT (points)
+  [P] n=1060, draws failed 0 of 2000 (0.00%)
+    gamma_ACT              est   -1.235  95% CI [  -4.141,   +1.653]  SE 1.493  MDE 4.180  p 0.4190
+    BASE coefficients (standardised numerics): const +36.94, dist -16.46, dist2 +4.53, ang -0.08, three +3.71, CS +11.01, FLOATER -1.79, OFFMOVE +5.99, POSTMISC -2.36, PULLUP +6.86, RIMOTHER +25.32, SIDESTEP +7.35, act -1.23, oth -6.54
+    DETECTED (95% CI excludes 0): False.  Planning MDE in the spec was 3.79 points; realised MDE 4.18 points.
+
+== S1: per family vs NONE (OLS, one dummy per family)
+  [S1] n=1060, draws failed 0 of 2000 (0.00%)
+    PNR                    est   -2.071  95% CI [  -5.265,   +1.059]  SE 1.619  MDE 4.534  p 0.2090
+    OBS                    est   -0.626  95% CI [  -3.842,   +3.049]  SE 1.751  MDE 4.903  p 0.7550
+    HAND                   est   -1.480  95% CI [  -4.789,   +1.750]  SE 1.651  MDE 4.624  p 0.3730
+    DRV_KICK               est   +1.481  95% CI [  -1.175,   +4.333]  SE 1.389  MDE 3.890  p 0.2540
+    DRV_SELF               est   -9.138  95% CI [ -12.132,   -6.132]  SE 1.525  MDE 4.270  p 0.0005
+    ISO                    est   -2.714  95% CI [  -7.344,   +1.166]  SE 2.147  MDE 6.011  p 0.1660
+    POST                   est   -3.645  95% CI [  -8.529,   -0.139]  SE 2.151  MDE 6.023  p 0.0390
+    planning MDEs in the spec: PNR 4.03, DRV_SELF 4.55, OBS 5.81, DRV_KICK 6.57, ISO 6.79, POST 6.83, HAND 7.09
+
+== S3: through defender distance. Add closestDefDist (ft) to BASE.
+  [P+cdd] n=1060, draws failed 0 of 2000 (0.00%)
+    gamma_ACT_with_cdd     est   -1.205  95% CI [  -4.015,   +1.711]  SE 1.478  MDE 4.139  p 0.4280
+  S3 estimand D = gamma_ACT(BASE) - gamma_ACT(BASE + closestDefDist), points:
+    D                      est   -0.030  95% CI [  -0.491,   +0.446]  SE 0.245  MDE 0.685  p 0.9100
+    primary not detected, so the share D / gamma_ACT is not reported (spec).
+  [S1+cdd] n=1060, draws failed 0 of 2000 (0.00%)
+  per family with defender distance (for Figure 2):
+    PNR                    est   -1.936  95% CI [  -5.230,   +1.247]  SE 1.652  MDE 4.627  p 0.2440
+    OBS                    est   -0.858  95% CI [  -4.113,   +2.817]  SE 1.788  MDE 5.006  p 0.6610
+    HAND                   est   -0.921  95% CI [  -4.136,   +2.301]  SE 1.662  MDE 4.654  p 0.5970
+    DRV_KICK               est   +0.954  95% CI [  -1.210,   +3.072]  SE 1.103  MDE 3.089  p 0.3930
+    DRV_SELF               est   -8.831  95% CI [ -11.528,   -6.015]  SE 1.410  MDE 3.949  p 0.0005
+    ISO                    est   -1.104  95% CI [  -4.950,   +2.067]  SE 1.773  MDE 4.963  p 0.5360
+    POST                   est   -2.737  95% CI [  -8.343,   +0.983]  SE 2.442  MDE 6.839  p 0.1770
+
+== S4: make/miss. Logistic made ~ BASE + ACT + OTHER; log-odds for ACT
+  [S4] n=1060, draws failed 1 of 2000 (0.05%), non-converged 0; full-sample logit converged=True in 6 iterations
+    logOR_ACT              est   -0.119  95% CI [  -0.474,   +0.250]  SE 0.184  MDE 0.516  p 0.5383
+    OR 0.887  95% CI [0.623, 1.284]; MDE OR outside [0.597, 1.675] (planning approximation in the spec: OR 1.75)
+
+== S5: pick-and-roll coverage (bhrDefType of the labelled pick): over vs all others, inside the full family model
+    labelled-pick bhrDefType among PNR-labelled shots in the sample: {'over': 272, 'switch': 48, 'under': 46, 'ice': 3, 'blitz': 1}
+    PNR_over 272, PNR_other 98 (both sides need >= 50)
+  [S5] n=1060, draws failed 0 of 2000 (0.00%)
+    over - other (PNR)     est   -0.985  95% CI [  -3.188,   +1.315]  SE 1.142  MDE 3.199  p 0.3630
+
+== S6: closeout overlay (closeout on the shooter's own touch T0, same chance, 0 < release - closeout start <= 200 frames)
+    closeout-overlay shots in the sample: 329 (spec: 332 by the p19 count); without 731
+  [S6] n=1060, draws failed 0 of 2000 (0.00%)
+    closeout overlay       est   -1.641  95% CI [  -3.222,   +0.268]  SE 0.888  MDE 2.485  p 0.0940
+    (model also contains ACT and OTHER; gamma_ACT in this model: -1.196)
+
+== S2: transition. Transition-chance shots (any label, not second-chance) vs half-court NONE, BASE
+    transition shots 199 (spec: 199 before the second-chance exclusion), half-court NONE 181
+  [S2] n=380, draws failed 0 of 2000 (0.00%)
+    transition vs NONE     est   +3.007  95% CI [  +0.249,   +5.695]  SE 1.401  MDE 3.922  p 0.0290
+
+== BENJAMINI-HOCHBERG at q = 0.05 across the secondary tests (primary excluded)
+    12 tests
+    S1 PNR                               est   -2.071  p 0.2090  BH-adjusted p 0.4180  not rejected
+    S1 OBS                               est   -0.626  p 0.7550  BH-adjusted p 0.8236  not rejected
+    S1 HAND                              est   -1.480  p 0.3730  BH-adjusted p 0.4973  not rejected
+    S1 DRV_KICK                          est   +1.481  p 0.2540  BH-adjusted p 0.4354  not rejected
+    S1 DRV_SELF                          est   -9.138  p 0.0005  BH-adjusted p 0.0060  REJECT
+    S1 ISO                               est   -2.714  p 0.1660  BH-adjusted p 0.3984  not rejected
+    S1 POST                              est   -3.645  p 0.0390  BH-adjusted p 0.1560  not rejected
+    S2 transition vs NONE                est   +3.007  p 0.0290  BH-adjusted p 0.1560  not rejected
+    S3 D (through defender distance)     est   -0.030  p 0.9100  BH-adjusted p 0.9100  not rejected
+    S4 make/miss logOR ACT               est   -0.119  p 0.5383  BH-adjusted p 0.6459  not rejected
+    S5 PNR over vs other                 est   -0.985  p 0.3630  BH-adjusted p 0.4973  not rejected
+    S6 closeout overlay                  est   -1.641  p 0.0940  BH-adjusted p 0.2820  not rejected
+
+== ROBUSTNESS (reported with CI, outside the BH family). Each refits the primary model on its own sample/standardisation.
+  [R1 BASE without shot type] n=1060, draws failed 0 of 2000 (0.00%)
+    R1 BASE without shot type: ACT 567, NONE 181, OTHER 312
+    gamma_ACT              est   -2.199  95% CI [  -5.394,   +0.830]  SE 1.594  MDE 4.463  p 0.1640
+  [R2 exactly one qualifying family] n=568, draws failed 0 of 2000 (0.00%)
+    R2 exactly one qualifying family: ACT 293, NONE 181, OTHER 94
+    gamma_ACT              est   +0.029  95% CI [  -2.487,   +3.071]  SE 1.402  MDE 3.925  p 0.9450
+    R3 cells with >= 10 ACT and >= 10 NONE: ['CS_3', 'LAYUP_2', 'OFFMOVE_3', 'PULLUP_3', 'RIMOTHER_2']
+  [R3 common support] n=754, draws failed 0 of 2000 (0.00%)
+    R3 common support: ACT 433, NONE 151, OTHER 170
+    gamma_ACT              est   -2.036  95% CI [  -5.597,   +1.434]  SE 1.846  MDE 5.169  p 0.2870
+    R4 window 6 s: sample chain [1459, 1378, 1358, 1159, 1060]
+  [R4 window 6 s] n=1060, draws failed 0 of 2000 (0.00%)
+    R4 window 6 s: ACT 562, NONE 192, OTHER 306
+    gamma_ACT              est   -1.010  95% CI [  -3.583,   +1.588]  SE 1.342  MDE 3.759  p 0.4670
+    R4 window 10 s: sample chain [1459, 1378, 1358, 1159, 1060]
+  [R4 window 10 s] n=1060, draws failed 0 of 2000 (0.00%)
+    R4 window 10 s: ACT 567, NONE 181, OTHER 312
+    gamma_ACT              est   -1.235  95% CI [  -4.141,   +1.653]  SE 1.493  MDE 4.180  p 0.4190
+    R5 T-2 included: sample chain [1459, 1378, 1358, 1159, 1060]; label counts {'PNR': 432, 'DRV_SELF': 201, 'NONE': 102, 'OBS': 86, 'DRV_KICK': 70, 'POST': 58, 'ISO': 56, 'HAND': 55}
+  [R5 T-2 included] n=1060, draws failed 0 of 2000 (0.00%)
+    R5 T-2 included: ACT 643, NONE 102, OTHER 315
+    gamma_ACT              est   -0.558  95% CI [  -3.588,   +2.072]  SE 1.414  MDE 3.961  p 0.7120
+
+figures written: action_quality_forest.png action_quality_through_distance.png
+DONE

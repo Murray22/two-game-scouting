@@ -1,0 +1,13 @@
+shots 1459 release frame present in tracking file: 1459 with 10 players tracked at that frame: 1458
+event location null: 26
+linked rows 1433
+event location vs tracking shooter position at startFrame (ft): same-orientation err p50/p90 {0.5: 27.41, 0.9: 80.77} | sign of x matches tracking: 0.496
+closest-defender distance: event vs recomputed from tracking nearest opponent: corr 0.909 median abs diff 0.0 p90 abs diff 0.0 mean(event - tracking) 0.1
+closest defender id agrees: 0.994
+at release: shooter extrapolated (isDetected=0): 0.073 | nearest tracked defender extrapolated: 0.056 | either: 0.122 | both detected: 0.878
+predError at release: shooter mean 1.38 nearest defender mean 1.09 ; share of shots where nearest-defender predErr>3 ft: 0.018  shooter predErr>3: 0.041
+event closestDefDist < predError-combined? share of shots with closestDefDist <= 3 ft: 0.372
+ball z at release (ft):  {'count': 1433.0, 'mean': 8.64, 'std': 1.13, 'min': 1.19, '25%': 7.89, '50%': 8.68, '75%': 9.43, 'max': 12.53}
+orientation-resolved (min of same/flipped) location err p50/p90/max: {0.5: 0.0, 0.9: 0.0} 2.88
+closestDefDist |event - tracking| > 0.01 ft: 86 of 1433 ; >1 ft: 28 ; id disagree rows: 8
+closestDefDist event p50/p90 of the 'differ' rows: [{'ev_closest_dist': 11.0, 'trk_closest_dist': 12.97}, {'ev_closest_dist': 3.56, 'trk_closest_dist': 2.6}, {'ev_closest_dist': 18.57, 'trk_closest_dist': 18.26}, {'ev_closest_dist': 35.09, 'trk_closest_dist': 9.74}, {'ev_closest_dist': 9.58, 'trk_closest_dist': 10.44}, {'ev_closest_dist': 8.73, 'trk_closest_dist': 7.38}, {'ev_closest_dist': 2.4, 'trk_closest_dist': 2.2}, {'ev_closest_dist': 4.92, 'trk_closest_dist': 3.29}]

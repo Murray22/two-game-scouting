@@ -1,0 +1,37 @@
+{
+  "name": "scouting-report-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Silent 3-minute cut for the two-game scouting report entry (Remotion); Steve records the voice",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "data": "node checks/make-data.mjs",
+    "captures": "node checks/capture.mjs",
+    "dev": "npm run data && remotion studio src/index.ts",
+    "typecheck": "tsc",
+    "narration": "node checks/make-narration.mjs",
+    "check": "npm run data && node checks/run.mjs",
+    "retime": "node checks/retime.mjs",
+    "animatic": "npm run data && mkdir -p $HOME/.cache/wt-cup-basketball/tmp && TMPDIR=$HOME/.cache/wt-cup-basketball/tmp remotion render src/index.ts Main3 out/animatic3.mp4 --scale=0.5 --concurrency=2 --crf=26",
+    "silent3": "npm run data && mkdir -p $HOME/.cache/wt-cup-basketball/tmp && TMPDIR=$HOME/.cache/wt-cup-basketball/tmp remotion render src/index.ts Main3 out/silent_cut_3min.mp4 --concurrency=2 --crf=18",
+    "voiced3": "npm run data && mkdir -p $HOME/.cache/wt-cup-basketball/tmp && TMPDIR=$HOME/.cache/wt-cup-basketball/tmp remotion render src/index.ts Voiced3 out/voiced_3min.mp4 --concurrency=2 --crf=18",
+    "review": "bash checks/review.sh"
+  },
+  "dependencies": {
+    "@fontsource/dm-mono": "5.2.7",
+    "@fontsource/dm-sans": "5.2.8",
+    "@fontsource/outfit": "5.2.8",
+    "@remotion/bundler": "4.0.525",
+    "@remotion/cli": "4.0.525",
+    "@remotion/renderer": "4.0.525",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.525"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "playwright-core": "1.52.0",
+    "typescript": "5.9.3"
+  }
+}

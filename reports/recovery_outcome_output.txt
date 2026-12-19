@@ -1,0 +1,77 @@
+RECOVERY_OUTCOME run; spec RECOVERY_OUTCOME_SCOPE.md @0696544
+seed=20261009 n_boot=2000
+
+== SAMPLE CHAIN ==
+  1 build_jumper_dataset: n=691  (catch-and-shoot=372, dribble-created=316, other=3)
+  2 family in {C&S, dribble-created}: n=688  (catch-and-shoot=372, dribble-created=316, other=0)
+  3 d_rel and d_m05 non-null: n=687  (catch-and-shoot=372, dribble-created=315, other=0)
+  4a merged one-to-one on shotId=id: n=687  (catch-and-shoot=372, dribble-created=315, other=0)
+  (merge lost 0 rows)
+  4b outcome, distance, three non-null  = ANALYSIS SAMPLE: n=687  (catch-and-shoot=372, dribble-created=315, other=0)
+  games: 10; shots per game: 114086:59, 114099:74, 114169:67, 114234:64, 114243:64, 178442:79, 179612:77, 184439:70, 188630:56, 191313:77
+  make rate overall: 238 of 687 = 0.3464
+  make rate catch-and-shoot: 128 of 372 = 0.3441
+  make rate dribble-created: 110 of 315 = 0.3492
+  R05 (ft): mean=2.3254 sd(ddof=0)=2.1611 min=-5.156 max=7.635
+  corr(R05, d_rel)=0.1363  corr(R05, d_m05)=0.6662
+  shotQuality non-null: 687
+
+== PRIMARY: logit P(made) = BASE + beta * R05_z ==
+  Newton-Raphson iterations=5 converged=True  max|score| at solution=1.42e-14
+  standardisation constants (mean, sd): d_rel=(5.4971, 2.8866); distance=(21.7524, 4.6275); distance_sq=(494.5815, 182.4855); R05=(2.3254, 2.1611)
+               const -0.7551
+             d_rel_z +0.1561
+          distance_z -0.1604
+       distance_sq_z -0.0528
+               three +0.2195
+     catch_and_shoot -0.0879
+               R05_z +0.0076
+  bootstrap draws=2000 failed=0 (0.00%)
+  PRIMARY OR per SD of R05: beta=+0.0076  OR=1.0077  bootstrap SE=0.1200  95% CI beta=[-0.2464, +0.2387]  OR CI=[0.7816, 1.2696]  p=0.9770  detected=no
+  MDE = 2.8 x SE = 0.3359 log-odds -> OR in [0.7147, 1.3992]
+  SD of R05 (ft, ddof=0) = 2.1611
+  DETECTED: NO (not detected)
+
+== S1: leave-one-game-out held-out log loss ==
+  fold fits non-converged: 0 of 20
+  pooled mean log loss: naive=0.64731  BASE=0.65209  BASE+R05=0.65423
+  difference (BASE+R05 minus BASE) = +0.002139   (BASE minus naive = +0.004779)
+  bootstrap SE=0.000648  95% CI=[+0.000984, +0.003419]  p=0.0005  improvement detected=no  (worsening detected=YES)
+  per-game mean diff: 114086:+0.0017, 114099:+0.0001, 114169:+0.0038, 114234:+0.0012, 114243:+0.0030, 178442:+0.0057, 179612:+0.0002, 184439:+0.0006, 188630:+0.0003, 191313:+0.0041
+
+== S2: OLS shotQuality (0-100) on BASE + R05_z ==
+  rows=687  failed draws=0
+               const +37.4009
+             d_rel_z +4.6121
+          distance_z -0.2328
+       distance_sq_z -3.6210
+               three -1.0717
+     catch_and_shoot -0.9452
+               R05_z +2.3378
+  S2 shotQuality points per SD of R05: coef=+2.3378  bootstrap SE=0.2389  95% CI=[+1.8042, +2.7313]  p=0.0005  detected=YES
+
+== S3: by family ==
+  iterations=5 converged=True failed draws=0
+  S3 C&S OR per SD: beta=-0.0600  OR=0.9418  bootstrap SE=0.1359  95% CI beta=[-0.3354, +0.1771]  OR CI=[0.7151, 1.1937]  p=0.6110  detected=no
+  S3 dribble OR per SD: beta=+0.1507  OR=1.1626  bootstrap SE=0.2072  95% CI beta=[-0.2120, +0.5967]  OR CI=[0.8089, 1.8162]  p=0.4360  detected=no
+  n catch-and-shoot = 372
+  n dribble-created = 315
+
+== S4: detected-only (shooter and nearest defender isDetected==1 at release-12 and release) ==
+  shots detected at both frames: 648 of 687  (C&S 355, dribble 293)
+  games present: 10; make rate 222 of 648
+  iterations=5 converged=True; R05 sd over S4 subset=2.1171
+  failed draws=0
+  S4 OR per SD: beta=+0.0041  OR=1.0041  bootstrap SE=0.1073  95% CI beta=[-0.2102, +0.2119]  OR CI=[0.8105, 1.2360]  p=0.9920  detected=no
+  (primary for comparison: OR=1.0077; sign agrees=True; S4 detected=no)
+
+== BENJAMINI-HOCHBERG, q=0.05, family of 5 ==
+           S1  p=0.0005  BH-adjusted=0.0013  rejected=YES
+           S2  p=0.0005  BH-adjusted=0.0013  rejected=YES
+   S3_dribble  p=0.4360  BH-adjusted=0.7267  rejected=no
+       S3_C&S  p=0.6110  BH-adjusted=0.7637  rejected=no
+           S4  p=0.9920  BH-adjusted=0.9920  rejected=no
+
+quintile make rates (raw): -0.55ft:0.377 (n=138), 1.03ft:0.350 (n=137), 2.14ft:0.350 (n=137), 3.53ft:0.314 (n=137), 5.47ft:0.341 (n=138)
+
+figures written: figures/recovery_outcome_bootstrap.png, figures/recovery_outcome_quintiles.png

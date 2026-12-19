@@ -1,0 +1,7 @@
+t6_pooled_rates output (descriptive, after the run; see the spec-flaw note in TWO_GAME_RECOVERY_SCOPE.md)
+pool: 205 players with tracked offensive possessions and a season picks row; tracked games 10
+season: 17634 handler picks / 181637 possessions played = 0.0971 per possession
+tracked, all picks: 0.1877 per possession (8096 tracked possessions)
+tracked, direct picks: 0.1017 per possession
+tracked, direct and not a handoff pick: 0.0952 per possession
+ratio tracked all / season: 1.93

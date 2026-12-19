@@ -1,0 +1,44 @@
+event tables and row counts (10 games):
+  shots                1459
+  chances              2055
+  possessions          1564
+  touches              6662
+  passes               4786
+  dribbles            13962
+  picks                1520
+  drives                660
+  handoffs              417
+  off_ball_screens     1103
+  closeouts             601
+  isolations            180
+  posts                 105
+
+(1) shots: touchId and chanceId
+  shots 1459 | touchId null 81 | touchId found in touches 1378 | chanceId null 0
+  shots with no touchId: shotType {'layup': 51, 'jumper': 13, 'post': 5, 'floater': 5, 'heave': 1} | complexShotType {'tip': 31, 'layup': 20, 'dribblePullUp': 12, 'hook': 5, 'floater': 5, 'leaner': 1, 'heave': 1}
+  shot touch: shooter == touch player 1.0 | same chanceId 1.0 | release inside touch frames 0.9927 | shots per touch {1: 1378}
+
+(2) each action table: touchId fill, touchId resolves to a touch, same chanceId as that touch, rows on a shooter's touch
+  picks            .touchId    rows  1520 | non-null  1507 (0.991) | resolves 1.000 | chanceId agrees with touch's chance 1.000 (0 disagree) | on a shot's touch 357
+  handoffs         .touchId    rows   417 | non-null   408 (0.978) | resolves 1.000 | chanceId agrees with touch's chance 1.000 (0 disagree) | on a shot's touch 88
+  off_ball_screens .touchId    rows  1103 | non-null   641 (0.581) | resolves 1.000 | chanceId agrees with touch's chance 1.000 (0 disagree) | on a shot's touch 175
+  off_ball_screens .scrTouchId rows  1103 | non-null   114 (0.103) | resolves 1.000 | chanceId agrees with touch's chance 1.000 (0 disagree) | on a shot's touch 41
+  drives           .touchId    rows   660 | non-null   660 (1.000) | resolves 0.998 | chanceId agrees with touch's chance 0.955 (30 disagree) | on a shot's touch 333
+  isolations       .touchId    rows   180 | non-null   180 (1.000) | resolves 1.000 | chanceId agrees with touch's chance 0.989 (2 disagree) | on a shot's touch 103
+  posts            .touchId    rows   105 | non-null   105 (1.000) | resolves 1.000 | chanceId agrees with touch's chance 1.000 (0 disagree) | on a shot's touch 57
+  closeouts        .touchId    rows   601 | non-null   600 (0.998) | resolves 1.000 | chanceId agrees with touch's chance 0.992 (5 disagree) | on a shot's touch 390
+
+(3) the corrupt-touchId class: action rows whose touchId resolves to a touch in a DIFFERENT chance (cross-period links)
+  drives: 29 rows, ids ['drive-114234-3-0', 'drive-114234-3-9', 'drive-114234-4-0', 'drive-114169-2-12', 'drive-114169-3-8', 'drive-114169-4-8']
+  isolations: 2 rows, ids ['isolation-178442-3-4', 'isolation-179612-4-7']
+  closeouts: 5 rows, ids ['closeout-114169-1-10', 'closeout-114099-1-1', 'closeout-114099-1-7', 'closeout-184439-2-3', 'closeout-184439-3-1']
+  Rule that follows: a link needs touchId AND chanceId to agree.
+
+(4) the pass chain: shot touch T0 <- completed pass to that player ending within 5 frames of T0's start <- passer's touch T-1 <- T-2
+  touch0: non-null 1378 of 1459 (0.944)
+  touch1: non-null 1243 of 1459 (0.852)
+  touch2: non-null 956 of 1459 (0.655)
+  shots with passerId (the column) non-null: 1280 (0.877); shots with a T-1 via the pass table: 1243
+  passerId non-null but no T-1: 20 (passer is not necessarily the last pass: dribblesBefore median 1.0 )
+  touch0 present, T-1 absent, by dribblesBefore==0: 0.37
+  T-1 resolves to a touch: 1.0 | T-1 player == shot.passerId: 0.997

@@ -1,0 +1,22 @@
+BLIND-CHECK COUNTS (post hoc, descriptive; registered result unchanged)
+
+== 1. TRACKED GAMES PER ROSTERED PLAYER ==
+rostered players 208; by games: 1 game(s) 182, 2 game(s) 26
+
+== 1. KEPT PAIRS BY THE PLAYER'S TRACKED GAMES (registered) ==
+kept pairs 826: one game 706 (85.5%), two games 120; more than two 0
+players 200: one game 174 (87.0%), two games 26
+== 2. PAIRS DROPPED, TRACKED COUNT ABOVE THE SEASON COUNT (registered) ==
+4 pairs: T1 1, T6 3
+== 3. PAIRS WITH 10 OR MORE TRACKED ACTIONS (registered) ==
+pairs 318 {'T1': 56, 'T2': 19, 'T3': 19, 'T4': 19, 'T5': 19, 'T6': 186}; players 187
+D = -0.001712; 95% CI [-0.003574, 0.000239] (player bootstrap, seed 20261118, 2000 resamples)
+
+== 1. KEPT PAIRS BY THE PLAYER'S TRACKED GAMES (direct picks (post hoc)) ==
+kept pairs 829: one game 709 (85.5%), two games 120; more than two 0
+players 201: one game 175 (87.1%), two games 26
+== 2. PAIRS DROPPED, TRACKED COUNT ABOVE THE SEASON COUNT (direct picks (post hoc)) ==
+1 pairs: T1 1
+== 3. PAIRS WITH 10 OR MORE TRACKED ACTIONS (direct picks (post hoc)) ==
+pairs 321 {'T1': 56, 'T2': 19, 'T3': 19, 'T4': 19, 'T5': 19, 'T6d': 189}; players 189
+D = -0.002778; 95% CI [-0.004414, -0.001123] (player bootstrap, seed 20261118, 2000 resamples)

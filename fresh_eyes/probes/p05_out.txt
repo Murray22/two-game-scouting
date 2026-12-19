@@ -1,0 +1,105 @@
+        chances  possessions  shots  rebounds  turnovers  free_throws  fouls  timeouts  passes  touches  dribbles  picks  isolations  handoffs  drives  posts  off_ball_screens  closeouts  chance_players  matchups
+114243      216          157    159        95         25           36     40         5     525      728      1234    135          11        56      58     15               136         58            2160      1497
+114234      209          166    144        77         37           55     47        10     461      655      1483    142          15        46      70      5               104         56            2090      1547
+114169      214          152    148        87         16           44     49         7     460      653      1491    175          29        38      65      9                99         43            2140      1448
+114099      208          157    150        87         26           27     39         5     469      652      1347    139          20        26      50      9               100         76            2080      1507
+114086      195          151    139        63         30           32     37         5     510      690      1336    145          19        49      84     12               115         66            1950      1347
+178442      221          173    158        77         25           44     42        10     475      682      1467    165          12        44      81     12               122         68            2200      1529
+179612      201          153    145        72         22           44     46         4     533      714      1337    153          21        47      65      7               101         71            2010      1429
+184439      204          159    142        69         24           58     54         7     448      635      1462    177           7        45      67      8               127         46            2040      1366
+188630      182          143    133        66         19           42     40         5     472      635      1452    141          22        37      62     24               112         53            1820      1269
+191313      205          153    141        75         24           48     49         7     433      618      1353    148          24        29      58      4                87         64            2050      1477
+TOTAL
+ chances              2055
+possessions          1564
+shots                1459
+rebounds              768
+turnovers             248
+free_throws           430
+fouls                 443
+timeouts               65
+passes               4786
+touches              6662
+dribbles            13962
+picks                1520
+isolations            180
+handoffs              417
+drives                660
+posts                 105
+off_ball_screens     1103
+closeouts             601
+chance_players      20540
+matchups            14416
+
+SHOTS rows 1459 cols ['id', 'gameId', 'season', 'period', 'chanceId', 'possessionId', 'startFrame', 'startWallClock', 'startGameClock', 'endFrame', 'endWallClock', 'endGameClock', 'location', 'region', 'shotClock', 'shooterId', 'offTeamId', 'defTeamId', 'three', 'outcome', 'fouled', 'foulId', 'assisted', 'assistOpp', 'passerId', 'blocked', 'blockerId', 'distance', 'dribblesBefore', 'shotType', 'complexShotType', 'catchAndShoot', 'shotQuality', 'createdFromPaint', 'contested', 'contestLevel', 'releaseTime', 'closestDefDist', 'closestDefId', 'touchId', 'gid']
+
+fill rate (non-null):
+id                  1.000
+gameId              1.000
+season              1.000
+period              1.000
+chanceId            1.000
+possessionId        1.000
+startFrame          1.000
+startWallClock      1.000
+startGameClock      1.000
+endFrame            1.000
+endWallClock        1.000
+endGameClock        1.000
+location            0.982
+region              0.982
+shotClock           0.995
+shooterId           1.000
+offTeamId           1.000
+defTeamId           1.000
+three               1.000
+outcome             1.000
+fouled              1.000
+foulId              0.098
+assisted            1.000
+assistOpp           1.000
+passerId            0.877
+blocked             1.000
+blockerId           0.035
+distance            0.982
+dribblesBefore      0.944
+shotType            0.982
+complexShotType     0.982
+catchAndShoot       0.949
+shotQuality         0.982
+createdFromPaint    1.000
+contested           0.982
+contestLevel        0.982
+releaseTime         0.944
+closestDefDist      0.982
+closestDefId        0.982
+touchId             0.944
+gid                 1.000
+three {False: 924, True: 535}
+outcome {False: 853, True: 606}
+fouled {False: 1316, True: 143}
+assisted {False: 1139, True: 320}
+assistOpp {True: 754, False: 705}
+blocked {False: 1408, True: 51}
+catchAndShoot {False: 769, True: 615, None: 75}
+createdFromPaint {True: 830, False: 629}
+contested {True: 1039, False: 394, None: 26}
+shotType {'jumper': 691, 'layup': 577, 'post': 85, 'floater': 71, nan: 26, 'heave': 9}
+complexShotType {'layup': 486, 'dribblePullUp': 277, 'catchAndShoot': 230, 'offMove': 141, 'floater': 71, 'hook': 69, 'dunk': 42, 'tip': 38, 'stepback': 30, nan: 26, 'postFadeaway': 16, 'lob': 11, 'shakeAndRaise': 10, 'heave': 9, 'leaner': 3}
+contestLevel {'plus': 593, 'average': 395, 'open': 301, 'light': 93, 'blocked': 51, nan: 26}
+region {'ra': 381, 'key': 369, 'left wing three': 144, 'right wing three': 132, 'middle three': 129, 'left corner three': 61, 'right wing two': 44, 'left wing two': 42, 'right corner three': 41, 'middle two': 32, nan: 26, 'right corner two': 24, 'left corner two': 22, 'backcourt': 9, 'far': 3}
+       distance  closestDefDist  shotQuality  releaseTime  dribblesBefore  shotClock
+count   1433.00         1433.00      1433.00      1377.00         1378.00    1452.00
+mean      13.19            4.38        43.21         3.05            2.15      10.34
+std        9.96            3.15        19.10         4.11            3.33       5.75
+min        0.18            0.11         1.83         0.00            0.00       0.00
+25%        3.83            2.42        32.00         0.88            0.00       6.31
+50%       10.76            3.62        39.04         1.80            1.00      10.80
+75%       22.83            5.42        49.21         4.12            3.00      14.32
+max       67.44           35.09        99.53        79.20           22.00      24.00
+shooters: 191 closest defenders: 197
+shots per shooter-game:  {'count': 216.0, 'mean': 6.75, 'std': 4.35, 'min': 1.0, '25%': 4.0, '50%': 6.0, '75%': 9.0, 'max': 21.0}
+shots per shooter across 10 games:  {'count': 191.0, 'mean': 7.64, 'std': 5.26, 'min': 1.0, '25%': 4.0, '50%': 6.0, '75%': 10.0, 'max': 31.0}
+n shooters >=20 shots: 6 >=30: 1 >=10 56
+FG% overall 0.415 3pt rate 0.367 3PT%  0.333 2PT%  0.463
+shotQuality by outcome: {False: 36.98, True: 51.93}

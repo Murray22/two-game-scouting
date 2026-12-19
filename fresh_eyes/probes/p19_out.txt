@@ -1,0 +1,56 @@
+(a) columns that are defined by the result or by what followed the action (documented in docs/data_dictionary)
+  shots.assisted / assistOpp                                                  assisted is a made-shot credit (320 of 320 assisted shots were made, review 3.7)
+  shots.blocked, contestLevel=='blocked', contested                           blocked implies a miss (0 of 51 made); contested includes blocked
+  shots.fouled / foulId                                                       outcome-adjacent (and-ones)
+  shots.outcome                                                               the result
+  touches.outcomes, *.bhrOutcomes, *.scrOutcomes, off_ball_screens.outcomes   tokens FGM/FGX/AST/FOUL/TO: results of what followed the action
+  *.direct                                                                    true if the actor shot, assisted, was fouled or turned it over after the action
+  off_ball_screens.ledToTouch / ledToShot, touches.ledToShot, passes.ledToShot / assistOpp defined by what followed
+  drives.endType, closeouts.bhrAction                                         describe how the action ended (kickout, pullup, shot ...), i.e. after the label's own moment
+  closeouts.endFrame / endDistance                                            the closeout ends after release for 28.5 percent of closeouts on the shooter's touch (p16)
+  rows whose outcome list carries a shot-result token (shot taken at all, not made/missed):
+    picks            .bhrOutcomes   330 of 1520 (0.217)  <- the outcome list conditions on a shot existing, so it is never used
+    handoffs         .bhrOutcomes    82 of  417 (0.197)  <- the outcome list conditions on a shot existing, so it is never used
+    drives           .bhrOutcomes   292 of  660 (0.442)  <- the outcome list conditions on a shot existing, so it is never used
+    isolations       .bhrOutcomes    95 of  180 (0.528)  <- the outcome list conditions on a shot existing, so it is never used
+    posts            .bhrOutcomes    52 of  105 (0.495)  <- the outcome list conditions on a shot existing, so it is never used
+    off_ball_screens .outcomes      167 of 1103 (0.151)  <- the outcome list conditions on a shot existing, so it is never used
+    closeouts        .bhrOutcomes   376 of  601 (0.626)  <- the outcome list conditions on a shot existing, so it is never used
+
+(b) what the label rule reads: event table membership, touchId, chanceId, the marked frame (frame or startFrame), the hop (shooter's touch or the passer's touch via a completed pass).
+    It reads NONE of: outcome, assisted, fouled, blocked, contest, direct, *Outcomes, ledTo*, endType, endFrame (except as a diagnostic), shotQuality.
+    Timing: every kept link has its marked frame strictly before the release frame (p16: pairs at or after release = 0).
+    The pass chain reads passes.receiverId, passes.endFrame, passes.complete (the pass finished before the shot), touches.startFrame, touches.playerId.
+
+(c) tracking coverage at release by label (p07 cache): share with shooter detected, nearest opponent detected, both
+            n  shooter_det  defender_det  both_det
+label                                             
+DRV_KICK   64        0.938         0.969     0.906
+DRV_SELF  222        0.887         0.932     0.833
+HAND       53        1.000         1.000     1.000
+ISO        62        0.968         1.000     0.968
+NONE      413        0.942         0.949     0.896
+NO_TOUCH   75        0.760         0.800     0.600
+OBS        87        0.977         0.966     0.943
+PNR       392        0.941         0.952     0.895
+POST       65        0.908         0.923     0.831
+  chance quality: share of shots in chances with usable (qualityIndex >= 3) by label
+label
+DRV_KICK    0.938
+DRV_SELF    0.932
+HAND        0.981
+ISO         0.985
+NONE        0.929
+NO_TOUCH    0.864
+OBS         0.921
+PNR         0.944
+POST        0.970
+
+(d) sizes inside the proposed analysis sample (touch present, shotQuality/location/type present, half-court, not second-chance)
+  sample n 1060
+  shots with a closeout marked on the shooter's own touch:  332 | by label: {'DRV_KICK': 29, 'DRV_SELF': 54, 'HAND': 16, 'ISO': 11, 'NONE': 77, 'OBS': 41, 'PNR': 97, 'POST': 7}
+  PNR-labelled shots in the sample: 370 | ball-handler coverage: {'over': 272, 'switch': 48, 'under': 46, 'ice': 3, 'blitz': 1} | screener coverage: {'soft': 167, 'show': 150, 'switch': 48, 'ice': 3, 'blitz': 1, 'none': 1}
+  hop of the labelled PNR event (0 = shooter used the pick himself or was the handler, 1 = passer's pick): {0: 193, 1: 177}
+
+(e) single-family (unambiguous) sensitivity sizes in the sample
+  labelled shots in the sample with exactly one qualifying family: 387 of 879 | by label: {'PNR': 186, 'OBS': 55, 'POST': 41, 'DRV_SELF': 34, 'HAND': 34, 'ISO': 19, 'DRV_KICK': 18}

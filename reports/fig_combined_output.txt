@@ -1,0 +1,6 @@
+fig_combined: mean nearest-defender distance by frame (index 50 = release); window changes in feet
+catch-and-shoot: n=371 final=+3.5102 earlier=-1.2849 D=+4.7951
+  mean distance at indices 0,12,38,50: 11.163, 12.448, 9.943, 6.433
+dribble-created: n=313 final=+0.9277 earlier=+0.7378 D=+0.1899
+  mean distance at indices 0,12,38,50: 6.029, 5.291, 5.325, 4.397
+ASSERT passed: all six window changes equal the verified report values to 2 decimals (tolerance 0.006)
